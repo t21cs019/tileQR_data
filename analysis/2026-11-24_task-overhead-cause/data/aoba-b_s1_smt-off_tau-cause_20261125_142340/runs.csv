@@ -1,0 +1,9 @@
+round,kind,mode,threads,size,nb,ib,Time_sec,GFlops,freq,other_cpu_before,load1_before,exit,elapsed_sec
+1,stracetls,tls,64,4096,32,8,15.0893,6.0745,,1,79.02,0,18
+1,strace,stamp,64,4096,32,8,14.1534,6.4761,,6,65.62,0,16
+1,stracetls,tls,64,4096,192,48,0.1595,574.7852,,1,65.18,0,1
+1,strace,stamp,64,4096,192,48,0.1918,477.8228,,1,65.18,0,1
+1,stracetls,tls,8,4096,32,8,2.9681,30.8817,,1,65.18,0,4
+1,strace,stamp,8,4096,32,8,4.4951,20.3911,,1,60.45,0,8
+1,stracetls,tls,8,4096,192,48,0.4448,206.0575,,1,51.90,0,1
+1,strace,stamp,8,4096,192,48,0.4717,194.3373,,1,51.90,0,3

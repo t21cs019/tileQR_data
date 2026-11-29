@@ -1,0 +1,3 @@
+{"type":"meta","mode":"stamp","pid":2169246,"tsc_hz":2000185831,"threads_seen":0,"stamps":2,"distinct_buffers":0,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":2411443.330135249,"mono_ns":2411443330143619,"real_ns":1795544045278797398,"tsc":4823035193371820,"minflt":1033,"majflt":0,"nvcsw":8,"nivcsw":2}
+{"type":"stamp","i":1,"wtime":2411443.586240604,"mono_ns":2411443586258724,"real_ns":1795544045534912513,"tsc":4823035705599100,"minflt":4814,"majflt":0,"nvcsw":663,"nivcsw":5}

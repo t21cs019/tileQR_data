@@ -1,0 +1,7 @@
+% PLASMA 25.5.27, OpenMP num threads 8,  OpenBLAS 0.3.28 , 2026-11-25 03:14:47
+% input: /uhome/y01858/Library/plasma/bin/plasmatest dgeqrf --dim=1024x1024 --nb=32 --ib=8 --test=n
+
+  Status      Error       Time    Gflop/s  House. mode       m       n    nb    ib  padA
+      --         --     0.0340    42.1228            f    1024    1024    32     8     0
+
+% All tests passed

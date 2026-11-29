@@ -1,0 +1,7 @@
+syscall,before,in_window,after,window_len_sec
+futex,1,882,1,0.159444
+mmap,127,192,0,0.159444
+mprotect,38,126,0,0.159444
+munmap,0,107,3,0.159444
+clone,0,63,0,0.159444
+brk,40,43,1,0.159444

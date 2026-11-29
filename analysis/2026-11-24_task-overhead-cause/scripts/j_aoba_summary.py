@@ -51,6 +51,6 @@ for s in (4096, 2048, 1024):
         if r["size"] != s:
             continue
         print(f"| {r['config'].split('_')[0]} | {r['nb']} | {r['p']} | {fm(r['alloc_us'], 3)} | {fm(r['free_us'], 3)} | {fm(r['depth_mean'], 1)} | "
-              f"{fm(r['per_slot_ns'], 0)} | {fm(r['af_share_pct'], 1)} | {fm(r['T_stamp'] and r['T_stamp'] * 1e3, 1)}→{fm(r['T_tls'] and r['T_tls'] * 1e3, 1)}（−{fm(r['dT_pct'], 1)}%） | "
+              f"{fm(r['per_slot_ns'], 0)} | {fm(r['af_share_pct'], 1)} | {fm(r['T_stamp'] and r['T_stamp'] * 1e3, 1)}→{fm(r['T_tls'] and r['T_tls'] * 1e3, 1)}（{fm(r['dT_pct'] and -r['dT_pct'], 1)}%） | "
               f"{fm(r['wall_per_task_stamp_us'], 2)}→{fm(r['wall_per_task_tls_us'], 2)} | {fm(r['excess_stamp_ms'], 1)}→{fm(r['excess_tls_ms'], 1)} | "
               f"{fm(r['excess_removed_pct'], 0)}% | {fm(r['ratio_stamp_pct'], 1)}→{fm(r['ratio_tls_pct'], 1)}% |")

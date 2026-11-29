@@ -1,0 +1,11 @@
+{"type":"meta","mode":"pass","pid":2171729,"tsc_hz":2000031194,"threads_seen":16,"stamps":2,"distinct_buffers":32,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":2411476.924340556,"mono_ns":2411476924350866,"real_ns":1795544078873004655,"tsc":4823102381485820,"minflt":1033,"majflt":0,"nvcsw":8,"nivcsw":2}
+{"type":"stamp","i":1,"wtime":2411477.443801779,"mono_ns":2411477443811429,"real_ns":1795544079392465208,"tsc":4823103420402000,"minflt":6768,"majflt":0,"nvcsw":1028,"nivcsw":3}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":16,"n_free":0,"cyc_alloc":91240,"cyc_free":0,"max_alloc":29220,"max_free":0,"n_alloc_thr_min":16,"n_alloc_thr_max":16,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,12,2,1,1],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":16,"n_alloc":524048,"n_free":524048,"cyc_alloc":254653900,"cyc_free":93525000,"max_alloc":3770620,"max_free":373300,"n_alloc_thr_min":30782,"n_alloc_thr_max":33658,"hist_alloc_log2cyc":[0,0,0,0,0,59582,149234,30518,137346,94776,43236,8504,717,116,2,2,2,0,1,1,4,7],"hist_free_log2cyc":[0,0,0,0,801,128964,258680,42248,55753,30941,5917,619,80,40,2,0,0,0,3],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37655,35248,36820,36497,36816,36925,35640,35398,33537,36401,34320,28690,23394,31065,32450,13192]}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":315147}
+{"type":"caller","sym":"cblas_dtrmm","off":413,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":105049}
+{"type":"caller","sym":"cblas_dtrmv","off":259,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":83076}
+{"type":"caller","sym":"dtrmm_","off":463,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":11220}
+{"type":"caller","sym":"dgemm_","off":783,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":5674}
+{"type":"caller","sym":"dtrmv_","off":252,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":3882}

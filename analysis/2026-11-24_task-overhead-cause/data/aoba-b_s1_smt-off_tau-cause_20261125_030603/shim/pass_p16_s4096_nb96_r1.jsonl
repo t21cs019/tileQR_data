@@ -1,0 +1,11 @@
+{"type":"meta","mode":"pass","pid":2138588,"tsc_hz":2000032520,"threads_seen":16,"stamps":2,"distinct_buffers":32,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":2411104.364711404,"mono_ns":2411104364720754,"real_ns":1795543706313374533,"tsc":4822357265556820,"minflt":1033,"majflt":0,"nvcsw":8,"nivcsw":2}
+{"type":"stamp","i":1,"wtime":2411104.868112024,"mono_ns":2411104868120544,"real_ns":1795543706816774323,"tsc":4822358272351400,"minflt":6771,"majflt":0,"nvcsw":791,"nivcsw":18}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":16,"n_free":0,"cyc_alloc":95780,"cyc_free":0,"max_alloc":29400,"max_free":0,"n_alloc_thr_min":16,"n_alloc_thr_max":16,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,12,2,1,1],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":16,"n_alloc":524048,"n_free":524048,"cyc_alloc":260117060,"cyc_free":94336160,"max_alloc":4713480,"max_free":22380,"n_alloc_thr_min":30372,"n_alloc_thr_max":33780,"hist_alloc_log2cyc":[0,0,0,0,0,59044,150928,29765,135868,93014,44159,9909,1184,146,12,5,2,0,1,1,4,5,1],"hist_free_log2cyc":[0,0,0,0,1056,128781,265668,37374,52754,30335,6892,994,149,43,2],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37540,36287,35326,35267,36607,36435,36534,36370,35490,34125,33561,32680,30788,24059,28890,14089]}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":315147}
+{"type":"caller","sym":"cblas_dtrmm","off":413,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":105049}
+{"type":"caller","sym":"cblas_dtrmv","off":259,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":83076}
+{"type":"caller","sym":"dtrmm_","off":463,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":11220}
+{"type":"caller","sym":"dgemm_","off":783,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":5674}
+{"type":"caller","sym":"dtrmv_","off":252,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":3882}

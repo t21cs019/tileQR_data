@@ -1,0 +1,11 @@
+{"type":"meta","mode":"pass","pid":2130423,"tsc_hz":2002453173,"threads_seen":15,"stamps":2,"distinct_buffers":60,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":2411010.475747902,"mono_ns":2411010475750412,"real_ns":1795543612424404201,"tsc":4822169488455600,"minflt":978,"majflt":0,"nvcsw":8,"nivcsw":1}
+{"type":"stamp","i":1,"wtime":2411010.500973235,"mono_ns":2411010500987525,"real_ns":1795543612449641304,"tsc":4822169538929620,"minflt":3281,"majflt":0,"nvcsw":236,"nivcsw":1}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":48,"n_free":0,"cyc_alloc":207440,"cyc_free":0,"max_alloc":26580,"max_free":0,"n_alloc_thr_min":48,"n_alloc_thr_max":48,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,44,2,1,1],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":15,"n_alloc":5226,"n_free":5226,"cyc_alloc":5152300,"cyc_free":773020,"max_alloc":1182340,"max_free":9460,"n_alloc_thr_min":18,"n_alloc_thr_max":1356,"hist_alloc_log2cyc":[0,0,0,0,0,1,3274,967,908,61,3,0,0,2,0,4,0,0,3,2,1],"hist_free_log2cyc":[0,0,0,0,0,7,3628,913,646,30,1,0,0,1],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1661,766,1015,479,494,359,140,103,117,84,7,1]}
+{"type":"caller","sym":"cblas_dtrmv","off":259,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":2820}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":795}
+{"type":"caller","sym":"cblas_dtrmm","off":413,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":265}
+{"type":"caller","sym":"dtrmv_","off":252,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":996}
+{"type":"caller","sym":"dtrmm_","off":463,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":228}
+{"type":"caller","sym":"dgemm_","off":783,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":122}
