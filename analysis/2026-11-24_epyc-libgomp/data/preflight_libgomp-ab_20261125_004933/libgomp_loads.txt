@@ -1,0 +1,34 @@
+
+Elf ファイルタイプは DYN (共有オブジェクトファイル) です
+エントリポイント 0x0
+There are 12 program headers, starting at offset 64
+
+プログラムヘッダ:
+  タイプ         Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0096a0 0x0096a0 R   0x1000
+  LOAD           0x00a000 0x000000000000a000 0x000000000000a000 0x030981 0x030981 R E 0x1000
+  LOAD           0x03b000 0x000000000003b000 0x000000000003b000 0x00ca90 0x00ca90 R   0x1000
+  LOAD           0x047d70 0x0000000000048d70 0x0000000000048d70 0x0008d8 0x000be0 RW  0x1000
+  DYNAMIC        0x047da0 0x0000000000048da0 0x0000000000048da0 0x000200 0x000200 RW  0x8
+  NOTE           0x0002e0 0x00000000000002e0 0x00000000000002e0 0x000020 0x000020 R   0x8
+  NOTE           0x000300 0x0000000000000300 0x0000000000000300 0x000024 0x000024 R   0x4
+  TLS            0x047d70 0x0000000000048d70 0x0000000000048d70 0x000000 0x000088 R   0x10
+  GNU_PROPERTY   0x0002e0 0x00000000000002e0 0x00000000000002e0 0x000020 0x000020 R   0x8
+  GNU_EH_FRAME   0x03eda0 0x000000000003eda0 0x000000000003eda0 0x00161c 0x00161c R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x047d70 0x0000000000048d70 0x0000000000048d70 0x000290 0x000290 R   0x1
+
+ セグメントマッピングへのセクション:
+  セグメントセクション...
+   00     .note.gnu.property .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_d .gnu.version_r .rela.dyn .rela.plt 
+   01     .init .plt .plt.got .plt.sec .text .fini 
+   02     .rodata .eh_frame_hdr .eh_frame 
+   03     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   04     .dynamic 
+   05     .note.gnu.property 
+   06     .note.gnu.build-id 
+   07     .tbss 
+   08     .note.gnu.property 
+   09     .eh_frame_hdr 
+   10     
+   11     .init_array .fini_array .dynamic .got 

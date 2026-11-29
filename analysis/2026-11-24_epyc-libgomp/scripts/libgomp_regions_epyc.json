@@ -1,0 +1,13 @@
+{
+  "libgomp": "libgomp1 12.3.0-1ubuntu1~22.04.3（/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0、md5 f7bf4b322e4b0f6cc97467b7be688bc2）",
+  "how": "preflight_libgomp-ab_20261125_004933/libgomp.dis.gz の機械語を、GCC 12 の libgomp（config/linux/mutex.c・bar.c、task.c、team.c）と照らして判定した。関数の範囲は endbr64 から次の endbr64 まで。名前のある GOMP_* は nm -D の値",
+  "regions": [
+    {"name": "mutex_spin", "lo": "0x1fec0", "hi": "0x20020", "func": "gomp_mutex_lock_slow", "why": "ロックの値が 1 の間 pause で回り、lock cmpxchg で取りに行き、回る回数が尽きたら xchg -1 と futex（syscall 0xca）で眠る。不老・弐の 0x1f520〜 と同じ形"},
+    {"name": "team_barrier", "lo": "0x20760", "hi": "0x208e0", "func": "gomp_team_barrier_wait_end", "why": "state & ~BAR_CANCELLED(4)、世代（bar+4）が変わるまで pause で回り、BAR_TASK_PENDING(1) なら 0x179b0 を呼ぶ、state + BAR_INCR(8) で抜ける"},
+    {"name": "handle_tasks", "lo": "0x179b0", "hi": "0x18250", "func": "gomp_barrier_handle_tasks", "why": "team_barrier（0x2083b）とその仲間の関数からだけ呼ばれる。バリアで待つスレッドがタスクを取りに行く処理で、team->task_lock を取る"},
+    {"name": "barrier", "lo": "0x205c0", "hi": "0x20710", "func": "gomp_barrier_wait_end・gomp_barrier_wait・gomp_barrier_wait_last", "why": "0x206e0 が lock subl で awaited を減らし、最後なら (gen & ~3) | 1 で 0x205c0 に跳ぶ"},
+    {"name": "GOMP_task", "lo": "0x192c0", "hi": "0x19e20", "func": "GOMP_task", "why": "nm -D"},
+    {"name": "GOMP_taskwait", "lo": "0x18250", "hi": "0x189b0", "func": "GOMP_taskwait", "why": "nm -D"},
+    {"name": "thread_start", "lo": "0x1dac0", "hi": "0x1dc40", "func": "gomp_thread_start", "why": "pthread_detach を呼び、call *%r12（並列区間の本体）のあと 0x20910（終わりのバリア）を呼ぶ"}
+  ]
+}

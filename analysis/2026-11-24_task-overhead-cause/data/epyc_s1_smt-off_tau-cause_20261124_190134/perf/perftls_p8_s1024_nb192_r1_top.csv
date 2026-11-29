@@ -1,0 +1,54 @@
+cat,dso,sym,samples
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemm_kernel,276
+omp_task,libiomp5.so,"__kmp_execute_tasks_64<false, true>",250
+omp_wait,libiomp5.so,"kmp_flag_64<false, true>::wait",160
+kernel,[unknown],[unknown],105
+omp_other,libiomp5.so,__kmp_get_random,105
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemm_oncopy,55
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dtrmm_kernel_4x8,53
+omp_task,libiomp5.so,"__kmp_execute_tasks_32<false, false>",50
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,daxpy_kernel_8,47
+omp_task,libiomp5.so,__kmp_steal_task,46
+libc,libc.so.6,__memmove_avx_unaligned_erms,29
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemv_kernel_4x4,28
+omp_wait,libiomp5.so,"kmp_flag_32<false, false>::wait",21
+omp_task,libiomp5.so,__kmp_remove_my_task,15
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemm_incopy,14
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemm_itcopy,12
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dlarfb_,9
+omp_wait,libiomp5.so,"kmp_flag_native<unsigned long long,",8
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dcopy_k,7
+libc,libc.so.6,__sched_yield,5
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dnrm2_k,5
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,daxpy_k,5
+shim,obshim.so,blas_memory_alloc,4
+shim,obshim.so,blas_memory_free,3
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dtrmm_iunncopy,3
+libc,ld-linux-x86-64.so.2,memset,2
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dtrmm_olnucopy,2
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemm_tn,2
+omp_other,libiomp5.so,___kmp_fast_free,2
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemm_beta,2
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dscal_kernel_8_zero,2
+omp_task,libiomp5.so,__kmp_allocate_thread,1
+libc,ld-linux-x86-64.so.2,_dl_fixup,1
+omp_task,libiomp5.so,___kmp_fast_allocate,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dger_,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemm_otcopy,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dtrmm_kernel_RN,1
+omp_other,libiomp5.so,__kmp_acquire_ticket_lock_timed_template,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dtrmm_,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dlacpy_,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dger_k,1
+core_blas,libplasma_core_blas.so.25.5.27,[unknown],1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dlapy2_,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dlaisnan_,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemv_kernel_4x1,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dtrmm_ounncopy,1
+libc,ld-linux-x86-64.so.2,__tls_get_addr,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemv_t,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,add_y,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dtrmm_kernel_RT,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,cblas_daxpy,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,memcpy@plt,1
+blas_compute,libopenblas_zenp-r0.3.30.dev.so,dgemv_kernel_4x2,1

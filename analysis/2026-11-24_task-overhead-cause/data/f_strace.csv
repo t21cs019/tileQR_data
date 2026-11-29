@@ -1,0 +1,9 @@
+config,kind,p,size,nb,round,sched_yield_per_task,mmap_per_task,mprotect_per_task,clone3_per_task,futex_per_task,munmap_per_task,brk_per_task,madvise_per_task,minflt_per_task
+epyc_s1_smt-off,strace,8,4096,32,1,1.02901,0.00236,2e-05,1e-05,1e-05,1e-05,0.0,0.0,0.65221
+epyc_s1_smt-off,strace,8,4096,192,1,1.33439,0.01028,0.00369,0.00184,0.00184,0.00158,0.0,0.0,11.14177
+epyc_s1_smt-off,strace,32,4096,32,1,1.03505,0.00243,9e-05,4e-05,4e-05,3e-05,0.0,0.0,0.6505
+epyc_s1_smt-off,strace,32,4096,192,1,2.71542,0.02925,0.01634,0.00817,0.00817,0.00553,0.0,0.0,12.00606
+epyc_s1_smt-off,stracetls,8,4096,32,1,1.03118,0.00232,2e-05,1e-05,1e-05,1e-05,0.0,0.0,0.64023
+epyc_s1_smt-off,stracetls,8,4096,192,1,1.32991,0.01028,0.00369,0.00184,0.00184,0.00158,0.0,0.0,11.14809
+epyc_s1_smt-off,stracetls,32,4096,32,1,1.03663,0.00248,9e-05,4e-05,5e-05,3e-05,0.0,0.0,0.65739
+epyc_s1_smt-off,stracetls,32,4096,192,1,2.63426,0.02925,0.01634,0.00817,0.01001,0.00553,0.0,0.0,12.07773

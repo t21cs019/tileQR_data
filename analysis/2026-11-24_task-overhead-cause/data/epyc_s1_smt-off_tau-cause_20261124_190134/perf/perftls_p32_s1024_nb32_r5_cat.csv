@@ -1,0 +1,12 @@
+cat,main_in,worker_in,out,freq
+blas_alloc,0,1,0,9999
+blas_compute,0,1703,114,9999
+core_blas,7,176,0,9999
+kernel,115,268,239,9999
+libc,10,75,83,9999
+omp_other,106,2428,5,9999
+omp_task,102,4656,0,9999
+omp_wait,2,1137,821,9999
+other_user,0,0,1,9999
+plasma,20,0,0,9999
+shim,0,145,2,9999

@@ -1,0 +1,15 @@
+# Flow-II Type I (EPYC 9965, p = 192, socket 0): past best ib per (size, nb).
+# Source: raw/qr_sweep/flow2-t1_s1_smt-off/*_size{1024,4096}_t192_nb32-512_20261110-* (5 reps each, bind close).
+# Rule: median GFlops over the 5 reps for each (nb, ib), then the ib with the highest median (Flow-II varies a lot between reps).
+# (2026-11-24, task-overhead-cause)
+# size nb ib
+1024 64 32
+1024 96 28
+1024 128 52
+1024 192 24
+1024 256 76
+4096 64 32
+4096 96 44
+4096 128 64
+4096 192 24
+4096 256 52

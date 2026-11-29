@@ -1,0 +1,7 @@
+% PLASMA 25.5.27, OpenMP num threads 32, Intel MKL 2025.0.2, 2026-11-24 19:06:54
+% input: /home/kubota/Library/plasma/bin/plasmatest dgeqrf --dim=1024x1024 --nb=96 --ib=24 --test=n
+
+  Status      Error       Time    Gflop/s  House. mode       m       n    nb    ib  padA
+      --         --     0.0157    91.1416            f    1024    1024    96    24     0
+
+% All tests passed

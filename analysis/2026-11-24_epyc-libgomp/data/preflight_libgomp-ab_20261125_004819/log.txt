@@ -1,0 +1,269 @@
+# preflight（libgomp の比較）2026-11-25 00:48:19 host=epyc user=kubota kernel=5.15.0-204-generic MACHINE=epyc7543
+# 出力: /home/kubota/Workspace/plasma-bench/results/preflight_libgomp-ab_20261125_004819
+
+## 1. 他のジョブ
+ 00:48:19 up 11:04,  0 users,  load average: 0.08, 0.06, 0.00
+USER                 %CPU     ELAPSED COMMAND
+kubota               14.0       00:15 /home/kubota/.vscode-server/extensions/anthropic.claude-code-2.1.331-linux-x64/resources/native-binary/claude --output-for
+kubota                4.9    03:15:14 /home/kubota/.vscode-server/cli/servers/Stable-69047191fc427f2f92828279aae1d90d8eeda7ab/server/node --dns-result-order=ipv
+kubota                2.7       00:04 htop
+kubota                0.3    03:15:16 /home/kubota/.vscode-server/code-69047191fc427f2f92828279aae1d90d8eeda7ab command-shell --cli-data-dir /home/kubota/.vscod
+kubota                0.2    03:15:16 sshd: kubota@notty
+other_users_cpu_pct=0
+
+## 2. 道具
+perf             /usr/bin/perf
+strace           /usr/bin/strace
+gcc              /usr/bin/gcc
+python3          /usr/bin/python3
+numactl          /usr/bin/numactl
+objdump          /usr/bin/objdump
+readelf          /usr/bin/readelf
+nm               /usr/bin/nm
+debuginfod-find  なし
+dpkg-query       /usr/bin/dpkg-query
+perf version 5.15.224
+perf_event_paranoid=0 kptr_restrict=1
+DEBUGINFOD_URLS=（未設定）
+
+## 3. ライブラリ
+PLASMA_TEST=/home/kubota/Library/plasma/bin/plasmatest
+LD_LIBRARY_PATH=/home/kubota/plasma-install/lib:/opt/intel/oneapi/tcm/1.4/lib:/opt/intel/oneapi/umf/0.11/lib:/opt/intel/oneapi/tbb/2022.2/env/../lib/intel64/gcc4.8:/opt/intel/oneapi/pti/0.12/lib:/opt/intel/oneapi/mpi/2021.16/opt/mpi/libfabric/lib:/opt/intel/oneapi/mpi/2021.16/lib:/opt/intel/oneapi/mkl/2025.2/lib:/opt/intel/oneapi/ipp/2022.2/lib:/opt/intel/oneapi/dal/2025.6/lib/intel64:/opt/intel/oneapi/compiler/2025.2/opt/compiler/lib:/opt/intel/oneapi/compiler/2025.2/lib
+### plasmatest の NEEDED・RUNPATH
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libplasma.so.1.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libmkl_intel_lp64.so.2]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libmkl_intel_thread.so.2]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libmkl_core.so.2]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libiomp5.so]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+### ldd
+	libplasma.so.1.0 => /usr/local/lib/libplasma.so.1.0 (0x00001475d01ac000)
+	libplasma_core_blas.so.1.0 => /usr/local/lib/libplasma_core_blas.so.1.0 (0x00001475cfd74000)
+	libopenblas.so.0 => /usr/local/lib/libopenblas.so.0 (0x00001475cee2f000)
+	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2025.2/lib/libmkl_intel_lp64.so.2 (0x00001475cdef0000)
+	libmkl_intel_thread.so.2 => /opt/intel/oneapi/mkl/2025.2/lib/libmkl_intel_thread.so.2 (0x00001475cbb62000)
+	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2025.2/lib/libmkl_core.so.2 (0x00001475c7b1d000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so (0x00001475c7600000)
+	libgfortran.so.5 => /lib/x86_64-linux-gnu/libgfortran.so.5 (0x00001475c7015000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00001475c7ad1000)
+### /home/kubota/Library/plasma/bin/plasmatest -> /home/kubota/Library/plasma/bin/plasmatest
+md5 7c9eec351fac895269ec44c5fb6a25b6  size 11917072  mtime 2025-11-04 07:59:47  owner kubota
+  libplasma.so.1.0   libplasma_core_blas.so.1.0   libopenblas.so.0   libmkl_intel_lp64.so.2   libmkl_intel_thread.so.2   libmkl_core.so.2   libiomp5.so   libm.so.6   libc.so.6 
+  版の要求（Version needs のうち OpenMP のランタイム）:
+### /usr/local/lib/libplasma.so.1.0 -> /usr/local/lib/libplasma.so.25.5.27
+md5 c017ee30ece425e95743ca55054d5478  size 6419184  mtime 2025-07-28 10:42:58  owner root
+  libplasma_core_blas.so.1.0   libiomp5.so   libmkl_intel_lp64.so.2   libm.so.6   libc.so.6   libplasma.so.1.0 
+  版の要求（Version needs のうち OpenMP のランタイム）:
+### /usr/local/lib/libplasma_core_blas.so.1.0 -> /usr/local/lib/libplasma_core_blas.so.25.5.27
+md5 ebe6627248a815856eebe7f170070040  size 4497568  mtime 2025-07-28 10:42:12  owner root
+  libiomp5.so   libmkl_intel_lp64.so.2   libmkl_intel_thread.so.2   libmkl_core.so.2   libm.so.6   libc.so.6   libplasma_core_blas.so.1.0 
+  版の要求（Version needs のうち OpenMP のランタイム）:
+### /usr/local/lib/libopenblas.so.0 -> /usr/local/lib/libopenblas_zenp-r0.3.30.dev.so
+md5 2ae44dc67ce2160906dcdecae227ab59  size 16640704  mtime 2025-07-28 17:27:52  owner root
+  libm.so.6   libgfortran.so.5   libgomp.so.1   libc.so.6   ld-linux-x86-64.so.2   libopenblas.so.0 
+  版の要求（Version needs のうち OpenMP のランタイム）:
+### /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so -> /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+md5 d7325ed9bee7b47f48f9adc3ba649fe7  size 2757464  mtime 2025-06-04 19:55:48  owner root
+  librt.so.1   libdl.so.2   libpthread.so.0   libc.so.6   ld-linux-x86-64.so.2   libiomp5.so 
+  版の要求（Version needs のうち OpenMP のランタイム）:
+### /lib/x86_64-linux-gnu/libgomp.so.1 -> /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+md5 f7bf4b322e4b0f6cc97467b7be688bc2  size 298776  mtime 2025-12-20 06:52:06  owner root
+  libc.so.6   libgomp.so.1 
+  版の要求（Version needs のうち OpenMP のランタイム）:
+### openblas_get_config
+OpenBLAS 0.3.30.dev NO_AFFINITY USE_OPENMP ZEN MAX_THREADS=32
+### libgomp の版
+libgomp1:amd64: /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+libgomp1 12.3.0-1ubuntu1~22.04.3
+### libiomp5 の版
+@(#) Intel(R) OMP Fortran __cdecl OMP support: yes
+@(#) Intel(R) OMP Fortran "extra" OMP support: yes
+@(#) Intel(R) OMP alternative compiler support: yes
+### PLASMA の見出し（plasmatest の最初の行）
+% PLASMA 25.5.27, OpenMP num threads 1, Intel MKL 2025.0.2, 2026-11-25 00:48:20
+% input: /home/kubota/Library/plasma/bin/plasmatest dgeqrf --dim=128x128 --nb=32 --ib=8 --test=n
+
+  Status      Error       Time    Gflop/s  House. mode       m       n    nb    ib  padA
+      --         --     0.0008     3.6551            f     128     128    32     8     0
+
+% All tests passed
+
+## 4. gompfwd.so
+[mk_gompfwd] 参照 20 個、中継 20 個、libgomp に無い 0 個（libgomp: /lib/x86_64-linux-gnu/libgomp.so.1）
+[mk_gompfwd] ok: /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so（md5 3449772d611438ccff901cc3e770ab05）
+
+## 5. 結び付き（LD_DEBUG=bindings、p = 4、size 512）
+### iomp（LD_PRELOAD=）：参照するファイル → 結び付いた先（OpenMP の名前の数）
+    103 binding -> libiomp5.so
+      4 binding -> libopenblas.so.0
+      5 binding -> libplasma.so.1.0
+      2 binding -> libplasma_core_blas.so.1.0
+      2 binding -> plasmatest
+  plasma・openblas・plasmatest から libiomp5 に結び付いた名前（gomp では 0 のはず）:
+
+  plasma・openblas・plasmatest から libgomp に結び付いた名前（iomp では 0 のはず）:
+
+### gompnaive（LD_PRELOAD=/lib/x86_64-linux-gnu/libgomp.so.1）：参照するファイル → 結び付いた先（OpenMP の名前の数）
+    103 binding -> libiomp5.so
+      7 binding -> libopenblas.so.0
+      5 binding -> libplasma.so.1.0
+      2 binding -> libplasma_core_blas.so.1.0
+      2 binding -> plasmatest
+  plasma・openblas・plasmatest から libiomp5 に結び付いた名前（gomp では 0 のはず）:
+
+  plasma・openblas・plasmatest から libgomp に結び付いた名前（iomp では 0 のはず）:
+
+### gomp（LD_PRELOAD=/home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so）：参照するファイル → 結び付いた先（OpenMP の名前の数）
+      9 binding -> libgomp.so.1
+    103 binding -> libiomp5.so
+      4 binding -> libopenblas.so.0
+      5 binding -> libplasma.so.1.0
+      2 binding -> libplasma_core_blas.so.1.0
+      2 binding -> plasmatest
+  plasma・openblas・plasmatest から libiomp5 に結び付いた名前（gomp では 0 のはず）:
+
+  plasma・openblas・plasmatest から libgomp に結び付いた名前（iomp では 0 のはず）:
+
+
+## 6. 実行中のプロセス（p = 32、size 4096・nb 32）
+### iomp
+# rt=iomp p=32 pid=163534 LD_PRELOAD=
+# env: OMP_PLACES= OMP_PROC_BIND= KMP_AFFINITY=granularity=core,compact
+threads=32
+distinct_cpus=30
+---p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+r-xp /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r-xp /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+rw-p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+rw-p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+  スレッドの CPU（先頭 4 本）:
+    163534 plasmatest cpus=0 state=R
+    163554 plasmatest cpus=1 state=R
+    163555 plasmatest cpus=2 state=R
+    163556 plasmatest cpus=3 state=R
+### gomp
+# rt=gomp p=32 pid=163837 LD_PRELOAD=/home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+# env: OMP_PLACES=cores OMP_PROC_BIND=close KMP_AFFINITY=
+threads=32
+distinct_cpus=0
+---p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+r--p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+r-xp /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+r-xp /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r-xp /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+rw-p /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+rw-p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+rw-p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+  スレッドの CPU（先頭 4 本）:
+    163837 plasmatest cpus=0 state=R
+    163857 plasmatest cpus=1 state=R
+    163858 plasmatest cpus=2 state=R
+    163859 plasmatest cpus=3 state=R
+（threads が 32 なら、スレッドを作ったランタイムは1つ。両方が作っていれば 32 を超える。distinct_cpus が 32 なら1スレッド1コア）
+### gomp の OMP_DISPLAY_AFFINITY（libgomp が自分で出す。p = 32）
+AFFINITY thread=0 cpus=0;AFFINITY thread=1 cpus=1;AFFINITY thread=2 cpus=2;AFFINITY thread=3 cpus=3;AFFINITY thread=4 cpus=4;AFFINITY thread=5 cpus=5;AFFINITY thread=6 cpus=6;AFFINITY thread=7 cpus=7;AFFINITY thread=8 cpus=8;AFFINITY thread=9 cpus=9;AFFINITY thread=10 cpus=10;AFFINITY thread=11 cpus=11;AFFINITY thread=12 cpus=12;AFFINITY thread=13 cpus=13;AFFINITY thread=14 cpus=14;AFFINITY thread=15 cpus=15;AFFINITY thread=16 cpus=16;AFFINITY thread=17 cpus=17;AFFINITY thread=18 cpus=18;AFFINITY thread=19 cpus=19;AFFINITY thread=20 cpus=20;AFFINITY thread=21 cpus=21;AFFINITY thread=22 cpus=22;AFFINITY thread=23 cpus=23;AFFINITY thread=24 cpus=24;AFFINITY thread=25 cpus=25;AFFINITY thread=26 cpus=26;AFFINITY thread=27 cpus=27;AFFINITY thread=28 cpus=28;AFFINITY thread=29 cpus=29;AFFINITY thread=30 cpus=30;AFFINITY thread=31 cpus=31;
+
+
+## 7. 検算（p = 32、size 1024、nb 64、ib 16、--test=y）
+### iomp
+  Status      Error       Time    Gflop/s  House. mode       m       n    nb    ib  padA
+    pass   4.09e-18     0.0172    83.3627            f    1024    1024    64    16     0
+
+% All tests passed
+### gomp
+  Status      Error       Time    Gflop/s  House. mode       m       n    nb    ib  padA
+    pass   4.09e-18     0.0159    90.2503            f    1024    1024    64    16     0
+
+% All tests passed
+
+## 8. obshim（pass、p = 32、size 1024、nb 32、ib 16）
+build ok: /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/shim/obshim.so
+iomp Time=0.0393 Gflop/s=36.5223
+iomp meta: {'tsc_hz': 2800052692, 'threads_seen': 32, 'stamps': 2, 'distinct_buffers': 62, 'real_alloc_found': 1}
+iomp phase1: n_alloc=108160 cyc/alloc=7775 cyc/free=2694
+gomp Time=0.0441 Gflop/s=32.4969
+gomp meta: {'tsc_hz': 2800721329, 'threads_seen': 32, 'stamps': 2, 'distinct_buffers': 62, 'real_alloc_found': 1}
+gomp phase1: n_alloc=108160 cyc/alloc=6290 cyc/free=2035
+（stamps が 2 以上・n_alloc が 0 でなければ、gomp でも計時の区間と alloc が取れている）
+
+## 9. libgomp の機械語とシンボル
+  [     0]  089fa8383c8b2208f7f4bdfcd12a990fd33c12.debug
+  [    33]  T
+debug のシンボルは取れなかった（機械語から区分けする。不老・弐と同じ方法）
+機械語: /home/kubota/Workspace/plasma-bench/results/preflight_libgomp-ab_20261125_004819/libgomp.dis.gz（49221 行）。futex（syscall）の箇所: 42、lock cmpxchg: 185、pause: 170
+
+## 2'. perf --call-graph dwarf の試し（gomp、p = 32、size 1024、nb 32）
+perf record exit=0  [ perf record: Captured and wrote 3.027 MB /tmp/tmp.kQ4nB31Q1z/g.data (719 samples) ]
+試料 719、枠の行 6206。libgomp が葉の試料の例:
+plasmatest 164340 39857.003735: 
+	ffffffff9d9f0985 [unknown] ([unknown])
+	ffffffff9ced5c00 [unknown] ([unknown])
+	ffffffff9ced5c96 [unknown] ([unknown])
+	ffffffff9ced5cfe [unknown] ([unknown])
+	ffffffff9cf09fc0 [unknown] ([unknown])
+	ffffffff9cf0e26a [unknown] ([unknown])
+	ffffffff9cf10295 [unknown] ([unknown])
+	ffffffff9cf10658 [unknown] ([unknown])
+	ffffffff9cca6119 [unknown] ([unknown])
+	ffffffff9d9e1977 [unknown] ([unknown])
+	ffffffff9da00c07 [unknown] ([unknown])
+	    14d8cfad0230 memset+0x70 (/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+	    14d8cfab9929 __GI__dl_allocate_tls_init+0x169 (inlined)
+	    14d8cfab9929 __GI__dl_allocate_tls+0x169 (inlined)
+	    14d8c666c6d4 allocate_stack+0xb74 (inlined)
+
+## 10. 自前ビルド（記録だけ。今回は使わない）
+/home/kubota/Library/openblas/lib:
+合計 43988
+drwxrwxr-x 4 kubota kubota      172  8月 30 08:00 .
+drwxrwxr-x 5 kubota kubota       43  8月 30 08:00 ..
+drwxrwxr-x 3 kubota kubota       22  8月 30 08:00 cmake
+lrwxrwxrwx 1 kubota kubota       26  8月 30 08:00 libopenblas.a -> libopenblas_zenp-r0.3.28.a
+lrwxrwxrwx 1 kubota kubota       27  8月 30 08:00 libopenblas.so -> libopenblas_zenp-r0.3.28.so
+lrwxrwxrwx 1 kubota kubota       27  8月 30 08:00 libopenblas.so.0 -> libopenblas_zenp-r0.3.28.so
+-rw-r--r-- 1 kubota kubota 30116936  8月 30 08:00 libopenblas_zenp-r0.3.28.a
+-rwxr-xr-x 1 kubota kubota 14924744  8月 30 08:00 libopenblas_zenp-r0.3.28.so
+drwxrwxr-x 2 kubota kubota       25  8月 30 08:00 pkgconfig
+
+/home/kubota/Library/plasma/lib:
+合計 10672
+drwxrwxr-x 4 kubota kubota    4096 11月  4  2025 .
+drwxrwxr-x 5 kubota kubota      43 10月 22  2025 ..
+drwxrwxr-x 3 kubota kubota      20 10月 22  2025 cmake
+lrwxrwxrwx 1 kubota kubota      16 10月 22  2025 libplasma.so -> libplasma.so.1.0
+lrwxrwxrwx 1 kubota kubota      20 10月 22  2025 libplasma.so.1.0 -> libplasma.so.25.5.27
+-rw-r--r-- 1 kubota kubota 6419184 11月  4  2025 libplasma.so.25.5.27
+lrwxrwxrwx 1 kubota kubota      26 10月 22  2025 libplasma_core_blas.so -> libplasma_core_blas.so.1.0
+lrwxrwxrwx 1 kubota kubota      30 10月 22  2025 libplasma_core_blas.so.1.0 -> libplasma_core_blas.so.25.5.27
+-rw-r--r-- 1 kubota kubota 4497568 11月  4  2025 libplasma_core_blas.so.25.5.27
+drwxrwxr-x 2 kubota kubota      23 11月  4  2025 pkgconfig
+### /home/kubota/Library/plasma/lib/libplasma.so.1.0  md5 a7c10b6c17ab1c783e213094e3d80955
+  libplasma_core_blas.so.1.0   libopenblas.so.0   libiomp5.so   libm.so.6   libc.so.6   libplasma.so.1.0 
+### /home/kubota/Library/plasma/lib/libplasma.so.25.5.27  md5 a7c10b6c17ab1c783e213094e3d80955
+  libplasma_core_blas.so.1.0   libopenblas.so.0   libiomp5.so   libm.so.6   libc.so.6   libplasma.so.1.0 
+### /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  md5 2cea9b6475b03af05c0d8b725ff1cdcc
+  libopenblas.so.0   libiomp5.so   libm.so.6   libc.so.6   libplasma_core_blas.so.1.0 
+### /home/kubota/Library/plasma/lib/libplasma_core_blas.so.25.5.27  md5 2cea9b6475b03af05c0d8b725ff1cdcc
+  libopenblas.so.0   libiomp5.so   libm.so.6   libc.so.6   libplasma_core_blas.so.1.0 
+### /home/kubota/Library/openblas/lib/libopenblas.so  md5 f54c00dff371a1fef975afc7283e2035
+  libm.so.6   libgfortran.so.5   libgomp.so.1   libc.so.6   ld-linux-x86-64.so.2   libopenblas.so.0 
+### /home/kubota/Library/openblas/lib/libopenblas_zenp-r0.3.28.so  md5 f54c00dff371a1fef975afc7283e2035
+  libm.so.6   libgfortran.so.5   libgomp.so.1   libc.so.6   ld-linux-x86-64.so.2   libopenblas.so.0 
+### ~/Library/plasma/lib を先に置いたときの ldd
+	libplasma.so.1.0 => /home/kubota/Library/plasma/lib/libplasma.so.1.0 (0x0000154e345b3000)
+	libplasma_core_blas.so.1.0 => /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x0000154e3417b000)
+	libopenblas.so.0 => /usr/local/lib/libopenblas.so.0 (0x0000154e3321f000)
+	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2025.2/lib/libmkl_intel_lp64.so.2 (0x0000154e322e0000)
+	libmkl_intel_thread.so.2 => /opt/intel/oneapi/mkl/2025.2/lib/libmkl_intel_thread.so.2 (0x0000154e2ff52000)
+	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2025.2/lib/libmkl_core.so.2 (0x0000154e2bf0d000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so (0x0000154e2ba00000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x0000154e2bec1000)
+
+# preflight 終わり。/home/kubota/Workspace/plasma-bench/results/preflight_libgomp-ab_20261125_004819 を持ち帰り、log.txt をチャットに渡す

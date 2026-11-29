@@ -1,0 +1,10 @@
+{"type":"meta","mode":"pass","pid":11889,"tsc_hz":2799947016,"threads_seen":32,"stamps":2,"distinct_buffers":64,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":1795512795.998951912,"mono_ns":17344728695913,"real_ns":1795512795998956621,"tsc":48835515350776,"minflt":35142,"majflt":1,"nvcsw":0,"nivcsw":35}
+{"type":"stamp","i":1,"wtime":1795512796.456759930,"mono_ns":17345186511002,"real_ns":1795512796456771620,"tsc":48836797200716,"minflt":121164,"majflt":19,"nvcsw":373,"nivcsw":317}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":32,"n_free":0,"cyc_alloc":240212,"cyc_free":0,"max_alloc":31024,"max_free":0,"n_alloc_thr_min":32,"n_alloc_thr_max":32,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,0,30,0,2],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":32,"n_alloc":1563264,"n_free":1563264,"cyc_alloc":9621502604,"cyc_free":3527154232,"max_alloc":2669464,"max_free":519540,"n_alloc_thr_min":13361,"n_alloc_thr_max":51272,"hist_alloc_log2cyc":[0,0,0,0,0,6,26885,66953,83468,202996,290394,245328,254915,237321,129789,24826,258,64,31,10,2,18],"hist_free_log2cyc":[0,0,0,0,0,23905,107249,369395,49836,147597,298018,272058,220027,73283,1873,11,7,4,1],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,88865,86047,66687,83777,63904,82052,79903,69751,77603,75921,71026,35398,60987,58267,23571,55309,19887,52360,15146,9652,73406,4529,49350,46414,43975,41057,38124,32545,26731,1259,29643,118]}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/usr/local/lib/libopenblas.so.0","n":1042272}
+{"type":"caller","sym":"cblas_dtrmm","off":433,"obj":"/usr/local/lib/libopenblas.so.0","n":347424}
+{"type":"caller","sym":"cblas_dtrmv","off":306,"obj":"/usr/local/lib/libopenblas.so.0","n":120960}
+{"type":"caller","sym":"dtrmm_","off":511,"obj":"/usr/local/lib/libopenblas.so.0","n":36288}
+{"type":"caller","sym":"dgemm_","off":823,"obj":"/usr/local/lib/libopenblas.so.0","n":16320}

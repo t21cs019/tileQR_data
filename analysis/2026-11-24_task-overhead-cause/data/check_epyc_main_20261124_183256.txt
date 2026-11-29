@@ -1,0 +1,53 @@
+kubota@epyc:~/Workspace/plasma-bench$ SESSION=tc scripts/local/run_campaign.sh -- env MACHINE=epyc7543 bash /home/kubota/Workspace/2026-11-24_task-overhead-cause/scripts/1_run.sh
+======================================================
+ tmux セッション 'tc' でコマンドを開始します
+   host    : epyc
+   command : env MACHINE=epyc7543 bash /home/kubota/Workspace/2026-11-24_task-overhead-cause/scripts/1_run.sh
+   config  : /home/kubota/Workspace/plasma-bench/../plasma-workspace/setup/config.sh
+   log     : /home/kubota/Workspace/plasma-bench/logs/epyc_tc_20261124_183256.log
+======================================================
+[起動] tmux セッション 'tc' で実行を開始しました。
+
+  進捗を見る:   tmux attach -t tc    （Ctrl-b d で離脱）
+  ログ追尾:     tail -f /home/kubota/Workspace/plasma-bench/logs/epyc_tc_20261124_183256.log
+  状態確認:     tmux ls
+kubota@epyc:~/Workspace/plasma-bench$ htop
+kubota@epyc:~/Workspace/plasma-bench$ htop
+kubota@epyc:~/Workspace/plasma-bench$ htop
+kubota@epyc:~/Workspace/plasma-bench$ cd ~/Workspace/plasma-bench
+D=$(ls -td results/benchmark/epyc_s1_smt-off_tau-cause_* | head -1); echo $D
+wc -l $D/runs.csv                                   # 256 行（見出し＋17条件×5種類×3回）
+awk -F, 'NR>1 && ($13!=0 || $8=="")' $D/runs.csv    # 何も出なければよい（失敗した実行・Time が取れなかった実行）
+cat $D/run.log                                      # [warn] が無いか。round ごとの other_cpu
+ls $D/perf/*_window.json | wc -l                    # 102（perf・perftls × 17条件 × 3回）
+python3 -c "import json,glob; e=[abs(json.load(open(f))['rel_err'] or 0) for f in glob.glob('$D/perf/*_window.json')]; print('区間と Time のずれの最大', max(e))"
+head -20 $D/objdump_blas_memory.txt                 # 機械語が入っているか
+du -sh $D
+results/benchmark/epyc_s1_smt-off_tau-cause_20261124_183256
+256 results/benchmark/epyc_s1_smt-off_tau-cause_20261124_183256/runs.csv
+--- round 1 終わり:  18:36:58 up  4:52,  1 user,  load average: 19.38, 10.69, 4.37 / other_cpu=0% ---
+--- round 2 終わり:  18:41:00 up  4:56,  1 user,  load average: 25.62, 16.68, 8.09 / other_cpu=0% ---
+--- round 3 終わり:  18:45:01 up  5:00,  1 user,  load average: 23.33, 17.86, 10.27 / other_cpu=0% ---
+102
+区間と Time のずれの最大 0.000273768677365777
+### blas_memory_alloc 0x0000000000407cf0 size 0x0000000000000437
+0000000000407cf0 <blas_memory_alloc>:
+  407cf0:       endbr64
+  407cf4:       push   %r14
+  407cf6:       push   %r13
+  407cf8:       push   %r12
+  407cfa:       push   %rbp
+  407cfb:       push   %rbx
+  407cfc:       sub    $0x20,%rsp
+  407d00:       mov    %fs:0x28,%rax
+  407d09:       mov    %rax,0x18(%rsp)
+  407d0e:       lea    -0x305(%rip),%rax        # 407a10 <alloc_mmap>
+  407d15:       movq   $0x0,0x10(%rsp)
+  407d1e:       mov    %rax,(%rsp)
+  407d22:       lea    -0x3a9(%rip),%rax        # 407980 <alloc_malloc>
+  407d29:       mov    %rax,0x8(%rsp)
+  407d2e:       mov    0xb3b284(%rip),%eax        # f42fb8 <memory_initialized>
+  407d34:       test   %eax,%eax
+  407d36:       jne    407d58 <blas_memory_alloc+0x68>
+  407d38:       mov    0xb30081(%rip),%rax        # f37dc0 <blas_num_threads@@Base-0xb1e4>
+21M     results/benchmark/epyc_s1_smt-off_tau-cause_20261124_183256

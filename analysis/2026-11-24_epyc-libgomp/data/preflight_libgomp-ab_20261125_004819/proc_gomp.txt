@@ -1,0 +1,48 @@
+# rt=gomp p=32 pid=163837 LD_PRELOAD=/home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+# env: OMP_PLACES=cores OMP_PROC_BIND=close KMP_AFFINITY=
+threads=32
+## maps（OpenMP のランタイムと中継）
+---p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+r--p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+r-xp /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+r-xp /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r-xp /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+rw-p /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/gompfwd/gompfwd.so
+rw-p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+rw-p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+## 各スレッドの CPU（Cpus_allowed_list）と状態
+163837 plasmatest cpus=0 state=R
+163857 plasmatest cpus=1 state=R
+163858 plasmatest cpus=2 state=R
+163859 plasmatest cpus=3 state=R
+163860 plasmatest cpus=4 state=R
+163861 plasmatest cpus=5 state=R
+163862 plasmatest cpus=6 state=R
+163863 plasmatest cpus=7 state=R
+163864 plasmatest cpus=8 state=R
+163865 plasmatest cpus=9 state=R
+163866 plasmatest cpus=10 state=R
+163867 plasmatest cpus=11 state=R
+163868 plasmatest cpus=12 state=R
+163869 plasmatest cpus=13 state=R
+163870 plasmatest cpus=14 state=R
+163871 plasmatest cpus=15 state=R
+163872 plasmatest cpus=16 state=S
+163873 plasmatest cpus=17 state=R
+163874 plasmatest cpus=18 state=R
+163875 plasmatest cpus=19 state=R
+163876 plasmatest cpus=20 state=R
+163877 plasmatest cpus=21 state=R
+163878 plasmatest cpus=22 state=R
+163879 plasmatest cpus=23 state=R
+163880 plasmatest cpus=24 state=S
+163881 plasmatest cpus=25 state=S
+163882 plasmatest cpus= state=
+163883  cpus= state=
+163884  cpus= state=
+163885  cpus= state=
+163886  cpus= state=
+163887  cpus= state=
+distinct_cpus=0

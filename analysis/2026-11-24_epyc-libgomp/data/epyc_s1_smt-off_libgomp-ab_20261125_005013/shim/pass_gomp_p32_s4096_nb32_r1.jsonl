@@ -1,0 +1,10 @@
+{"type":"meta","mode":"pass","pid":173741,"tsc_hz":2799942452,"threads_seen":32,"stamps":2,"distinct_buffers":63,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":40003.536787736,"mono_ns":40003536793196,"real_ns":1795535454807053804,"tsc":112278623617496,"minflt":34648,"majflt":0,"nvcsw":0,"nivcsw":1}
+{"type":"stamp","i":1,"wtime":40005.693819448,"mono_ns":40005693826998,"real_ns":1795535456964087666,"tsc":112284663164968,"minflt":79294,"majflt":0,"nvcsw":13776,"nivcsw":3537}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":32,"n_free":0,"cyc_alloc":229096,"cyc_free":0,"max_alloc":31276,"max_free":0,"n_alloc_thr_min":32,"n_alloc_thr_max":32,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,0,30,0,2],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":31,"n_alloc":5884416,"n_free":5884416,"cyc_alloc":17711350328,"cyc_free":6756726676,"max_alloc":1446060,"max_free":2043076,"n_alloc_thr_min":61894,"n_alloc_thr_max":566082,"hist_alloc_log2cyc":[0,0,0,0,0,621,876856,679761,968981,905621,895264,508477,426834,356821,213198,50668,1211,69,23,9,2],"hist_free_log2cyc":[0,0,0,0,0,309406,759396,1544874,1092760,675503,586199,450799,347233,115603,2419,166,47,2,6,2,1],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1096867,875115,668195,53565,44347,36300,780264,103259,88835,75986,536841,63911,410159,298283,214562,165661,118910,7737,5212,3136,29613,23738,1651,683,18760,137189,14482,10859,239,51,6]}
+{"type":"caller","sym":"dtrmm_","off":511,"obj":"/usr/local/lib/libopenblas.so.0","n":60672}
+{"type":"caller","sym":"dgemm_","off":823,"obj":"/usr/local/lib/libopenblas.so.0","n":20352}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/usr/local/lib/libopenblas.so.0","n":4169664}
+{"type":"caller","sym":"cblas_dtrmm","off":433,"obj":"/usr/local/lib/libopenblas.so.0","n":1389888}
+{"type":"caller","sym":"cblas_dtrmv","off":306,"obj":"/usr/local/lib/libopenblas.so.0","n":243840}

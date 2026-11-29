@@ -1,0 +1,383 @@
+affinity iomp p32: threads=32 distinct_cpus=32  maps: libgomp.so.1.0.0 libiomp5.so obshim.so 
+affinity gomp p32: threads=32 distinct_cpus=32  maps: gompfwd.so libgomp.so.1.0.0 libiomp5.so obshim.so 
+output: results/benchmark/epyc_s1_smt-off_libgomp-ab_20261125_005013
+--- 開始: 2026-11-25 00:50:15 ---
+ 00:50:15 up 11:06,  1 user,  load average: 0.71, 0.49, 0.19
+node 0 free: 123003 MB
+mean cpu MHz = 2729 (32 cpus)
+===== start（条件 15 × ランタイム 2 × 種類 3 × 3 回 ＋ perfg）=====
+r1 gomp pass   p32  size  1024 nb  32 ib  16    0.0410 s   34.9848 GFlops  other_cpu 0%  (1 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb32_r1 stamp=0 len=0.0483s Time=0.0483 rel_err=-0.0006499792960661924 samples=15372 in=14541
+r1 gomp perf   p32  size  1024 nb  32 ib  16    0.0483 s   29.7062 GFlops  other_cpu 0%  (2 sec)
+r1 gomp stamp  p32  size  1024 nb  32 ib  16    0.0443 s   32.3368 GFlops  other_cpu 0%  (2 sec)
+r1 iomp pass   p32  size  1024 nb  32 ib  16    0.0376 s   38.1531 GFlops  other_cpu 0%  (2 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb32_r1 stamp=0 len=0.0376s Time=0.0376 rel_err=-0.0010727127659573414 samples=12217 in=10923
+r1 iomp perf   p32  size  1024 nb  32 ib  16    0.0376 s   38.1766 GFlops  other_cpu 0%  (4 sec)
+r1 iomp stamp  p32  size  1024 nb  32 ib  16    0.0374 s   38.3595 GFlops  other_cpu 0%  (4 sec)
+r1 iomp pass   p32  size  1024 nb  64 ib  32    0.0161 s   88.9207 GFlops  other_cpu 0%  (4 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb64_r1 stamp=0 len=0.0509s Time=0.0509 rel_err=0.0004212180746562772 samples=14356 in=13205
+r1 iomp perf   p32  size  1024 nb  64 ib  32    0.0509 s   28.1581 GFlops  other_cpu 0%  (5 sec)
+r1 iomp stamp  p32  size  1024 nb  64 ib  32    0.0159 s   90.2417 GFlops  other_cpu 0%  (6 sec)
+r1 gomp pass   p32  size  1024 nb  64 ib  32    0.0184 s   77.7681 GFlops  other_cpu 0%  (6 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb64_r1 stamp=0 len=0.0200s Time=0.02 rel_err=0.002400949999999992 samples=6533 in=5612
+r1 gomp perf   p32  size  1024 nb  64 ib  32    0.0200 s   71.5302 GFlops  other_cpu 0%  (7 sec)
+r1 gomp stamp  p32  size  1024 nb  64 ib  32    0.0167 s   85.8264 GFlops  other_cpu 0%  (7 sec)
+r1 gomp pass   p32  size  1024 nb  96 ib  32    0.0148 s   96.5956 GFlops  other_cpu 0%  (8 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb96_r1 stamp=0 len=0.0226s Time=0.0226 rel_err=-0.00014115044247772868 samples=7322 in=6430
+r1 gomp perf   p32  size  1024 nb  96 ib  32    0.0226 s   63.4615 GFlops  other_cpu 0%  (9 sec)
+r1 gomp stamp  p32  size  1024 nb  96 ib  32    0.0151 s   94.7340 GFlops  other_cpu 0%  (9 sec)
+r1 iomp pass   p32  size  1024 nb  96 ib  32    0.0170 s   84.4680 GFlops  other_cpu 0%  (9 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb96_r1 stamp=0 len=0.0175s Time=0.0175 rel_err=-0.0022602857142857225 samples=5369 in=4371
+r1 iomp perf   p32  size  1024 nb  96 ib  32    0.0175 s   82.1308 GFlops  other_cpu 0%  (10 sec)
+r1 iomp stamp  p32  size  1024 nb  96 ib  32    0.0155 s   92.6440 GFlops  other_cpu 0%  (11 sec)
+r1 iomp pass   p32  size  1024 nb 128 ib  32    0.0190 s   75.4531 GFlops  other_cpu 0%  (11 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb128_r1 stamp=0 len=0.0196s Time=0.0196 rel_err=3.505102040830028e-05 samples=6093 in=5167
+r1 iomp perf   p32  size  1024 nb 128 ib  32    0.0196 s   73.1583 GFlops  other_cpu 0%  (12 sec)
+r1 iomp stamp  p32  size  1024 nb 128 ib  32    0.0185 s   77.5800 GFlops  other_cpu 0%  (12 sec)
+r1 gomp pass   p32  size  1024 nb 128 ib  32    0.0240 s   59.7379 GFlops  other_cpu 0%  (12 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb128_r1 stamp=0 len=0.0252s Time=0.0252 rel_err=-0.00034075396825386517 samples=8124 in=7321
+r1 gomp perf   p32  size  1024 nb 128 ib  32    0.0252 s   56.9247 GFlops  other_cpu 0%  (14 sec)
+r1 gomp stamp  p32  size  1024 nb 128 ib  32    0.0205 s   69.9590 GFlops  other_cpu 0%  (14 sec)
+r1 gomp pass   p32  size  1024 nb 192 ib  36    0.0333 s   42.9947 GFlops  other_cpu 0%  (14 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb192_r1 stamp=0 len=0.0323s Time=0.0323 rel_err=-0.0008112383900929541 samples=10356 in=9494
+r1 gomp perf   p32  size  1024 nb 192 ib  36    0.0323 s   44.4294 GFlops  other_cpu 0%  (15 sec)
+r1 gomp stamp  p32  size  1024 nb 192 ib  36    0.0228 s   62.8492 GFlops  other_cpu 0%  (16 sec)
+r1 iomp pass   p32  size  1024 nb 192 ib  36    0.0259 s   55.3022 GFlops  other_cpu 0%  (16 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb192_r1 stamp=0 len=0.0255s Time=0.0255 rel_err=0.0017848235294119204 samples=8035 in=7128
+r1 iomp perf   p32  size  1024 nb 192 ib  36    0.0255 s   56.1312 GFlops  other_cpu 0%  (17 sec)
+r1 iomp stamp  p32  size  1024 nb 192 ib  36    0.0250 s   57.2453 GFlops  other_cpu 0%  (17 sec)
+r1 iomp pass   p32  size  2048 nb  32 ib  16    0.2221 s   51.5944 GFlops  other_cpu 0%  (18 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb32_r1 stamp=0 len=0.2299s Time=0.2299 rel_err=0.00013989995650295553 samples=72384 in=71438
+r1 iomp perf   p32  size  2048 nb  32 ib  16    0.2299 s   49.8493 GFlops  other_cpu 0%  (20 sec)
+r1 iomp stamp  p32  size  2048 nb  32 ib  16    0.2313 s   49.5557 GFlops  other_cpu 0%  (20 sec)
+r1 gomp pass   p32  size  2048 nb  32 ib  16    0.2460 s   46.5950 GFlops  other_cpu 0%  (21 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb32_r1 stamp=0 len=0.2587s Time=0.2587 rel_err=-0.00012898337843052988 samples=83101 in=81366
+r1 gomp perf   p32  size  2048 nb  32 ib  16    0.2587 s   44.3112 GFlops  other_cpu 0%  (23 sec)
+r1 gomp stamp  p32  size  2048 nb  32 ib  16    0.2557 s   44.8220 GFlops  other_cpu 0%  (23 sec)
+r1 gomp pass   p32  size  2048 nb  64 ib  32    0.0629 s  182.3558 GFlops  other_cpu 0%  (23 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb64_r1 stamp=0 len=0.0689s Time=0.0689 rel_err=-0.0006708563134978018 samples=22678 in=20890
+r1 gomp perf   p32  size  2048 nb  64 ib  32    0.0689 s  166.4715 GFlops  other_cpu 0%  (25 sec)
+r1 gomp stamp  p32  size  2048 nb  64 ib  32    0.0602 s  190.3495 GFlops  other_cpu 0%  (25 sec)
+r1 iomp pass   p32  size  2048 nb  64 ib  32    0.0549 s  208.9258 GFlops  other_cpu 0%  (25 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb64_r1 stamp=0 len=0.0563s Time=0.0563 rel_err=0.0007572468916518695 samples=19430 in=16697
+r1 iomp perf   p32  size  2048 nb  64 ib  32    0.0563 s  203.4440 GFlops  other_cpu 0%  (27 sec)
+r1 iomp stamp  p32  size  2048 nb  64 ib  32    0.0538 s  213.0658 GFlops  other_cpu 0%  (27 sec)
+r1 iomp pass   p32  size  2048 nb  96 ib  48    0.0405 s  283.1991 GFlops  other_cpu 0%  (28 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb96_r1 stamp=0 len=0.0410s Time=0.041 rel_err=0.00019753658536579327 samples=14570 in=12081
+r1 iomp perf   p32  size  2048 nb  96 ib  48    0.0410 s  279.5189 GFlops  other_cpu 0%  (29 sec)
+r1 iomp stamp  p32  size  2048 nb  96 ib  48    0.0395 s  290.4049 GFlops  other_cpu 0%  (29 sec)
+r1 gomp pass   p32  size  2048 nb  96 ib  48    0.0464 s  246.9619 GFlops  other_cpu 0%  (29 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb96_r1 stamp=0 len=0.0554s Time=0.0554 rel_err=-0.0006453249097471768 samples=18414 in=16718
+r1 gomp perf   p32  size  2048 nb  96 ib  48    0.0554 s  207.0380 GFlops  other_cpu 0%  (31 sec)
+r1 gomp stamp  p32  size  2048 nb  96 ib  48    0.0539 s  212.5638 GFlops  other_cpu 0%  (31 sec)
+r1 gomp pass   p32  size  2048 nb 128 ib  32    0.0453 s  253.0054 GFlops  other_cpu 0%  (31 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb128_r1 stamp=0 len=0.0550s Time=0.055 rel_err=0.0008007454545454838 samples=18474 in=16576
+r1 gomp perf   p32  size  2048 nb 128 ib  32    0.0550 s  208.2376 GFlops  other_cpu 0%  (33 sec)
+r1 gomp stamp  p32  size  2048 nb 128 ib  32    0.0464 s  246.7807 GFlops  other_cpu 0%  (33 sec)
+r1 iomp pass   p32  size  2048 nb 128 ib  32    0.0399 s  287.1507 GFlops  other_cpu 0%  (33 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb128_r1 stamp=0 len=0.0414s Time=0.0414 rel_err=0.0005951449275362297 samples=14279 in=12001
+r1 iomp perf   p32  size  2048 nb 128 ib  32    0.0414 s  276.7114 GFlops  other_cpu 0%  (35 sec)
+r1 iomp stamp  p32  size  2048 nb 128 ib  32    0.0403 s  284.6193 GFlops  other_cpu 0%  (35 sec)
+r1 iomp pass   p32  size  2048 nb 192 ib  32    0.0497 s  230.8435 GFlops  other_cpu 0%  (35 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb192_r1 stamp=0 len=0.0513s Time=0.0513 rel_err=0.00026159844054594617 samples=17370 in=15157
+r1 iomp perf   p32  size  2048 nb 192 ib  32    0.0513 s  223.3842 GFlops  other_cpu 0%  (37 sec)
+r1 iomp stamp  p32  size  2048 nb 192 ib  32    0.0682 s  168.1631 GFlops  other_cpu 0%  (37 sec)
+r1 gomp pass   p32  size  2048 nb 192 ib  32    0.0614 s  186.7063 GFlops  other_cpu 0%  (37 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb192_r1 stamp=0 len=0.0702s Time=0.0702 rel_err=-0.0005558404558404661 samples=23361 in=21584
+r1 gomp perf   p32  size  2048 nb 192 ib  32    0.0702 s  163.3691 GFlops  other_cpu 0%  (39 sec)
+r1 gomp stamp  p32  size  2048 nb 192 ib  32    0.0558 s  205.3518 GFlops  other_cpu 0%  (39 sec)
+r1 gomp pass   p32  size  4096 nb  32 ib  16    2.1570 s   42.4934 GFlops  other_cpu 0%  (41 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb32_r1 stamp=0 len=2.4079s Time=2.4079 rel_err=-5.073300386232539e-06 samples=76692 in=76421
+r1 gomp perf   p32  size  4096 nb  32 ib  16    2.4079 s   38.0664 GFlops  other_cpu 0%  (46 sec)
+r1 gomp stamp  p32  size  4096 nb  32 ib  16    2.2159 s   41.3640 GFlops  other_cpu 0%  (48 sec)
+r1 iomp pass   p32  size  4096 nb  32 ib  16    1.6619 s   55.1536 GFlops  other_cpu 0%  (50 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb32_r1 stamp=0 len=1.6478s Time=1.6478 rel_err=1.595217866258559e-05 samples=52416 in=52074
+r1 iomp perf   p32  size  4096 nb  32 ib  16    1.6478 s   55.6245 GFlops  other_cpu 0%  (54 sec)
+r1 iomp stamp  p32  size  4096 nb  32 ib  16    1.6166 s   56.6976 GFlops  other_cpu 0%  (56 sec)
+r1 iomp pass   p32  size  4096 nb  64 ib  32    0.3198 s  286.6027 GFlops  other_cpu 0%  (57 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb64_r1 stamp=0 len=0.3234s Time=0.3234 rel_err=-0.00013893630179343701 samples=10205 in=9914
+r1 iomp perf   p32  size  4096 nb  64 ib  32    0.3234 s  283.4642 GFlops  other_cpu 0%  (58 sec)
+r1 iomp stamp  p32  size  4096 nb  64 ib  32    0.3140 s  291.8798 GFlops  other_cpu 0%  (59 sec)
+r1 gomp pass   p32  size  4096 nb  64 ib  32    0.3477 s  263.5885 GFlops  other_cpu 0%  (60 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb64_r1 stamp=0 len=0.3416s Time=0.3416 rel_err=-0.0001037734192038077 samples=10864 in=10590
+r1 gomp perf   p32  size  4096 nb  64 ib  32    0.3416 s  268.3564 GFlops  other_cpu 0%  (61 sec)
+r1 gomp stamp  p32  size  4096 nb  64 ib  32    0.3403 s  269.3860 GFlops  other_cpu 0%  (62 sec)
+r1 gomp pass   p32  size  4096 nb  96 ib  48    0.2377 s  385.5438 GFlops  other_cpu 0%  (62 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb96_r1 stamp=0 len=0.2236s Time=0.2236 rel_err=0.0001762880143113295 samples=14161 in=13617
+r1 gomp perf   p32  size  4096 nb  96 ib  48    0.2236 s  409.8624 GFlops  other_cpu 0%  (64 sec)
+r1 gomp stamp  p32  size  4096 nb  96 ib  48    0.2286 s  401.0120 GFlops  other_cpu 0%  (64 sec)
+r1 iomp pass   p32  size  4096 nb  96 ib  48    0.2029 s  451.7321 GFlops  other_cpu 0%  (65 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb96_r1 stamp=0 len=0.2014s Time=0.2014 rel_err=3.0422045680349654e-05 samples=13391 in=12584
+r1 iomp perf   p32  size  4096 nb  96 ib  48    0.2014 s  455.1032 GFlops  other_cpu 0%  (66 sec)
+r1 iomp stamp  p32  size  4096 nb  96 ib  48    0.1968 s  465.8513 GFlops  other_cpu 0%  (67 sec)
+r1 iomp pass   p32  size  4096 nb 128 ib  64    0.1733 s  529.0319 GFlops  other_cpu 0%  (68 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb128_r1 stamp=0 len=0.1832s Time=0.1832 rel_err=-3.4263100436675646e-05 samples=12884 in=11411
+r1 iomp perf   p32  size  4096 nb 128 ib  64    0.1832 s  500.3494 GFlops  other_cpu 0%  (69 sec)
+r1 iomp stamp  p32  size  4096 nb 128 ib  64    0.1724 s  531.6591 GFlops  other_cpu 0%  (70 sec)
+r1 gomp pass   p32  size  4096 nb 128 ib  64    0.1963 s  466.8870 GFlops  other_cpu 0%  (70 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb128_r1 stamp=0 len=0.1977s Time=0.1977 rel_err=0.00022184117349537423 samples=12640 in=12101
+r1 gomp perf   p32  size  4096 nb 128 ib  64    0.1977 s  463.5380 GFlops  other_cpu 0%  (72 sec)
+r1 gomp stamp  p32  size  4096 nb 128 ib  64    0.1960 s  467.6657 GFlops  other_cpu 0%  (72 sec)
+r1 gomp pass   p32  size  4096 nb 192 ib  64    0.1859 s  492.9764 GFlops  other_cpu 0%  (73 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb192_r1 stamp=0 len=0.1891s Time=0.1891 rel_err=-0.00015469592808027024 samples=12156 in=11611
+r1 gomp perf   p32  size  4096 nb 192 ib  64    0.1891 s  484.8032 GFlops  other_cpu 0%  (74 sec)
+r1 gomp stamp  p32  size  4096 nb 192 ib  64    0.1868 s  490.6162 GFlops  other_cpu 0%  (75 sec)
+r1 iomp pass   p32  size  4096 nb 192 ib  64    0.1727 s  530.7255 GFlops  other_cpu 0%  (75 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb192_r1 stamp=0 len=0.1651s Time=0.1651 rel_err=-0.00026874621441543326 samples=11654 in=10312
+r1 iomp perf   p32  size  4096 nb 192 ib  64    0.1651 s  555.3304 GFlops  other_cpu 0%  (77 sec)
+r1 iomp stamp  p32  size  4096 nb 192 ib  64    0.1650 s  555.5799 GFlops  other_cpu 0%  (77 sec)
+--- round 1 終わり:  00:51:32 up 11:07,  1 user,  load average: 7.02, 2.39, 0.87 / other_cpu=0% ---
+[reduce_perf] perf_iomp_p32_s1024_nb32_r2 stamp=0 len=0.0390s Time=0.039 rel_err=0.0004825641025641724 samples=12815 in=11465
+r2 iomp perf   p32  size  1024 nb  32 ib  16    0.0390 s   36.7479 GFlops  other_cpu 0%  (79 sec)
+r2 iomp stamp  p32  size  1024 nb  32 ib  16    0.0363 s   39.5422 GFlops  other_cpu 0%  (79 sec)
+r2 iomp pass   p32  size  1024 nb  32 ib  16    0.0379 s   37.7813 GFlops  other_cpu 0%  (79 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb32_r2 stamp=0 len=0.0445s Time=0.0445 rel_err=-0.0009224044943819202 samples=14277 in=13404
+r2 gomp perf   p32  size  1024 nb  32 ib  16    0.0445 s   32.2512 GFlops  other_cpu 0%  (80 sec)
+r2 gomp stamp  p32  size  1024 nb  32 ib  16    0.0438 s   32.6970 GFlops  other_cpu 0%  (81 sec)
+r2 gomp pass   p32  size  1024 nb  32 ib  16    0.0404 s   35.5143 GFlops  other_cpu 0%  (81 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb64_r2 stamp=0 len=0.0196s Time=0.0196 rel_err=-0.000783265306122435 samples=6381 in=5500
+r2 gomp perf   p32  size  1024 nb  64 ib  32    0.0196 s   73.2224 GFlops  other_cpu 0%  (82 sec)
+r2 gomp stamp  p32  size  1024 nb  64 ib  32    0.0142 s  100.6255 GFlops  other_cpu 0%  (82 sec)
+r2 gomp pass   p32  size  1024 nb  64 ib  32    0.0165 s   86.7937 GFlops  other_cpu 0%  (82 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb64_r2 stamp=0 len=0.0175s Time=0.0175 rel_err=0.0018141714285713204 samples=5399 in=4385
+r2 iomp perf   p32  size  1024 nb  64 ib  32    0.0175 s   81.7979 GFlops  other_cpu 0%  (84 sec)
+r2 iomp stamp  p32  size  1024 nb  64 ib  32    0.0161 s   89.0537 GFlops  other_cpu 0%  (84 sec)
+r2 iomp pass   p32  size  1024 nb  64 ib  32    0.0160 s   89.8507 GFlops  other_cpu 0%  (84 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb96_r2 stamp=0 len=0.0177s Time=0.0177 rel_err=0.000577514124293825 samples=5287 in=4340
+r2 iomp perf   p32  size  1024 nb  96 ib  32    0.0177 s   80.9707 GFlops  other_cpu 0%  (85 sec)
+r2 iomp stamp  p32  size  1024 nb  96 ib  32    0.0157 s   91.4326 GFlops  other_cpu 0%  (86 sec)
+r2 iomp pass   p32  size  1024 nb  96 ib  32    0.0159 s   89.8910 GFlops  other_cpu 0%  (86 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb96_r2 stamp=0 len=0.0208s Time=0.0208 rel_err=8.990384615489683e-06 samples=6576 in=5767
+r2 gomp perf   p32  size  1024 nb  96 ib  32    0.0208 s   68.9424 GFlops  other_cpu 0%  (87 sec)
+r2 gomp stamp  p32  size  1024 nb  96 ib  32    0.0146 s   98.3619 GFlops  other_cpu 0%  (87 sec)
+r2 gomp pass   p32  size  1024 nb  96 ib  32    0.0143 s  100.5028 GFlops  other_cpu 0%  (87 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb128_r2 stamp=0 len=0.0250s Time=0.025 rel_err=-0.0007920399999999939 samples=8084 in=7294
+r2 gomp perf   p32  size  1024 nb 128 ib  32    0.0250 s   57.4040 GFlops  other_cpu 0%  (89 sec)
+r2 gomp stamp  p32  size  1024 nb 128 ib  32    0.0396 s   36.1970 GFlops  other_cpu 0%  (89 sec)
+r2 gomp pass   p32  size  1024 nb 128 ib  32    0.0213 s   67.2490 GFlops  other_cpu 0%  (89 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb128_r2 stamp=0 len=0.0196s Time=0.0196 rel_err=0.0001427040816327703 samples=6060 in=5120
+r2 iomp perf   p32  size  1024 nb 128 ib  32    0.0196 s   73.1512 GFlops  other_cpu 0%  (90 sec)
+r2 iomp stamp  p32  size  1024 nb 128 ib  32    0.0178 s   80.4799 GFlops  other_cpu 0%  (90 sec)
+r2 iomp pass   p32  size  1024 nb 128 ib  32    0.0181 s   79.2182 GFlops  other_cpu 0%  (91 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb192_r2 stamp=0 len=0.0279s Time=0.0279 rel_err=0.0002469534050178846 samples=8623 in=7713
+r2 iomp perf   p32  size  1024 nb 192 ib  36    0.0279 s   51.3835 GFlops  other_cpu 0%  (92 sec)
+r2 iomp stamp  p32  size  1024 nb 192 ib  36    0.0245 s   58.4090 GFlops  other_cpu 0%  (92 sec)
+r2 iomp pass   p32  size  1024 nb 192 ib  36    0.0243 s   59.0195 GFlops  other_cpu 0%  (92 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb192_r2 stamp=0 len=0.0273s Time=0.0273 rel_err=0.001110842490842515 samples=8769 in=7977
+r2 gomp perf   p32  size  1024 nb 192 ib  36    0.0273 s   52.4661 GFlops  other_cpu 0%  (94 sec)
+r2 gomp stamp  p32  size  1024 nb 192 ib  36    0.0220 s   65.0725 GFlops  other_cpu 0%  (94 sec)
+r2 gomp pass   p32  size  1024 nb 192 ib  36    0.0220 s   65.1207 GFlops  other_cpu 0%  (94 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb32_r2 stamp=0 len=0.2592s Time=0.2592 rel_err=5.356867283968664e-05 samples=83400 in=81735
+r2 gomp perf   p32  size  2048 nb  32 ib  16    0.2592 s   44.2178 GFlops  other_cpu 0%  (96 sec)
+r2 gomp stamp  p32  size  2048 nb  32 ib  16    0.2595 s   44.1615 GFlops  other_cpu 0%  (96 sec)
+r2 gomp pass   p32  size  2048 nb  32 ib  16    0.2610 s   43.9161 GFlops  other_cpu 0%  (97 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb32_r2 stamp=0 len=0.2317s Time=0.2317 rel_err=9.397928355644977e-05 samples=72877 in=71935
+r2 iomp perf   p32  size  2048 nb  32 ib  16    0.2317 s   49.4642 GFlops  other_cpu 0%  (99 sec)
+r2 iomp stamp  p32  size  2048 nb  32 ib  16    0.2286 s   50.1314 GFlops  other_cpu 0%  (99 sec)
+r2 iomp pass   p32  size  2048 nb  32 ib  16    0.2241 s   51.1338 GFlops  other_cpu 0%  (100 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb64_r2 stamp=0 len=0.0558s Time=0.0558 rel_err=0.0008636379928315946 samples=19440 in=16688
+r2 iomp perf   p32  size  2048 nb  64 ib  32    0.0558 s  205.2402 GFlops  other_cpu 0%  (101 sec)
+r2 iomp stamp  p32  size  2048 nb  64 ib  32    0.0539 s  212.5552 GFlops  other_cpu 0%  (101 sec)
+r2 iomp pass   p32  size  2048 nb  64 ib  32    0.0538 s  213.0696 GFlops  other_cpu 0%  (102 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb64_r2 stamp=0 len=0.0660s Time=0.066 rel_err=-5.4848484849052755e-06 samples=21894 in=20107
+r2 gomp perf   p32  size  2048 nb  64 ib  32    0.0660 s  173.6749 GFlops  other_cpu 0%  (103 sec)
+r2 gomp stamp  p32  size  2048 nb  64 ib  32    0.0686 s  167.0710 GFlops  other_cpu 0%  (103 sec)
+r2 gomp pass   p32  size  2048 nb  64 ib  32    0.0545 s  210.3959 GFlops  other_cpu 0%  (104 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb96_r2 stamp=0 len=0.0546s Time=0.0546 rel_err=0.0003154029304028905 samples=18196 in=16350
+r2 gomp perf   p32  size  2048 nb  96 ib  48    0.0546 s  209.8683 GFlops  other_cpu 0%  (105 sec)
+r2 gomp stamp  p32  size  2048 nb  96 ib  48    0.0548 s  209.2378 GFlops  other_cpu 0%  (105 sec)
+r2 gomp pass   p32  size  2048 nb  96 ib  48    0.0554 s  207.0138 GFlops  other_cpu 0%  (106 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb96_r2 stamp=0 len=0.0416s Time=0.0416 rel_err=-0.000848269230769097 samples=14575 in=12055
+r2 iomp perf   p32  size  2048 nb  96 ib  48    0.0416 s  275.7780 GFlops  other_cpu 0%  (107 sec)
+r2 iomp stamp  p32  size  2048 nb  96 ib  48    0.0399 s  287.5767 GFlops  other_cpu 0%  (107 sec)
+r2 iomp pass   p32  size  2048 nb  96 ib  48    0.0401 s  286.0554 GFlops  other_cpu 0%  (107 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb128_r2 stamp=0 len=0.0413s Time=0.0413 rel_err=-3.4721549636841285e-05 samples=14338 in=12071
+r2 iomp perf   p32  size  2048 nb 128 ib  32    0.0413 s  277.5565 GFlops  other_cpu 0%  (109 sec)
+r2 iomp stamp  p32  size  2048 nb 128 ib  32    0.0398 s  288.2423 GFlops  other_cpu 0%  (109 sec)
+r2 iomp pass   p32  size  2048 nb 128 ib  32    0.0403 s  284.1684 GFlops  other_cpu 0%  (109 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb128_r2 stamp=0 len=0.0628s Time=0.0628 rel_err=-0.00020668789808910468 samples=19492 in=18675
+r2 gomp perf   p32  size  2048 nb 128 ib  32    0.0628 s  182.5579 GFlops  other_cpu 0%  (111 sec)
+r2 gomp stamp  p32  size  2048 nb 128 ib  32    0.0572 s  200.3650 GFlops  other_cpu 0%  (111 sec)
+r2 gomp pass   p32  size  2048 nb 128 ib  32    0.0524 s  218.5417 GFlops  other_cpu 0%  (111 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb192_r2 stamp=0 len=0.0644s Time=0.0644 rel_err=-0.0004656987577638681 samples=21485 in=19687
+r2 gomp perf   p32  size  2048 nb 192 ib  32    0.0644 s  178.0685 GFlops  other_cpu 0%  (113 sec)
+r2 gomp stamp  p32  size  2048 nb 192 ib  32    0.0519 s  220.6613 GFlops  other_cpu 0%  (113 sec)
+r2 gomp pass   p32  size  2048 nb 192 ib  32    0.0665 s  172.4463 GFlops  other_cpu 0%  (113 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb192_r2 stamp=0 len=0.0638s Time=0.0638 rel_err=-0.0007195297805642373 samples=19838 in=17562
+r2 iomp perf   p32  size  2048 nb 192 ib  32    0.0638 s  179.7904 GFlops  other_cpu 0%  (115 sec)
+r2 iomp stamp  p32  size  2048 nb 192 ib  32    0.0546 s  210.1010 GFlops  other_cpu 0%  (115 sec)
+r2 iomp pass   p32  size  2048 nb 192 ib  32    0.0504 s  227.2641 GFlops  other_cpu 0%  (115 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb32_r2 stamp=0 len=1.6103s Time=1.6103 rel_err=2.578028938711778e-05 samples=51358 in=51019
+r2 iomp perf   p32  size  4096 nb  32 ib  16    1.6103 s   56.9194 GFlops  other_cpu 0%  (119 sec)
+r2 iomp stamp  p32  size  4096 nb  32 ib  16    1.6256 s   56.3836 GFlops  other_cpu 0%  (121 sec)
+r2 iomp pass   p32  size  4096 nb  32 ib  16    1.6319 s   56.1675 GFlops  other_cpu 0%  (123 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb32_r2 stamp=0 len=2.2218s Time=2.2218 rel_err=4.245206589316067e-06 samples=70689 in=70409
+r2 gomp perf   p32  size  4096 nb  32 ib  16    2.2218 s   41.2545 GFlops  other_cpu 0%  (127 sec)
+r2 gomp stamp  p32  size  4096 nb  32 ib  16    2.2824 s   40.1595 GFlops  other_cpu 0%  (130 sec)
+r2 gomp pass   p32  size  4096 nb  32 ib  16    2.1846 s   41.9564 GFlops  other_cpu 0%  (132 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb64_r2 stamp=0 len=0.3417s Time=0.3417 rel_err=-4.5405326309528744e-05 samples=10849 in=10581
+r2 gomp perf   p32  size  4096 nb  64 ib  32    0.3417 s  268.2597 GFlops  other_cpu 0%  (134 sec)
+r2 gomp stamp  p32  size  4096 nb  64 ib  32    0.3302 s  277.6266 GFlops  other_cpu 0%  (135 sec)
+r2 gomp pass   p32  size  4096 nb  64 ib  32    0.3451 s  265.6053 GFlops  other_cpu 0%  (135 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb64_r2 stamp=0 len=0.3168s Time=0.3168 rel_err=-9.946338383772196e-06 samples=9974 in=9695
+r2 iomp perf   p32  size  4096 nb  64 ib  32    0.3168 s  289.3340 GFlops  other_cpu 0%  (137 sec)
+r2 iomp stamp  p32  size  4096 nb  64 ib  32    0.3148 s  291.2074 GFlops  other_cpu 0%  (137 sec)
+r2 iomp pass   p32  size  4096 nb  64 ib  32    0.3199 s  286.5177 GFlops  other_cpu 0%  (138 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb96_r2 stamp=0 len=0.2032s Time=0.2032 rel_err=0.00012564468503948359 samples=13242 in=12507
+r2 iomp perf   p32  size  4096 nb  96 ib  48    0.2032 s  451.0246 GFlops  other_cpu 0%  (139 sec)
+r2 iomp stamp  p32  size  4096 nb  96 ib  48    0.1982 s  462.5695 GFlops  other_cpu 0%  (140 sec)
+r2 iomp pass   p32  size  4096 nb  96 ib  48    0.1994 s  459.7318 GFlops  other_cpu 0%  (141 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb96_r2 stamp=0 len=0.2417s Time=0.2417 rel_err=-0.00014791890773674908 samples=15386 in=14843
+r2 gomp perf   p32  size  4096 nb  96 ib  48    0.2417 s  379.2874 GFlops  other_cpu 0%  (142 sec)
+r2 gomp stamp  p32  size  4096 nb  96 ib  48    0.2190 s  418.5278 GFlops  other_cpu 0%  (143 sec)
+r2 gomp pass   p32  size  4096 nb  96 ib  48    0.2249 s  407.5951 GFlops  other_cpu 0%  (143 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb128_r2 stamp=0 len=0.2048s Time=0.2048 rel_err=-7.847167968753118e-05 samples=13047 in=12494
+r2 gomp perf   p32  size  4096 nb 128 ib  64    0.2048 s  447.5988 GFlops  other_cpu 0%  (145 sec)
+r2 gomp stamp  p32  size  4096 nb 128 ib  64    0.1969 s  465.5641 GFlops  other_cpu 0%  (145 sec)
+r2 gomp pass   p32  size  4096 nb 128 ib  64    0.1955 s  468.8878 GFlops  other_cpu 0%  (146 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb128_r2 stamp=0 len=0.1745s Time=0.1745 rel_err=-0.00023810315186231564 samples=12355 in=10906
+r2 iomp perf   p32  size  4096 nb 128 ib  64    0.1745 s  525.3996 GFlops  other_cpu 0%  (147 sec)
+r2 iomp stamp  p32  size  4096 nb 128 ib  64    0.1730 s  529.9135 GFlops  other_cpu 0%  (148 sec)
+r2 iomp pass   p32  size  4096 nb 128 ib  64    0.1730 s  529.6740 GFlops  other_cpu 0%  (148 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb192_r2 stamp=0 len=0.1666s Time=0.1666 rel_err=0.0001854081632653431 samples=11666 in=10293
+r2 iomp perf   p32  size  4096 nb 192 ib  64    0.1666 s  550.0782 GFlops  other_cpu 0%  (150 sec)
+r2 iomp stamp  p32  size  4096 nb 192 ib  64    0.1667 s  549.8241 GFlops  other_cpu 0%  (150 sec)
+r2 iomp pass   p32  size  4096 nb 192 ib  64    0.1660 s  552.2123 GFlops  other_cpu 0%  (151 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb192_r2 stamp=0 len=0.1879s Time=0.1879 rel_err=3.941990420429517e-05 samples=12138 in=11594
+r2 gomp perf   p32  size  4096 nb 192 ib  64    0.1879 s  487.8019 GFlops  other_cpu 0%  (152 sec)
+r2 gomp stamp  p32  size  4096 nb 192 ib  64    0.1860 s  492.8162 GFlops  other_cpu 0%  (153 sec)
+r2 gomp pass   p32  size  4096 nb 192 ib  64    0.1851 s  495.2339 GFlops  other_cpu 0%  (153 sec)
+--- round 2 終わり:  00:52:48 up 11:08,  1 user,  load average: 7.96, 3.46, 1.34 / other_cpu=0% ---
+r3 gomp stamp  p32  size  1024 nb  32 ib  16    0.0428 s   33.4616 GFlops  other_cpu 0%  (154 sec)
+r3 gomp pass   p32  size  1024 nb  32 ib  16    0.0452 s   31.7512 GFlops  other_cpu 0%  (154 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb32_r3 stamp=0 len=0.0468s Time=0.0468 rel_err=-0.0008938247863247674 samples=14966 in=14065
+r3 gomp perf   p32  size  1024 nb  32 ib  16    0.0468 s   30.6646 GFlops  other_cpu 0%  (155 sec)
+r3 iomp stamp  p32  size  1024 nb  32 ib  16    0.0370 s   38.7608 GFlops  other_cpu 0%  (156 sec)
+r3 iomp pass   p32  size  1024 nb  32 ib  16    0.0373 s   38.4313 GFlops  other_cpu 0%  (156 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb32_r3 stamp=0 len=0.0397s Time=0.0397 rel_err=-0.00023937027707793563 samples=12727 in=11402
+r3 iomp perf   p32  size  1024 nb  32 ib  16    0.0397 s   36.1267 GFlops  other_cpu 0%  (157 sec)
+r3 iomp stamp  p32  size  1024 nb  64 ib  32    0.0290 s   49.4228 GFlops  other_cpu 0%  (157 sec)
+r3 iomp pass   p32  size  1024 nb  64 ib  32    0.0162 s   88.3563 GFlops  other_cpu 0%  (157 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb64_r3 stamp=0 len=0.0171s Time=0.0171 rel_err=-0.0015815204678362792 samples=5398 in=4349
+r3 iomp perf   p32  size  1024 nb  64 ib  32    0.0171 s   83.9926 GFlops  other_cpu 0%  (159 sec)
+r3 gomp stamp  p32  size  1024 nb  64 ib  32    0.0158 s   90.9405 GFlops  other_cpu 0%  (159 sec)
+r3 gomp pass   p32  size  1024 nb  64 ib  32    0.0172 s   83.3408 GFlops  other_cpu 0%  (159 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb64_r3 stamp=0 len=0.0211s Time=0.0211 rel_err=0.0015547393364929067 samples=6877 in=5938
+r3 gomp perf   p32  size  1024 nb  64 ib  32    0.0211 s   67.8565 GFlops  other_cpu 0%  (160 sec)
+r3 gomp stamp  p32  size  1024 nb  96 ib  32    0.0140 s  102.7611 GFlops  other_cpu 0%  (161 sec)
+r3 gomp pass   p32  size  1024 nb  96 ib  32    0.0144 s   99.6694 GFlops  other_cpu 0%  (161 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb96_r3 stamp=0 len=0.0190s Time=0.019 rel_err=0.00019431578947384494 samples=6259 in=5396
+r3 gomp perf   p32  size  1024 nb  96 ib  32    0.0190 s   75.4624 GFlops  other_cpu 0%  (162 sec)
+r3 iomp stamp  p32  size  1024 nb  96 ib  32    0.0153 s   93.9055 GFlops  other_cpu 0%  (162 sec)
+r3 iomp pass   p32  size  1024 nb  96 ib  32    0.0160 s   89.8453 GFlops  other_cpu 0%  (162 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb96_r3 stamp=0 len=0.0172s Time=0.0171 rel_err=0.002946666666666778 samples=5405 in=4418
+r3 iomp perf   p32  size  1024 nb  96 ib  32    0.0171 s   83.6165 GFlops  other_cpu 0%  (164 sec)
+r3 iomp stamp  p32  size  1024 nb 128 ib  32    0.0180 s   79.6579 GFlops  other_cpu 0%  (164 sec)
+r3 iomp pass   p32  size  1024 nb 128 ib  32    0.0180 s   79.5294 GFlops  other_cpu 0%  (164 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb128_r3 stamp=0 len=0.0197s Time=0.0197 rel_err=-2.4365482233357838e-05 samples=6282 in=5324
+r3 iomp perf   p32  size  1024 nb 128 ib  32    0.0197 s   72.7944 GFlops  other_cpu 0%  (165 sec)
+r3 gomp stamp  p32  size  1024 nb 128 ib  32    0.0192 s   74.8529 GFlops  other_cpu 0%  (165 sec)
+r3 gomp pass   p32  size  1024 nb 128 ib  32    0.0172 s   83.3667 GFlops  other_cpu 0%  (166 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb128_r3 stamp=0 len=0.0268s Time=0.0268 rel_err=0.0005986567164179023 samples=8550 in=7723
+r3 gomp perf   p32  size  1024 nb 128 ib  32    0.0268 s   53.4735 GFlops  other_cpu 0%  (167 sec)
+r3 gomp stamp  p32  size  1024 nb 192 ib  36    0.0210 s   68.2969 GFlops  other_cpu 0%  (167 sec)
+r3 gomp pass   p32  size  1024 nb 192 ib  36    0.0218 s   65.6270 GFlops  other_cpu 0%  (167 sec)
+[reduce_perf] perf_gomp_p32_s1024_nb192_r3 stamp=0 len=0.0539s Time=0.0539 rel_err=-0.0005541187384045058 samples=15768 in=14995
+r3 gomp perf   p32  size  1024 nb 192 ib  36    0.0539 s   26.6165 GFlops  other_cpu 0%  (169 sec)
+r3 iomp stamp  p32  size  1024 nb 192 ib  36    0.0264 s   54.3235 GFlops  other_cpu 0%  (169 sec)
+r3 iomp pass   p32  size  1024 nb 192 ib  36    0.0254 s   56.3806 GFlops  other_cpu 0%  (169 sec)
+[reduce_perf] perf_iomp_p32_s1024_nb192_r3 stamp=0 len=0.0262s Time=0.0262 rel_err=7.854961832058119e-05 samples=8321 in=7408
+r3 iomp perf   p32  size  1024 nb 192 ib  36    0.0262 s   54.7259 GFlops  other_cpu 0%  (170 sec)
+r3 iomp stamp  p32  size  2048 nb  32 ib  16    0.2205 s   51.9918 GFlops  other_cpu 0%  (171 sec)
+r3 iomp pass   p32  size  2048 nb  32 ib  16    0.2258 s   50.7712 GFlops  other_cpu 0%  (171 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb32_r3 stamp=0 len=0.2286s Time=0.2286 rel_err=-0.00015188538932627983 samples=71845 in=70898
+r3 iomp perf   p32  size  2048 nb  32 ib  16    0.2286 s   50.1478 GFlops  other_cpu 0%  (173 sec)
+r3 gomp stamp  p32  size  2048 nb  32 ib  16    0.2664 s   43.0239 GFlops  other_cpu 0%  (174 sec)
+r3 gomp pass   p32  size  2048 nb  32 ib  16    0.2507 s   45.7252 GFlops  other_cpu 0%  (174 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb32_r3 stamp=0 len=0.2653s Time=0.2653 rel_err=0.0001202977761027101 samples=85293 in=83612
+r3 gomp perf   p32  size  2048 nb  32 ib  16    0.2653 s   43.1981 GFlops  other_cpu 0%  (176 sec)
+r3 gomp stamp  p32  size  2048 nb  64 ib  32    0.0632 s  181.3597 GFlops  other_cpu 0%  (177 sec)
+r3 gomp pass   p32  size  2048 nb  64 ib  32    0.0683 s  167.9218 GFlops  other_cpu 0%  (177 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb64_r3 stamp=0 len=0.0674s Time=0.0674 rel_err=-0.0006805489614243907 samples=22025 in=20522
+r3 gomp perf   p32  size  2048 nb  64 ib  32    0.0674 s  170.1786 GFlops  other_cpu 0%  (178 sec)
+r3 iomp stamp  p32  size  2048 nb  64 ib  32    0.0543 s  211.0019 GFlops  other_cpu 0%  (179 sec)
+r3 iomp pass   p32  size  2048 nb  64 ib  32    0.0553 s  207.2371 GFlops  other_cpu 0%  (179 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb64_r3 stamp=0 len=0.0565s Time=0.0565 rel_err=0.0005371150442477878 samples=19440 in=16716
+r3 iomp perf   p32  size  2048 nb  64 ib  32    0.0565 s  202.7713 GFlops  other_cpu 0%  (180 sec)
+r3 iomp stamp  p32  size  2048 nb  96 ib  48    0.0405 s  283.2275 GFlops  other_cpu 0%  (181 sec)
+r3 iomp pass   p32  size  2048 nb  96 ib  48    0.0421 s  272.4999 GFlops  other_cpu 0%  (181 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb96_r3 stamp=0 len=0.0413s Time=0.0413 rel_err=8.65859564164211e-05 samples=14553 in=12014
+r3 iomp perf   p32  size  2048 nb  96 ib  48    0.0413 s  277.5293 GFlops  other_cpu 0%  (182 sec)
+r3 gomp stamp  p32  size  2048 nb  96 ib  48    0.0537 s  213.5634 GFlops  other_cpu 0%  (183 sec)
+r3 gomp pass   p32  size  2048 nb  96 ib  48    0.0470 s  243.6667 GFlops  other_cpu 0%  (183 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb96_r3 stamp=0 len=0.0547s Time=0.0547 rel_err=-0.00011950639853736681 samples=18344 in=16478
+r3 gomp perf   p32  size  2048 nb  96 ib  48    0.0547 s  209.5768 GFlops  other_cpu 0%  (184 sec)
+r3 gomp stamp  p32  size  2048 nb 128 ib  32    0.0689 s  166.4384 GFlops  other_cpu 0%  (185 sec)
+r3 gomp pass   p32  size  2048 nb 128 ib  32    0.0523 s  219.3125 GFlops  other_cpu 0%  (185 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb128_r3 stamp=0 len=0.0544s Time=0.0544 rel_err=0.0007065441176472379 samples=18357 in=16506
+r3 gomp perf   p32  size  2048 nb 128 ib  32    0.0544 s  210.5523 GFlops  other_cpu 0%  (186 sec)
+r3 iomp stamp  p32  size  2048 nb 128 ib  32    0.0397 s  288.7131 GFlops  other_cpu 0%  (186 sec)
+r3 iomp pass   p32  size  2048 nb 128 ib  32    0.0400 s  286.2684 GFlops  other_cpu 0%  (187 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb128_r3 stamp=0 len=0.0422s Time=0.0422 rel_err=-0.00044675355450235146 samples=14406 in=12150
+r3 iomp perf   p32  size  2048 nb 128 ib  32    0.0422 s  271.7513 GFlops  other_cpu 0%  (188 sec)
+r3 iomp stamp  p32  size  2048 nb 192 ib  32    0.0499 s  229.8996 GFlops  other_cpu 0%  (188 sec)
+r3 iomp pass   p32  size  2048 nb 192 ib  32    0.0501 s  228.9122 GFlops  other_cpu 0%  (189 sec)
+[reduce_perf] perf_iomp_p32_s2048_nb192_r3 stamp=0 len=0.0517s Time=0.0517 rel_err=0.00010752417794975244 samples=17667 in=15394
+r3 iomp perf   p32  size  2048 nb 192 ib  32    0.0517 s  221.6917 GFlops  other_cpu 0%  (190 sec)
+r3 gomp stamp  p32  size  2048 nb 192 ib  32    0.0656 s  174.8036 GFlops  other_cpu 0%  (190 sec)
+r3 gomp pass   p32  size  2048 nb 192 ib  32    0.0626 s  182.9799 GFlops  other_cpu 0%  (191 sec)
+[reduce_perf] perf_gomp_p32_s2048_nb192_r3 stamp=0 len=0.0678s Time=0.0678 rel_err=0.0007274778761062521 samples=22687 in=20908
+r3 gomp perf   p32  size  2048 nb 192 ib  32    0.0678 s  168.9364 GFlops  other_cpu 0%  (192 sec)
+r3 gomp stamp  p32  size  4096 nb  32 ib  16    1.9343 s   47.3867 GFlops  other_cpu 0%  (194 sec)
+r3 gomp pass   p32  size  4096 nb  32 ib  16    2.1932 s   41.7933 GFlops  other_cpu 0%  (197 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb32_r3 stamp=0 len=2.3570s Time=2.357 rel_err=-1.0425965210106691e-05 samples=74850 in=74588
+r3 gomp perf   p32  size  4096 nb  32 ib  16    2.3570 s   38.8887 GFlops  other_cpu 0%  (201 sec)
+r3 iomp stamp  p32  size  4096 nb  32 ib  16    1.6217 s   56.5215 GFlops  other_cpu 0%  (203 sec)
+r3 iomp pass   p32  size  4096 nb  32 ib  16    1.6356 s   56.0406 GFlops  other_cpu 0%  (205 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb32_r3 stamp=0 len=1.6115s Time=1.6115 rel_err=4.989140553099109e-07 samples=51393 in=51052
+r3 iomp perf   p32  size  4096 nb  32 ib  16    1.6115 s   56.8784 GFlops  other_cpu 0%  (209 sec)
+r3 iomp stamp  p32  size  4096 nb  64 ib  32    0.3118 s  293.9803 GFlops  other_cpu 0%  (210 sec)
+r3 iomp pass   p32  size  4096 nb  64 ib  32    0.3422 s  267.8623 GFlops  other_cpu 0%  (210 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb64_r3 stamp=0 len=0.3173s Time=0.3173 rel_err=-1.8086983926897578e-05 samples=9994 in=9708
+r3 iomp perf   p32  size  4096 nb  64 ib  32    0.3173 s  288.8825 GFlops  other_cpu 0%  (212 sec)
+r3 gomp stamp  p32  size  4096 nb  64 ib  32    0.3380 s  271.1882 GFlops  other_cpu 0%  (213 sec)
+r3 gomp pass   p32  size  4096 nb  64 ib  32    0.3502 s  261.7251 GFlops  other_cpu 0%  (213 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb64_r3 stamp=0 len=0.3472s Time=0.3472 rel_err=-0.00011559043778801196 samples=11060 in=10789
+r3 gomp perf   p32  size  4096 nb  64 ib  32    0.3472 s  264.0290 GFlops  other_cpu 0%  (215 sec)
+r3 gomp stamp  p32  size  4096 nb  96 ib  48    0.2290 s  400.2382 GFlops  other_cpu 0%  (215 sec)
+r3 gomp pass   p32  size  4096 nb  96 ib  48    0.2240 s  409.2804 GFlops  other_cpu 0%  (216 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb96_r3 stamp=0 len=0.2233s Time=0.2233 rel_err=2.0335871025636154e-05 samples=14331 in=13786
+r3 gomp perf   p32  size  4096 nb  96 ib  48    0.2233 s  410.4740 GFlops  other_cpu 0%  (217 sec)
+r3 iomp stamp  p32  size  4096 nb  96 ib  48    0.1992 s  460.2145 GFlops  other_cpu 0%  (218 sec)
+r3 iomp pass   p32  size  4096 nb  96 ib  48    0.2004 s  457.4355 GFlops  other_cpu 0%  (219 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb96_r3 stamp=0 len=0.2002s Time=0.2002 rel_err=2.0769230769389902e-05 samples=13458 in=12528
+r3 iomp perf   p32  size  4096 nb  96 ib  48    0.2002 s  457.8353 GFlops  other_cpu 0%  (220 sec)
+r3 iomp stamp  p32  size  4096 nb 128 ib  64    0.1726 s  531.0488 GFlops  other_cpu 0%  (220 sec)
+r3 iomp pass   p32  size  4096 nb 128 ib  64    0.1738 s  527.2998 GFlops  other_cpu 0%  (221 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb128_r3 stamp=0 len=0.1745s Time=0.1745 rel_err=0.00013697994269352176 samples=12356 in=10879
+r3 iomp perf   p32  size  4096 nb 128 ib  64    0.1745 s  525.2000 GFlops  other_cpu 0%  (222 sec)
+r3 gomp stamp  p32  size  4096 nb 128 ib  64    0.1971 s  465.0223 GFlops  other_cpu 0%  (223 sec)
+r3 gomp pass   p32  size  4096 nb 128 ib  64    0.1962 s  467.2077 GFlops  other_cpu 0%  (224 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb128_r3 stamp=0 len=0.1968s Time=0.1968 rel_err=0.00023590447154479708 samples=12597 in=12044
+r3 gomp perf   p32  size  4096 nb 128 ib  64    0.1968 s  465.6521 GFlops  other_cpu 0%  (225 sec)
+r3 gomp stamp  p32  size  4096 nb 192 ib  64    0.1865 s  491.4888 GFlops  other_cpu 0%  (226 sec)
+r3 gomp pass   p32  size  4096 nb 192 ib  64    0.1862 s  492.2964 GFlops  other_cpu 0%  (226 sec)
+[reduce_perf] perf_gomp_p32_s4096_nb192_r3 stamp=0 len=0.1887s Time=0.1887 rel_err=1.9591944886046385e-05 samples=12146 in=11604
+r3 gomp perf   p32  size  4096 nb 192 ib  64    0.1887 s  485.7417 GFlops  other_cpu 0%  (228 sec)
+r3 iomp stamp  p32  size  4096 nb 192 ib  64    0.1650 s  555.5695 GFlops  other_cpu 0%  (228 sec)
+r3 iomp pass   p32  size  4096 nb 192 ib  64    0.1655 s  553.8407 GFlops  other_cpu 0%  (229 sec)
+[reduce_perf] perf_iomp_p32_s4096_nb192_r3 stamp=0 len=0.1644s Time=0.1644 rel_err=0.00017169099756703205 samples=11615 in=10263
+r3 iomp perf   p32  size  4096 nb 192 ib  64    0.1644 s  557.4521 GFlops  other_cpu 0%  (230 sec)
+--- round 3 終わり:  00:54:05 up 11:09,  1 user,  load average: 7.79, 4.30, 1.79 / other_cpu=0% ---
+[reduce_perfg] perfg_gomp_p32_s4096_nb32_r1 len=2.2766s samples=21663 in=21581 libgomp_leaf=14912 chains=165
+r1 gomp perfg  p32  size  4096 nb  32 ib  16    2.2766 s   40.2620 GFlops  other_cpu 0%  (244 sec)
+[reduce_perfg] perfg_gomp_p32_s4096_nb64_r1 len=0.3429s samples=3247 in=3165 libgomp_leaf=444 chains=64
+r1 gomp perfg  p32  size  4096 nb  64 ib  32    0.3429 s  267.3332 GFlops  other_cpu 0%  (254 sec)
+[reduce_perfg] perfg_gomp_p32_s4096_nb128_r1 len=0.1992s samples=1874 in=1793 libgomp_leaf=156 chains=17
+r1 gomp perfg  p32  size  4096 nb 128 ib  64    0.1992 s  460.2270 GFlops  other_cpu 0%  (263 sec)
+===== end (263 sec) =====
+--- 終了: 2026-11-25 00:54:38 ---
+ 00:54:38 up 11:10,  1 user,  load average: 5.01, 3.95, 1.76
+node 0 free: 122937 MB
+mean cpu MHz = 2101 (32 cpus)
+結果: results/benchmark/epyc_s1_smt-off_libgomp-ab_20261125_005013（ディレクトリごと devbox-lab の ~/Download/epyc/ に持ち帰る。perf.data は消してある）

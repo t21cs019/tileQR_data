@@ -1,0 +1,10 @@
+{"type":"meta","mode":"pass","pid":181936,"tsc_hz":2799956007,"threads_seen":32,"stamps":2,"distinct_buffers":63,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":40094.453676407,"mono_ns":40094453678977,"real_ns":1795535545723939645,"tsc":112533184695512,"minflt":34648,"majflt":0,"nvcsw":0,"nivcsw":2}
+{"type":"stamp","i":1,"wtime":40096.638314564,"mono_ns":40096638323164,"real_ns":1795535547908583772,"tsc":112539301549808,"minflt":77699,"majflt":0,"nvcsw":14072,"nivcsw":2559}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":32,"n_free":0,"cyc_alloc":283164,"cyc_free":0,"max_alloc":35336,"max_free":0,"n_alloc_thr_min":32,"n_alloc_thr_max":32,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,0,29,1,1,1],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":31,"n_alloc":5884416,"n_free":5884416,"cyc_alloc":22934947084,"cyc_free":8513014020,"max_alloc":1142428,"max_free":937272,"n_alloc_thr_min":87765,"n_alloc_thr_max":520367,"hist_alloc_log2cyc":[0,0,0,0,0,581,836867,595374,732514,885308,920475,569246,501520,452707,304638,83671,1348,121,39,6,1],"hist_free_log2cyc":[0,0,0,0,0,290150,717496,1397343,942029,686662,659230,537688,466840,182522,4370,54,14,16,1,1],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1093613,737408,616775,495112,381725,286213,181398,156286,852012,221176,136574,118061,40141,33220,27179,21668,16688,12156,8276,2761,1194,89,89677,76815,5133,65678,56217,47868,396,102896,11]}
+{"type":"caller","sym":"dtrmm_","off":511,"obj":"/usr/local/lib/libopenblas.so.0","n":60672}
+{"type":"caller","sym":"dgemm_","off":823,"obj":"/usr/local/lib/libopenblas.so.0","n":20352}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/usr/local/lib/libopenblas.so.0","n":4169664}
+{"type":"caller","sym":"cblas_dtrmm","off":433,"obj":"/usr/local/lib/libopenblas.so.0","n":1389888}
+{"type":"caller","sym":"cblas_dtrmv","off":306,"obj":"/usr/local/lib/libopenblas.so.0","n":243840}

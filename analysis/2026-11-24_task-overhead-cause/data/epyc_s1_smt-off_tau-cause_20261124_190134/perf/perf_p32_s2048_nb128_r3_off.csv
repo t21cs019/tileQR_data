@@ -1,0 +1,15 @@
+sym,off,samples
+blas_memory_alloc,0x90,78
+blas_memory_free,0x2e,70
+blas_memory_alloc,0x214,60
+blas_memory_alloc,0x92,5
+blas_memory_alloc,0x20b,5
+blas_memory_free,0x31,4
+blas_memory_alloc,0x8d,2
+blas_memory_alloc,0x257,2
+blas_memory_alloc,0x216,1
+blas_memory_alloc,0x86,1
+blas_memory_alloc,0x24c,1
+blas_memory_free,0x23,1
+blas_memory_alloc,0x20e,1
+blas_memory_free,0x3a,1

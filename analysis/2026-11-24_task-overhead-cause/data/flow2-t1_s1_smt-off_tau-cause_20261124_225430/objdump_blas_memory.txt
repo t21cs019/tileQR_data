@@ -1,0 +1,292 @@
+### blas_memory_alloc 0x00000000002c8560 size 0x00000000000003d9
+00000000002c8560 <blas_memory_alloc>:
+  2c8560:	push   %r14
+  2c8562:	lea    -0x2d9(%rip),%rax        # 2c8290 <alloc_mmap>
+  2c8569:	push   %r13
+  2c856b:	push   %r12
+  2c856d:	push   %rbp
+  2c856e:	push   %rbx
+  2c856f:	sub    $0x20,%rsp
+  2c8573:	mov    %rax,(%rsp)
+  2c8577:	lea    -0x37e(%rip),%rax        # 2c8200 <alloc_malloc>
+  2c857e:	mov    %rax,0x8(%rsp)
+  2c8583:	mov    0xaffdcf(%rip),%eax        # dc8358 <memory_initialized>
+  2c8589:	movq   $0x0,0x10(%rsp)
+  2c8592:	test   %eax,%eax
+  2c8594:	jne    2c85b6 <blas_memory_alloc+0x56>
+  2c8596:	mov    0xaf58db(%rip),%rax        # dbde78 <blas_num_threads@@Base-0xa4cc>
+  2c859d:	mov    (%rax),%ecx
+  2c859f:	test   %ecx,%ecx
+  2c85a1:	je     2c889b <blas_memory_alloc+0x33b>
+  2c85a7:	callq  87490 <blas_set_parameter@plt>
+  2c85ac:	movl   $0x1,0xaffda2(%rip)        # dc8358 <memory_initialized>
+  2c85b6:	lea    0xaffdc3(%rip),%rbp        # dc8380 <memory>
+  2c85bd:	mov    %rbp,%rcx
+  2c85c0:	xor    %esi,%esi
+  2c85c2:	mov    $0x1,%edi
+  2c85c7:	nopw   0x0(%rax,%rax,1)
+  2c85d0:	movslq %esi,%rbx
+  2c85d3:	mov    %rbx,%rdx
+  2c85d6:	shl    $0x6,%rdx
+  2c85da:	add    %rbp,%rdx
+  2c85dd:	mov    0x10(%rdx),%eax
+  2c85e0:	test   %eax,%eax
+  2c85e2:	je     2c8688 <blas_memory_alloc+0x128>
+  2c85e8:	inc    %esi
+  2c85ea:	add    $0x40,%rcx
+  2c85ee:	cmp    $0x300,%esi
+  2c85f4:	jne    2c85d0 <blas_memory_alloc+0x70>
+  2c85f6:	mov    0xaffd58(%rip),%edx        # dc8354 <memory_overflowed>
+  2c85fc:	xor    %ebx,%ebx
+  2c85fe:	test   %edx,%edx
+  2c8600:	je     2c876b <blas_memory_alloc+0x20b>
+  2c8606:	mov    $0x1,%ecx
+  2c860b:	jmp    2c8621 <blas_memory_alloc+0xc1>
+  2c860d:	nopl   (%rax)
+  2c8610:	add    $0x40,%rbx
+  2c8614:	cmp    $0x8000,%rbx
+  2c861b:	je     2c875d <blas_memory_alloc+0x1fd>
+  2c8621:	mov    0xaffd38(%rip),%rdx        # dc8360 <newmemory>
+  2c8628:	add    %rbx,%rdx
+  2c862b:	mov    0x10(%rdx),%eax
+  2c862e:	test   %eax,%eax
+  2c8630:	jne    2c8610 <blas_memory_alloc+0xb0>
+  2c8632:	mov    (%rdx),%rax
+  2c8635:	test   %rax,%rax
+  2c8638:	je     2c8650 <blas_memory_alloc+0xf0>
+  2c863a:	nopw   0x0(%rax,%rax,1)
+  2c8640:	nop
+  2c8641:	nop
+  2c8642:	nop
+  2c8643:	nop
+  2c8644:	nop
+  2c8645:	nop
+  2c8646:	nop
+  2c8647:	nop
+  2c8648:	mov    (%rdx),%rax
+  2c864b:	test   %rax,%rax
+  2c864e:	jne    2c8640 <blas_memory_alloc+0xe0>
+  2c8650:	mov    %ecx,%eax
+  2c8652:	xchg   %eax,(%rdx)
+  2c8654:	test   %eax,%eax
+  2c8656:	jne    2c8648 <blas_memory_alloc+0xe8>
+  2c8658:	mov    0xaffd01(%rip),%rax        # dc8360 <newmemory>
+  2c865f:	add    %rbx,%rax
+  2c8662:	mov    0x10(%rax),%edx
+  2c8665:	test   %edx,%edx
+  2c8667:	je     2c881b <blas_memory_alloc+0x2bb>
+  2c866d:	movq   $0x0,(%rax)
+  2c8674:	jmp    2c8610 <blas_memory_alloc+0xb0>
+  2c8676:	nopw   %cs:0x0(%rax,%rax,1)
+  2c8680:	nop
+  2c8681:	nop
+  2c8682:	nop
+  2c8683:	nop
+  2c8684:	nop
+  2c8685:	nop
+  2c8686:	nop
+  2c8687:	nop
+  2c8688:	mov    (%rdx),%rax
+  2c868b:	test   %rax,%rax
+  2c868e:	jne    2c8680 <blas_memory_alloc+0x120>
+  2c8690:	mov    %edi,%eax
+  2c8692:	xchg   %eax,(%rcx)
+  2c8694:	test   %eax,%eax
+  2c8696:	jne    2c8688 <blas_memory_alloc+0x128>
+  2c8698:	mov    %rbx,%rax
+  2c869b:	shl    $0x6,%rax
+  2c869f:	add    %rbp,%rax
+  2c86a2:	mov    0x10(%rax),%edx
+  2c86a5:	test   %edx,%edx
+  2c86a7:	je     2c86c7 <blas_memory_alloc+0x167>
+  2c86a9:	inc    %esi
+  2c86ab:	movq   $0x0,(%rax)
+  2c86b2:	add    $0x40,%rcx
+  2c86b6:	cmp    $0x300,%esi
+  2c86bc:	jne    2c85d0 <blas_memory_alloc+0x70>
+  2c86c2:	jmpq   2c85f6 <blas_memory_alloc+0x96>
+  2c86c7:	movl   $0x1,0x10(%rax)
+  2c86ce:	movq   $0x0,(%rax)
+  2c86d5:	mov    (%rsp),%r13
+  2c86d9:	mov    %rsp,%r12
+  2c86dc:	mov    0x8(%rax),%rax
+  2c86e0:	test   %rax,%rax
+  2c86e3:	je     2c8711 <blas_memory_alloc+0x1b1>
+  2c86e5:	mov    %rbx,%rax
+  2c86e8:	shl    $0x6,%rax
+  2c86ec:	add    %rbp,%rax
+  2c86ef:	mov    0x8(%rax),%rax
+  2c86f3:	add    $0x20,%rsp
+  2c86f7:	pop    %rbx
+  2c86f8:	pop    %rbp
+  2c86f9:	pop    %r12
+  2c86fb:	pop    %r13
+  2c86fd:	pop    %r14
+  2c86ff:	retq   
+  2c8700:	cmp    $0xffffffffffffffff,%rax
+  2c8704:	jne    2c873d <blas_memory_alloc+0x1dd>
+  2c8706:	movq   $0x0,0xb0bc6f(%rip)        # dd4380 <base_address>
+  2c8711:	test   %r13,%r13
+  2c8714:	je     2c8706 <blas_memory_alloc+0x1a6>
+  2c8716:	mov    %r13,%rdx
+  2c8719:	mov    %r12,%r14
+  2c871c:	jmp    2c8726 <blas_memory_alloc+0x1c6>
+  2c871e:	xchg   %ax,%ax
+  2c8720:	cmp    $0xffffffffffffffff,%rax
+  2c8724:	jne    2c873d <blas_memory_alloc+0x1dd>
+  2c8726:	mov    0xb0bc53(%rip),%rdi        # dd4380 <base_address>
+  2c872d:	add    $0x8,%r14
+  2c8731:	callq  *%rdx
+  2c8733:	mov    (%r14),%rdx
+  2c8736:	test   %rdx,%rdx
+  2c8739:	jne    2c8720 <blas_memory_alloc+0x1c0>
+  2c873b:	jmp    2c8700 <blas_memory_alloc+0x1a0>
+  2c873d:	mov    0xb0bc3c(%rip),%rdx        # dd4380 <base_address>
+  2c8744:	test   %rdx,%rdx
+  2c8747:	jne    2c8926 <blas_memory_alloc+0x3c6>
+  2c874d:	mov    %rbx,%rdx
+  2c8750:	shl    $0x6,%rdx
+  2c8754:	add    %rbp,%rdx
+  2c8757:	mov    %rax,0x8(%rdx)
+  2c875b:	jmp    2c86e5 <blas_memory_alloc+0x185>
+  2c875d:	mov    0xaffbf1(%rip),%eax        # dc8354 <memory_overflowed>
+  2c8763:	test   %eax,%eax
+  2c8765:	jne    2c88bd <blas_memory_alloc+0x35d>
+  2c876b:	mov    0xaf57be(%rip),%rbp        # dbdf30 <stderr@GLIBC_2.2.5>
+  2c8772:	mov    $0x60,%edx
+  2c8777:	mov    0x0(%rbp),%rcx
+  2c877b:	mov    $0x1,%esi
+  2c8780:	lea    0x967ec9(%rip),%rdi        # c30650 <divide_rule+0x4b0>
+  2c8787:	callq  8f2b0 <fwrite@plt>
+  2c878c:	mov    0x0(%rbp),%rcx
+  2c8790:	mov    $0x5e,%edx
+  2c8795:	mov    $0x1,%esi
+  2c879a:	lea    0x967f17(%rip),%rdi        # c306b8 <divide_rule+0x518>
+  2c87a1:	callq  8f2b0 <fwrite@plt>
+  2c87a6:	mov    0x0(%rbp),%rdi
+  2c87aa:	mov    $0x180,%edx
+  2c87af:	lea    0x967f62(%rip),%rsi        # c30718 <divide_rule+0x578>
+  2c87b6:	xor    %eax,%eax
+  2c87b8:	callq  8faa0 <fprintf@plt>
+  2c87bd:	movl   $0x1,0xaffb8d(%rip)        # dc8354 <memory_overflowed>
+  2c87c7:	mov    $0x3000,%edi
+  2c87cc:	callq  837c0 <malloc@plt>
+  2c87d1:	mov    $0x8000,%edi
+  2c87d6:	mov    %rax,0xb0bbf3(%rip)        # dd43d0 <new_release_info>
+  2c87dd:	callq  837c0 <malloc@plt>
+  2c87e2:	mov    %rax,0xaffb77(%rip)        # dc8360 <newmemory>
+  2c87e9:	mov    %rax,%rcx
+  2c87ec:	lea    0x8000(%rax),%rdx
+  2c87f3:	nopl   0x0(%rax,%rax,1)
+  2c87f8:	movq   $0x0,0x8(%rax)
+  2c8800:	movl   $0x0,0x10(%rax)
+  2c8807:	movq   $0x0,(%rax)
+  2c880e:	add    $0x40,%rax
+  2c8812:	cmp    %rax,%rdx
+  2c8815:	jne    2c87f8 <blas_memory_alloc+0x298>
+  2c8817:	lea    (%rcx,%rbx,1),%rax
+  2c881b:	movl   $0x1,0x10(%rax)
+  2c8822:	movq   $0x0,(%rax)
+  2c8829:	mov    (%rsp),%r13
+  2c882d:	mov    %rsp,%r12
+  2c8830:	test   %r13,%r13
+  2c8833:	je     2c8862 <blas_memory_alloc+0x302>
+  2c8835:	mov    %r13,%rdx
+  2c8838:	mov    %r12,%rbp
+  2c883b:	jmp    2c8846 <blas_memory_alloc+0x2e6>
+  2c883d:	nopl   (%rax)
+  2c8840:	cmp    $0xffffffffffffffff,%rax
+  2c8844:	jne    2c886f <blas_memory_alloc+0x30f>
+  2c8846:	mov    0xb0bb33(%rip),%rdi        # dd4380 <base_address>
+  2c884d:	add    $0x8,%rbp
+  2c8851:	callq  *%rdx
+  2c8853:	mov    0x0(%rbp),%rdx
+  2c8857:	test   %rdx,%rdx
+  2c885a:	jne    2c8840 <blas_memory_alloc+0x2e0>
+  2c885c:	cmp    $0xffffffffffffffff,%rax
+  2c8860:	jne    2c886f <blas_memory_alloc+0x30f>
+  2c8862:	movq   $0x0,0xb0bb13(%rip)        # dd4380 <base_address>
+  2c886d:	jmp    2c8830 <blas_memory_alloc+0x2d0>
+  2c886f:	mov    0xb0bb0a(%rip),%rdx        # dd4380 <base_address>
+  2c8876:	test   %rdx,%rdx
+  2c8879:	jne    2c8913 <blas_memory_alloc+0x3b3>
+  2c887f:	add    0xaffada(%rip),%rbx        # dc8360 <newmemory>
+  2c8886:	mov    %rax,0x8(%rbx)
+  2c888a:	mov    0x8(%rbx),%rax
+  2c888e:	add    $0x20,%rsp
+  2c8892:	pop    %rbx
+  2c8893:	pop    %rbp
+  2c8894:	pop    %r12
+  2c8896:	pop    %r13
+  2c8898:	pop    %r14
+  2c889a:	retq   
+  2c889b:	callq  83af0 <blas_get_cpu_number@plt>
+  2c88a0:	mov    0xaf5361(%rip),%rdx        # dbdc08 <blas_cpu_number@@Base-0xa740>
+  2c88a7:	mov    %eax,(%rdx)
+  2c88a9:	callq  87490 <blas_set_parameter@plt>
+  2c88ae:	movl   $0x1,0xaffaa0(%rip)        # dc8358 <memory_initialized>
+  2c88b8:	jmpq   2c85b6 <blas_memory_alloc+0x56>
+  2c88bd:	lea    0x967b84(%rip),%rdi        # c30448 <divide_rule+0x2a8>
+  2c88c4:	callq  82650 <puts@plt>
+  2c88c9:	mov    $0x300,%esi
+  2c88ce:	lea    0x967bd3(%rip),%rdi        # c304a8 <divide_rule+0x308>
+  2c88d5:	xor    %eax,%eax
+  2c88d7:	callq  809a0 <printf@plt>
+  2c88dc:	lea    0x967c1d(%rip),%rdi        # c30500 <divide_rule+0x360>
+  2c88e3:	callq  82650 <puts@plt>
+  2c88e8:	lea    0x967c69(%rip),%rdi        # c30558 <divide_rule+0x3b8>
+  2c88ef:	callq  82650 <puts@plt>
+  2c88f4:	lea    0x967cbd(%rip),%rdi        # c305b8 <divide_rule+0x418>
+  2c88fb:	callq  82650 <puts@plt>
+  2c8900:	lea    0x967d11(%rip),%rdi        # c30618 <divide_rule+0x478>
+  2c8907:	callq  82650 <puts@plt>
+  2c890c:	xor    %eax,%eax
+  2c890e:	jmpq   2c86f3 <blas_memory_alloc+0x193>
+  2c8913:	add    $0x8001000,%rdx
+  2c891a:	mov    %rdx,0xb0ba5f(%rip)        # dd4380 <base_address>
+  2c8921:	jmpq   2c887f <blas_memory_alloc+0x31f>
+  2c8926:	add    $0x8001000,%rdx
+  2c892d:	mov    %rdx,0xb0ba4c(%rip)        # dd4380 <base_address>
+  2c8934:	jmpq   2c874d <blas_memory_alloc+0x1ed>
+### blas_memory_free 0x00000000002c8940 size 0x000000000000009e
+00000000002c8940 <blas_memory_free>:
+  2c8940:	mov    %rdi,%rdx
+  2c8943:	xor    %esi,%esi
+  2c8945:	lea    0xaffa34(%rip),%rdi        # dc8380 <memory>
+  2c894c:	jmp    2c895a <blas_memory_free+0x1a>
+  2c894e:	xchg   %ax,%ax
+  2c8950:	inc    %esi
+  2c8952:	cmp    $0x300,%esi
+  2c8958:	je     2c8978 <blas_memory_free+0x38>
+  2c895a:	movslq %esi,%rax
+  2c895d:	shl    $0x6,%rax
+  2c8961:	add    %rdi,%rax
+  2c8964:	mov    0x8(%rax),%rcx
+  2c8968:	cmp    %rdx,%rcx
+  2c896b:	jne    2c8950 <blas_memory_free+0x10>
+  2c896d:	movl   $0x0,0x10(%rax)
+  2c8974:	retq   
+  2c8975:	nopl   (%rax)
+  2c8978:	mov    0xaff9d6(%rip),%eax        # dc8354 <memory_overflowed>
+  2c897e:	test   %eax,%eax
+  2c8980:	je     2c89d0 <blas_memory_free+0x90>
+  2c8982:	mov    0xaff9d7(%rip),%rax        # dc8360 <newmemory>
+  2c8989:	mov    0x8(%rax),%rcx
+  2c898d:	cmp    %rdx,%rcx
+  2c8990:	je     2c89a0 <blas_memory_free+0x60>
+  2c8992:	inc    %esi
+  2c8994:	add    $0x40,%rax
+  2c8998:	cmp    $0x500,%esi
+  2c899e:	jne    2c8989 <blas_memory_free+0x49>
+  2c89a0:	cmp    $0x500,%esi
+  2c89a6:	je     2c89d0 <blas_memory_free+0x90>
+  2c89a8:	mov    0xaff9b1(%rip),%rdx        # dc8360 <newmemory>
+  2c89af:	movslq %esi,%rax
+  2c89b2:	shl    $0x6,%rax
+  2c89b6:	lea    -0xc000(%rdx,%rax,1),%rax
+  2c89be:	movl   $0x0,0x10(%rax)
+  2c89c5:	retq   
+  2c89c6:	nopw   %cs:0x0(%rax,%rax,1)
+  2c89d0:	lea    0x967d89(%rip),%rdi        # c30760 <divide_rule+0x5c0>
+  2c89d7:	xor    %eax,%eax
+  2c89d9:	jmpq   809a0 <printf@plt>

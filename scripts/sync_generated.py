@@ -100,7 +100,7 @@ tags: [generated]
 >
 > **生成元コミット: `{commit}`{dirty}　同期時刻: {now}**
 >
-> 古いかどうかは `git -C ~/research/tileQR_data rev-parse --short HEAD` と
+> 古いかどうかは `git -C ~/Workspace/tileQR_data rev-parse --short HEAD` と
 > 上のハッシュを比べれば分かります。違っていれば作り直してください。
 
 ---
@@ -117,7 +117,7 @@ def main() -> int:
     args = ap.parse_args()
 
     # vault の場所。引数 > 環境変数 > 隣のディレクトリ の順で解決する
-    vault_arg = args.vault or os.environ.get("TILEQR_VAULT") or str(DATA_ROOT.parent / "tileQR_research")
+    vault_arg = args.vault or os.environ.get("TILEQR_VAULT") or str(Path.home() / "Documents" / "tileQR_research")
     vault = Path(vault_arg)
     if not vault.is_dir():
         print(f"[ERROR] vault が見つかりません: {vault}")

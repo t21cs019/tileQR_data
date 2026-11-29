@@ -1,0 +1,48 @@
+# rt=iomp p=32 pid=168054 LD_PRELOAD=/home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/shim/obshim.so
+# env: OMP_PLACES= OMP_PROC_BIND= KMP_AFFINITY=granularity=core,compact
+threads=32
+## maps（OpenMP のランタイムと中継）
+---p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/shim/obshim.so
+r--p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+r-xp /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/shim/obshim.so
+r-xp /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r-xp /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+rw-p /home/kubota/Workspace/plasma-bench/scripts/hpc/epyc7543/campaigns/2026-11-24_libgomp-ab/shim/obshim.so
+rw-p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+rw-p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+## 各スレッドの CPU（Cpus_allowed_list）と状態
+168054 plasmatest cpus=0 state=T
+168074 plasmatest cpus=1 state=T
+168075 plasmatest cpus=2 state=T
+168076 plasmatest cpus=3 state=T
+168077 plasmatest cpus=4 state=T
+168078 plasmatest cpus=5 state=T
+168079 plasmatest cpus=6 state=T
+168080 plasmatest cpus=7 state=T
+168081 plasmatest cpus=8 state=T
+168082 plasmatest cpus=9 state=T
+168083 plasmatest cpus=10 state=T
+168084 plasmatest cpus=11 state=T
+168085 plasmatest cpus=12 state=T
+168086 plasmatest cpus=13 state=T
+168087 plasmatest cpus=14 state=T
+168088 plasmatest cpus=15 state=T
+168089 plasmatest cpus=16 state=T
+168090 plasmatest cpus=17 state=T
+168091 plasmatest cpus=18 state=T
+168092 plasmatest cpus=19 state=T
+168093 plasmatest cpus=20 state=T
+168094 plasmatest cpus=21 state=T
+168095 plasmatest cpus=22 state=T
+168096 plasmatest cpus=23 state=T
+168097 plasmatest cpus=24 state=T
+168098 plasmatest cpus=25 state=T
+168099 plasmatest cpus=26 state=T
+168100 plasmatest cpus=27 state=T
+168101 plasmatest cpus=28 state=T
+168102 plasmatest cpus=29 state=T
+168103 plasmatest cpus=30 state=T
+168104 plasmatest cpus=31 state=T
+distinct_cpus=32

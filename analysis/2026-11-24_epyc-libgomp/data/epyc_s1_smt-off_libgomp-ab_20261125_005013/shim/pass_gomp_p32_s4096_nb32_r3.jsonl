@@ -1,0 +1,10 @@
+{"type":"meta","mode":"pass","pid":189089,"tsc_hz":2799948570,"threads_seen":32,"stamps":2,"distinct_buffers":63,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":40159.026596150,"mono_ns":40159026601010,"real_ns":1795535610296861608,"tsc":112713984472012,"minflt":34653,"majflt":0,"nvcsw":0,"nivcsw":3}
+{"type":"stamp","i":1,"wtime":40161.219761256,"mono_ns":40161219770486,"real_ns":1795535612490031084,"tsc":112720125196476,"minflt":77747,"majflt":0,"nvcsw":16619,"nivcsw":3162}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":32,"n_free":0,"cyc_alloc":234724,"cyc_free":0,"max_alloc":25396,"max_free":0,"n_alloc_thr_min":32,"n_alloc_thr_max":32,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,0,30,1,1],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":31,"n_alloc":5884416,"n_free":5884416,"cyc_alloc":28214750620,"cyc_free":10564487108,"max_alloc":9374820,"max_free":735560,"n_alloc_thr_min":110686,"n_alloc_thr_max":466635,"hist_alloc_log2cyc":[0,0,0,0,0,255,757795,539148,647278,807897,893985,605454,567269,543934,398447,120107,2734,80,21,9,2,0,0,1],"hist_free_log2cyc":[0,0,0,0,0,141171,565072,1281392,865846,745354,791024,638389,592828,256649,6443,183,59,3,0,3],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1066602,201128,156137,234618,176618,137629,121129,93536,106183,80953,60515,69892,51804,44049,30585,37018,24310,18346,151,12736,2011,8012,686133,565306,4330,698,456040,281917,357970,798042,18]}
+{"type":"caller","sym":"dtrmm_","off":511,"obj":"/usr/local/lib/libopenblas.so.0","n":60672}
+{"type":"caller","sym":"dgemm_","off":823,"obj":"/usr/local/lib/libopenblas.so.0","n":20352}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/usr/local/lib/libopenblas.so.0","n":4169664}
+{"type":"caller","sym":"cblas_dtrmm","off":433,"obj":"/usr/local/lib/libopenblas.so.0","n":1389888}
+{"type":"caller","sym":"cblas_dtrmv","off":306,"obj":"/usr/local/lib/libopenblas.so.0","n":243840}

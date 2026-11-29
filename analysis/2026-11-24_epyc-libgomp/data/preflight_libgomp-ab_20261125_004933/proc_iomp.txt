@@ -1,0 +1,45 @@
+# rt=iomp p=32 pid=165998 LD_PRELOAD=
+# env: OMP_PLACES= OMP_PROC_BIND= KMP_AFFINITY=granularity=core,compact
+threads=32
+## maps（OpenMP のランタイムと中継）
+---p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r--p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+r-xp /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+r-xp /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+rw-p /opt/intel/oneapi/compiler/2025.2/lib/libiomp5.so
+rw-p /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+## 各スレッドの CPU（Cpus_allowed_list）と状態
+165998 plasmatest cpus=0 state=T
+166018 plasmatest cpus=1 state=T
+166019 plasmatest cpus=2 state=T
+166020 plasmatest cpus=3 state=T
+166021 plasmatest cpus=4 state=T
+166022 plasmatest cpus=5 state=T
+166023 plasmatest cpus=6 state=T
+166024 plasmatest cpus=7 state=T
+166025 plasmatest cpus=8 state=T
+166026 plasmatest cpus=9 state=T
+166027 plasmatest cpus=10 state=T
+166028 plasmatest cpus=11 state=T
+166029 plasmatest cpus=12 state=T
+166030 plasmatest cpus=13 state=T
+166031 plasmatest cpus=14 state=T
+166032 plasmatest cpus=15 state=T
+166033 plasmatest cpus=16 state=T
+166034 plasmatest cpus=17 state=T
+166035 plasmatest cpus=18 state=T
+166036 plasmatest cpus=19 state=T
+166037 plasmatest cpus=20 state=T
+166038 plasmatest cpus=21 state=T
+166039 plasmatest cpus=22 state=T
+166040 plasmatest cpus=23 state=T
+166041 plasmatest cpus=24 state=T
+166042 plasmatest cpus=25 state=T
+166043 plasmatest cpus=26 state=T
+166044 plasmatest cpus=27 state=T
+166045 plasmatest cpus=28 state=T
+166046 plasmatest cpus=29 state=T
+166047 plasmatest cpus=30 state=T
+166048 plasmatest cpus=31 state=T
+distinct_cpus=32

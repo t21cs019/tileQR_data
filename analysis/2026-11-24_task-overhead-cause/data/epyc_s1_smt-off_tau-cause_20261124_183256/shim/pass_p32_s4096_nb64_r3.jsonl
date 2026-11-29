@@ -1,0 +1,10 @@
+{"type":"meta","mode":"pass","pid":25021,"tsc_hz":2799942465,"threads_seen":32,"stamps":2,"distinct_buffers":64,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":1795513282.475094080,"mono_ns":17831204842740,"real_ns":1795513282475103358,"tsc":50197615951364,"minflt":35143,"majflt":1,"nvcsw":0,"nivcsw":35}
+{"type":"stamp","i":1,"wtime":1795513282.922144890,"mono_ns":17831651896002,"real_ns":1795513282922156620,"tsc":50198867669076,"minflt":123032,"majflt":3,"nvcsw":337,"nivcsw":271}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":32,"n_free":0,"cyc_alloc":232260,"cyc_free":0,"max_alloc":28112,"max_free":0,"n_alloc_thr_min":32,"n_alloc_thr_max":32,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,0,30,0,2],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":32,"n_alloc":1563264,"n_free":1563264,"cyc_alloc":9020564644,"cyc_free":3320759456,"max_alloc":906220,"max_free":526764,"n_alloc_thr_min":15244,"n_alloc_thr_max":51854,"hist_alloc_log2cyc":[0,0,0,0,0,14,23564,66961,93029,214276,300703,242631,254943,228367,117940,20525,207,62,30,12],"hist_free_log2cyc":[0,0,0,0,0,23760,106194,375302,55790,157181,306953,266915,208248,61747,1164,1,5,3,0,1],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,86988,82439,79078,80594,77198,75253,73154,70565,68376,63393,66321,83910,35999,33244,30538,27510,24364,20756,10802,16280,5210,1481,60705,58352,55963,52667,49917,47132,44368,41586,38968,153]}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/usr/local/lib/libopenblas.so.0","n":1042272}
+{"type":"caller","sym":"cblas_dtrmm","off":433,"obj":"/usr/local/lib/libopenblas.so.0","n":347424}
+{"type":"caller","sym":"dtrmm_","off":511,"obj":"/usr/local/lib/libopenblas.so.0","n":36288}
+{"type":"caller","sym":"dgemm_","off":823,"obj":"/usr/local/lib/libopenblas.so.0","n":16320}
+{"type":"caller","sym":"cblas_dtrmv","off":306,"obj":"/usr/local/lib/libopenblas.so.0","n":120960}

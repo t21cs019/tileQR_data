@@ -1,0 +1,9 @@
+syscall,before,in_window,after,window_len_sec
+sched_yield,0,9997,0,0.389027
+mmap,167,111,1,0.389027
+mprotect,47,62,0,0.389027
+futex,1,38,93,0.389027
+clone3,0,31,0,0.389027
+munmap,7,21,47,0.389027
+brk,24,0,0,0.389027
+madvise,0,0,31,0.389027

@@ -1,0 +1,10 @@
+{"type":"meta","mode":"tls","pid":26093,"tsc_hz":2799950022,"threads_seen":32,"stamps":2,"distinct_buffers":64,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":1795513294.415477991,"mono_ns":17843145225764,"real_ns":1795513294415486372,"tsc":50231048221816,"minflt":35164,"majflt":1,"nvcsw":1,"nivcsw":35}
+{"type":"stamp","i":1,"wtime":1795513294.570712090,"mono_ns":17843300460256,"real_ns":1795513294570720874,"tsc":50231482867748,"minflt":81013,"majflt":2,"nvcsw":411,"nivcsw":158}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":32,"n_free":0,"cyc_alloc":148708,"cyc_free":0,"max_alloc":80024,"max_free":0,"n_alloc_thr_min":32,"n_alloc_thr_max":32,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,0,31,0,0,0,0,1],"hist_free_log2cyc":[]}
+{"type":"phase","phase":1,"threads_active":32,"n_alloc":119694,"n_free":119694,"cyc_alloc":11739746,"cyc_free":12865739,"max_alloc":598948,"max_free":18760,"n_alloc_thr_min":2586,"n_alloc_thr_max":5831,"hist_alloc_log2cyc":[46,0,0,0,80480,33926,2776,2053,357,18,1,0,3,3,1,1,7,13,8,1],"hist_free_log2cyc":[19,0,0,0,15272,21161,44563,37611,954,98,9,0,6,0,1]}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/usr/local/lib/libopenblas.so.0","n":41811}
+{"type":"caller","sym":"cblas_dtrmm","off":433,"obj":"/usr/local/lib/libopenblas.so.0","n":13937}
+{"type":"caller","sym":"cblas_dtrmv","off":306,"obj":"/usr/local/lib/libopenblas.so.0","n":43428}
+{"type":"caller","sym":"dtrmm_","off":511,"obj":"/usr/local/lib/libopenblas.so.0","n":14994}
+{"type":"caller","sym":"dgemm_","off":823,"obj":"/usr/local/lib/libopenblas.so.0","n":5524}

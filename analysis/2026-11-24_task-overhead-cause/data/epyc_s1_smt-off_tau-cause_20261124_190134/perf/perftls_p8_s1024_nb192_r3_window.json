@@ -1,0 +1,13 @@
+{
+ "i": 0,
+ "start": 19335.895611549,
+ "end": 19335.913265756,
+ "len": 0.017654207,
+ "time_sec": 0.0177,
+ "rel_err": -0.002587175141242872,
+ "main_tid_check": true,
+ "n_samples": 1766,
+ "threads": 8,
+ "freq": 9999,
+ "samples_in": 1311
+}
