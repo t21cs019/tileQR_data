@@ -34,8 +34,34 @@ CONFIG_COLORS = {
     "aoba-b_s2_smt-off": "#AA4EFF",   # 発表テンプレートのアクセント色
     "aoba-b_s1_smt-off": "#1F77B4",
     "epyc_s1_smt-off": "#2CA02C",
+    # 同じ EPYC 7543 を gomp で取り直した系列（12-02）。機種が同じと分かるように
+    # epyc_s1_smt-off と同じ緑の明るい色にする（濃い緑は KERNEL_COLORS の dormqr #1E6B2E と
+    # 見分けにくいので避けた。白い背景では薄いので線は太めに）。libiomp5 の系列とは混ぜない。
+    "epyc_s1_smt-off_gomp": "#98DF8A",
     "i5-8500_s1_smt-off": "#D62728",
 }
+
+
+# 4 つの計算カーネルの色。~/Download/タイルQR 実行シミュレータ.html の
+# :root（ライトテーマ）の --k-geqrt・--k-ormqr・--k-tsqrt・--k-tsmqr の値をそのまま使う。
+# キーは分析スクリプトの書き方（小文字・d 付き）に合わせる。表記ゆれは kernel_color() で吸収する。
+KERNEL_COLORS = {
+    "dgeqrt": "#1F5C85",
+    "dtsqrt": "#1A9BD7",
+    "dormqr": "#1E6B2E",
+    "dtsmqr": "#E8732E",
+}
+
+
+def kernel_color(kernel: str) -> str | None:
+    """カーネル名から色を引く。大文字・小文字、先頭の d の有無、unmqr/ormqr の違いを吸収する。"""
+    k = kernel.strip().lower()
+    if k.startswith("core_"):
+        k = k[len("core_"):]
+    if not k.startswith("d"):
+        k = "d" + k
+    k = k.replace("unmqr", "ormqr")
+    return KERNEL_COLORS.get(k)
 
 
 def _find_jp_font() -> str | None:
