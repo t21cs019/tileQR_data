@@ -1,0 +1,91 @@
+aoba-b_s1_smt-off             16384 ts aoba-b           sims= 12      2s
+calc_s1_smt-off               16384 ts xeon-silver-4214 sims=  1      2s
+epyc_s1_smt-off               16384 ts epyc-7543        sims=  2      2s
+epyc_s1_smt-off               16384 k4 epyc-7543-gomp   sims=  3      2s
+epyc_s1_smt-off               16384 ts epyc-7543-gomp   sims=  3      2s
+i5-8500_s1_smt-off            16384 ts coffeelake-i5-8500 sims=  1      2s
+ryzen5-7400f_s1_smt-off       16384 ts zen4-ryzen5-7400f sims=  1      2s
+aoba-b_s1_smt-off              8192 ts aoba-b           sims= 34      2s
+calc_s1_smt-off                8192 ts xeon-silver-4214 sims=  5      2s
+dogwood_s1_smt-off             8192 ts broadwell-e-i7-6900k sims=  1      2s
+epyc_s1_smt-off                8192 ts epyc-7543        sims= 23      2s
+epyc_s1_smt-off                8192 k4 epyc-7543-gomp   sims= 26      2s
+epyc_s1_smt-off                8192 ts epyc-7543-gomp   sims= 23      2s
+flow2-t1_s1_smt-off            8192 ts flow2-t1         sims= 46      7s
+i3-10100_s1_smt-off            8192 ts cometlake-i3-10100 sims=  1      7s
+i3-7100_s1_smt-off             8192 ts kabylake-i3-7100 sims=  1      7s
+i3-8100_s1_smt-off             8192 ts coffeelake-i3-8100 sims=  1      7s
+i5-7400_s1_smt-off             8192 ts kabylake-i5-7400 sims=  1      7s
+i5-8500_s1_smt-off             8192 ts coffeelake-i5-8500 sims=  1      7s
+i5-9600_s1_smt-off             8192 ts coffeelake-i5-9600 sims=  1      7s
+i7-7700_s1_smt-off             8192 ts kabylake-i7-7700 sims=  1      7s
+ryzen5-7400f_s1_smt-off        8192 ts zen4-ryzen5-7400f sims=  1      7s
+xeon-e3-1220v3_s1_smt-off      8192 ts haswell-xeon-e3-1220v3 sims=  1      7s
+aoba-b_s1_smt-off              4096 ts aoba-b           sims= 93      7s
+calc_s1_smt-off                4096 ts xeon-silver-4214 sims= 62      7s
+dogwood_s1_smt-off             4096 ts broadwell-e-i7-6900k sims= 27      7s
+epyc_s1_smt-off                4096 ts epyc-7543        sims= 82      7s
+epyc_s1_smt-off                4096 k4 epyc-7543-gomp   sims= 84      7s
+epyc_s1_smt-off                4096 ts epyc-7543-gomp   sims= 83      7s
+flow2-t1_s1_smt-off            4096 ts flow2-t1         sims=106      8s
+i3-10100_s1_smt-off            4096 ts cometlake-i3-10100 sims=  9      8s
+i3-7100_s1_smt-off             4096 ts kabylake-i3-7100 sims=  3      8s
+i3-8100_s1_smt-off             4096 ts coffeelake-i3-8100 sims=  9      8s
+i5-7400_s1_smt-off             4096 ts kabylake-i5-7400 sims=  4      8s
+i5-8500_s1_smt-off             4096 ts coffeelake-i5-8500 sims= 26      8s
+i5-9600_s1_smt-off             4096 ts coffeelake-i5-9600 sims= 27      8s
+i7-7700_s1_smt-off             4096 ts kabylake-i7-7700 sims=  5      8s
+ryzen5-7400f_s1_smt-off        4096 ts zen4-ryzen5-7400f sims= 30      8s
+xeon-e3-1220v3_s1_smt-off      4096 ts haswell-xeon-e3-1220v3 sims=  5      8s
+aoba-b_s1_smt-off              2048 ts aoba-b           sims=108      8s
+calc_s1_smt-off                2048 ts xeon-silver-4214 sims= 85      8s
+dogwood_s1_smt-off             2048 ts broadwell-e-i7-6900k sims= 71      8s
+epyc_s1_smt-off                2048 ts epyc-7543        sims=100      8s
+epyc_s1_smt-off                2048 k4 epyc-7543-gomp   sims=104      8s
+epyc_s1_smt-off                2048 ts epyc-7543-gomp   sims=101      8s
+flow2-t1_s1_smt-off            2048 ts flow2-t1         sims=117      9s
+i3-10100_s1_smt-off            2048 ts cometlake-i3-10100 sims= 55      9s
+i3-7100_s1_smt-off             2048 ts kabylake-i3-7100 sims= 36      9s
+i3-8100_s1_smt-off             2048 ts coffeelake-i3-8100 sims= 53      9s
+i5-7400_s1_smt-off             2048 ts kabylake-i5-7400 sims= 55      9s
+i5-8500_s1_smt-off             2048 ts coffeelake-i5-8500 sims= 67      9s
+i5-9600_s1_smt-off             2048 ts coffeelake-i5-9600 sims= 68      9s
+i7-7700_s1_smt-off             2048 ts kabylake-i7-7700 sims= 53      9s
+ryzen5-7400f_s1_smt-off        2048 ts zen4-ryzen5-7400f sims= 68      9s
+xeon-e3-1220v3_s1_smt-off      2048 ts haswell-xeon-e3-1220v3 sims= 51      9s
+aoba-b_s1_smt-off              1024 ts aoba-b           sims=119      9s
+calc_s1_smt-off                1024 ts xeon-silver-4214 sims=103      9s
+dogwood_s1_smt-off             1024 ts broadwell-e-i7-6900k sims=100      9s
+epyc_s1_smt-off                1024 ts epyc-7543        sims=115      9s
+epyc_s1_smt-off                1024 k4 epyc-7543-gomp   sims=116      9s
+epyc_s1_smt-off                1024 ts epyc-7543-gomp   sims=115     10s
+epyc_s1_smt-off_gomp           1024 ts epyc-7543-gomp   sims=115     10s
+epyc_s1_smt-off_gomp           1024 k4 epyc-7543-gomp   sims=116     10s
+flow2-t1_s1_smt-off            1024 ts flow2-t1         sims=120     10s
+i3-10100_s1_smt-off            1024 ts cometlake-i3-10100 sims= 88     10s
+i3-7100_s1_smt-off             1024 ts kabylake-i3-7100 sims= 69     10s
+i3-8100_s1_smt-off             1024 ts coffeelake-i3-8100 sims= 91     10s
+i5-7400_s1_smt-off             1024 ts kabylake-i5-7400 sims= 91     10s
+i5-8500_s1_smt-off             1024 ts coffeelake-i5-8500 sims= 93     10s
+i5-9600_s1_smt-off             1024 ts coffeelake-i5-9600 sims= 93     11s
+i7-7700_s1_smt-off             1024 ts kabylake-i7-7700 sims= 90     11s
+ryzen5-7400f_s1_smt-off        1024 ts zen4-ryzen5-7400f sims= 99     11s
+xeon-e3-1220v3_s1_smt-off      1024 ts haswell-xeon-e3-1220v3 sims= 86     11s
+k4 epyc-7543-gomp   57    n= 5 mean=94.7 min=84.2 >=95: 3
+k4 epyc-7543-gomp   gomp  n= 1 mean=82.0 min=82.0 >=95: 0
+ts aoba-b           57    n= 5 mean=93.0 min=78.0 >=95: 3
+ts broadwell-e-i7-6900k 57    n= 4 mean=91.4 min=87.0 >=95: 1
+ts coffeelake-i3-8100 57    n= 4 mean=92.8 min=86.5 >=95: 2
+ts coffeelake-i5-8500 57    n= 5 mean=94.0 min=87.4 >=95: 2
+ts coffeelake-i5-9600 57    n= 4 mean=91.9 min=87.6 >=95: 1
+ts cometlake-i3-10100 57    n= 4 mean=93.4 min=87.9 >=95: 2
+ts epyc-7543        57    n= 5 mean=97.1 min=92.9 >=95: 4
+ts epyc-7543-gomp   57    n= 5 mean=97.1 min=92.9 >=95: 4
+ts epyc-7543-gomp   gomp  n= 1 mean=94.6 min=94.6 >=95: 0
+ts flow2-t1         flow2 n= 4 mean=20.9 min=3.1 >=95: 0
+ts haswell-xeon-e3-1220v3 57    n= 4 mean=92.9 min=86.8 >=95: 1
+ts kabylake-i3-7100 57    n= 4 mean=96.8 min=91.3 >=95: 3
+ts kabylake-i5-7400 57    n= 4 mean=92.7 min=86.5 >=95: 2
+ts kabylake-i7-7700 57    n= 4 mean=94.4 min=89.4 >=95: 2
+ts xeon-silver-4214 57    n= 5 mean=94.8 min=88.5 >=95: 3
+ts zen4-ryzen5-7400f 57    n= 5 mean=97.4 min=90.6 >=95: 4

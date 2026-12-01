@@ -1,0 +1,74 @@
+config,size,p,group,model,src,label,nb_opt,nb_pred,perf,T_pred_ms,n_sim
+aoba-b_s1_smt-off,1024,64.0000,57,ts,aoba-b,DTSMQR だけ,96,48,0.7800,2.5643,119
+aoba-b_s1_smt-off,2048,64.0000,57,ts,aoba-b,DTSMQR だけ,136,84,0.9159,11.5682,108
+aoba-b_s1_smt-off,4096,64.0000,57,ts,aoba-b,DTSMQR だけ,196,160,0.9699,62.5466,93
+aoba-b_s1_smt-off,8192,64.0000,57,ts,aoba-b,DTSMQR だけ,328,288,0.9960,372.8974,34
+aoba-b_s1_smt-off,16384,64.0000,57,ts,aoba-b,DTSMQR だけ,472,504,0.9903,2494.2036,12
+calc_s1_smt-off,1024,12.0000,57,ts,xeon-silver-4214,DTSMQR だけ,88,96,0.9910,8.6242,103
+calc_s1_smt-off,2048,12.0000,57,ts,xeon-silver-4214,DTSMQR だけ,152,180,0.9781,53.7663,85
+calc_s1_smt-off,4096,12.0000,57,ts,xeon-silver-4214,DTSMQR だけ,232,308,0.9656,362.2261,62
+calc_s1_smt-off,8192,12.0000,57,ts,xeon-silver-4214,DTSMQR だけ,376,504,0.8848,2585.7405,5
+calc_s1_smt-off,16384,12.0000,57,ts,xeon-silver-4214,DTSMQR だけ,360,504,0.9192,20308.7679,1
+dogwood_s1_smt-off,1024,8.0000,57,ts,broadwell-e-i7-6900k,DTSMQR だけ,96,120,0.9502,8.3435,100
+dogwood_s1_smt-off,2048,8.0000,57,ts,broadwell-e-i7-6900k,DTSMQR だけ,176,276,0.8704,47.2674,71
+dogwood_s1_smt-off,4096,8.0000,57,ts,broadwell-e-i7-6900k,DTSMQR だけ,280,480,0.8862,294.3685,27
+dogwood_s1_smt-off,8192,8.0000,57,ts,broadwell-e-i7-6900k,DTSMQR だけ,360,504,0.9480,2174.6821,1
+epyc_s1_smt-off,1024,32.0000,57,k4,epyc-7543-gomp,4 カーネル（gomp のカーネル、参考）,96,56,0.8425,3.4220,116
+epyc_s1_smt-off,1024,32.0000,57,ts,epyc-7543,DTSMQR だけ,96,84,0.9669,3.3219,115
+epyc_s1_smt-off,1024,32.0000,57,ts,epyc-7543-gomp,DTSMQR だけ（gomp のカーネル、参考）,96,84,0.9669,3.1522,115
+epyc_s1_smt-off,2048,32.0000,57,k4,epyc-7543-gomp,4 カーネル（gomp のカーネル、参考）,108,124,0.9917,16.4955,104
+epyc_s1_smt-off,2048,32.0000,57,ts,epyc-7543,DTSMQR だけ,108,124,0.9917,16.2762,100
+epyc_s1_smt-off,2048,32.0000,57,ts,epyc-7543-gomp,DTSMQR だけ（gomp のカーネル、参考）,108,124,0.9917,15.8129,101
+epyc_s1_smt-off,4096,32.0000,57,k4,epyc-7543-gomp,4 カーネル（gomp のカーネル、参考）,168,248,0.9290,95.4486,84
+epyc_s1_smt-off,4096,32.0000,57,ts,epyc-7543,DTSMQR だけ,168,248,0.9290,92.2667,82
+epyc_s1_smt-off,4096,32.0000,57,ts,epyc-7543-gomp,DTSMQR だけ（gomp のカーネル、参考）,168,248,0.9290,91.7445,83
+epyc_s1_smt-off,8192,32.0000,57,k4,epyc-7543-gomp,4 カーネル（gomp のカーネル、参考）,328,384,0.9699,622.0594,26
+epyc_s1_smt-off,8192,32.0000,57,ts,epyc-7543,DTSMQR だけ,328,384,0.9699,591.7581,23
+epyc_s1_smt-off,8192,32.0000,57,ts,epyc-7543-gomp,DTSMQR だけ（gomp のカーネル、参考）,328,384,0.9699,600.0907,23
+epyc_s1_smt-off,16384,32.0000,57,k4,epyc-7543-gomp,4 カーネル（gomp のカーネル、参考）,504,504,1.0000,4354.9236,3
+epyc_s1_smt-off,16384,32.0000,57,ts,epyc-7543,DTSMQR だけ,504,504,1.0000,4238.5125,2
+epyc_s1_smt-off,16384,32.0000,57,ts,epyc-7543-gomp,DTSMQR だけ（gomp のカーネル、参考）,504,504,1.0000,4289.7915,3
+epyc_s1_smt-off_gomp,1024,32.0000,gomp,k4,epyc-7543-gomp,4 カーネル,80,56,0.8198,3.4220,116
+epyc_s1_smt-off_gomp,1024,32.0000,gomp,ts,epyc-7543-gomp,DTSMQR だけ,80,84,0.9460,3.1522,115
+flow2-t1_s1_smt-off,1024,192.0000,flow2,ts,flow2-t1,DTSMQR だけ,176,40,0.0404,0.7854,120
+flow2-t1_s1_smt-off,2048,192.0000,flow2,ts,flow2-t1,DTSMQR だけ,172,56,0.0311,2.4953,117
+flow2-t1_s1_smt-off,4096,192.0000,flow2,ts,flow2-t1,DTSMQR だけ,196,96,0.0758,11.6186,106
+flow2-t1_s1_smt-off,8192,192.0000,flow2,ts,flow2-t1,DTSMQR だけ,400,192,0.6901,67.6642,46
+i3-10100_s1_smt-off,1024,4.0000,57,ts,cometlake-i3-10100,DTSMQR だけ,148,224,0.8917,10.9570,88
+i3-10100_s1_smt-off,2048,4.0000,57,ts,cometlake-i3-10100,DTSMQR だけ,264,380,0.8792,67.9953,55
+i3-10100_s1_smt-off,4096,4.0000,57,ts,cometlake-i3-10100,DTSMQR だけ,260,504,0.9721,487.5207,9
+i3-10100_s1_smt-off,8192,4.0000,57,ts,cometlake-i3-10100,DTSMQR だけ,456,504,0.9920,3815.8218,1
+i3-7100_s1_smt-off,1024,2.0000,57,ts,kabylake-i3-7100,DTSMQR だけ,208,308,0.9126,20.3343,69
+i3-7100_s1_smt-off,2048,2.0000,57,ts,kabylake-i3-7100,DTSMQR だけ,240,376,0.9816,144.2026,36
+i3-7100_s1_smt-off,4096,2.0000,57,ts,kabylake-i3-7100,DTSMQR だけ,480,504,0.9824,1072.4966,3
+i3-7100_s1_smt-off,8192,2.0000,57,ts,kabylake-i3-7100,DTSMQR だけ,464,504,0.9940,8525.0019,1
+i3-8100_s1_smt-off,1024,4.0000,57,ts,coffeelake-i3-8100,DTSMQR だけ,148,224,0.9000,12.7177,91
+i3-8100_s1_smt-off,2048,4.0000,57,ts,coffeelake-i3-8100,DTSMQR だけ,232,384,0.8650,79.4167,53
+i3-8100_s1_smt-off,4096,4.0000,57,ts,coffeelake-i3-8100,DTSMQR だけ,376,504,0.9625,564.7350,9
+i3-8100_s1_smt-off,8192,4.0000,57,ts,coffeelake-i3-8100,DTSMQR だけ,464,504,0.9856,4420.2758,1
+i5-7400_s1_smt-off,1024,4.0000,57,ts,kabylake-i5-7400,DTSMQR だけ,152,224,0.8866,13.2048,91
+i5-7400_s1_smt-off,2048,4.0000,57,ts,kabylake-i5-7400,DTSMQR だけ,240,384,0.8650,83.3547,55
+i5-7400_s1_smt-off,4096,4.0000,57,ts,kabylake-i5-7400,DTSMQR だけ,376,504,0.9644,580.8046,4
+i5-7400_s1_smt-off,8192,4.0000,57,ts,kabylake-i5-7400,DTSMQR だけ,472,504,0.9934,4556.0132,1
+i5-8500_s1_smt-off,1024,6.0000,57,ts,coffeelake-i5-8500,DTSMQR だけ,116,160,0.9434,8.0015,93
+i5-8500_s1_smt-off,2048,6.0000,57,ts,coffeelake-i5-8500,DTSMQR だけ,192,320,0.8744,50.0129,67
+i5-8500_s1_smt-off,4096,6.0000,57,ts,coffeelake-i5-8500,DTSMQR だけ,260,440,0.9173,340.1197,26
+i5-8500_s1_smt-off,8192,6.0000,57,ts,coffeelake-i5-8500,DTSMQR だけ,376,504,0.9711,2584.1883,1
+i5-8500_s1_smt-off,16384,6.0000,57,ts,coffeelake-i5-8500,DTSMQR だけ,480,504,0.9948,20580.8359,1
+i5-9600_s1_smt-off,1024,6.0000,57,ts,coffeelake-i5-9600,DTSMQR だけ,120,160,0.9409,7.0513,93
+i5-9600_s1_smt-off,2048,6.0000,57,ts,coffeelake-i5-9600,DTSMQR だけ,192,320,0.8763,44.2313,68
+i5-9600_s1_smt-off,4096,6.0000,57,ts,coffeelake-i5-9600,DTSMQR だけ,232,444,0.9000,302.0186,27
+i5-9600_s1_smt-off,8192,6.0000,57,ts,coffeelake-i5-9600,DTSMQR だけ,376,504,0.9596,2287.5889,1
+i7-7700_s1_smt-off,1024,4.0000,57,ts,kabylake-i7-7700,DTSMQR だけ,148,224,0.8943,11.1360,90
+i7-7700_s1_smt-off,2048,4.0000,57,ts,kabylake-i7-7700,DTSMQR だけ,260,380,0.9087,68.2108,53
+i7-7700_s1_smt-off,4096,4.0000,57,ts,kabylake-i7-7700,DTSMQR だけ,376,504,0.9795,478.4255,5
+i7-7700_s1_smt-off,8192,4.0000,57,ts,kabylake-i7-7700,DTSMQR だけ,464,504,0.9920,3732.0613,1
+ryzen5-7400f_s1_smt-off,1024,6.0000,57,ts,zen4-ryzen5-7400f,DTSMQR だけ,96,96,1.0000,5.9380,99
+ryzen5-7400f_s1_smt-off,2048,6.0000,57,ts,zen4-ryzen5-7400f,DTSMQR だけ,176,320,0.9056,39.3568,68
+ryzen5-7400f_s1_smt-off,4096,6.0000,57,ts,zen4-ryzen5-7400f,DTSMQR だけ,380,440,0.9712,276.7617,30
+ryzen5-7400f_s1_smt-off,8192,6.0000,57,ts,zen4-ryzen5-7400f,DTSMQR だけ,456,504,0.9947,2108.1129,1
+ryzen5-7400f_s1_smt-off,16384,6.0000,57,ts,zen4-ryzen5-7400f,DTSMQR だけ,472,504,0.9993,16789.3385,1
+xeon-e3-1220v3_s1_smt-off,1024,4.0000,57,ts,haswell-xeon-e3-1220v3,DTSMQR だけ,152,224,0.9164,16.5419,86
+xeon-e3-1220v3_s1_smt-off,2048,4.0000,57,ts,haswell-xeon-e3-1220v3,DTSMQR だけ,240,384,0.8681,99.3816,51
+xeon-e3-1220v3_s1_smt-off,4096,4.0000,57,ts,haswell-xeon-e3-1220v3,DTSMQR だけ,376,504,0.9440,696.0476,5
+xeon-e3-1220v3_s1_smt-off,8192,4.0000,57,ts,haswell-xeon-e3-1220v3,DTSMQR だけ,392,504,0.9858,5444.1004,1
