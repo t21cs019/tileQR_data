@@ -1,0 +1,11 @@
+tag,time_ms,kphase_start_ms,kphase_end_ms,kphase_len_ms,kernel_cpus_mean,top_before,top_after
+perf_p192_s1024_nb128_r1,70.817,41,58,17,186.296,arena_get2.part.0 (libc.so.6),[unknown] (libgomp.so.1.0.0)
+perf_p192_s1024_nb192_r1,79.693,39,54,15,141.135,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s1024_nb256_r1,93.0539,40,55,15,165.753,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s1024_nb64_r1,112.537,40,55,15,161.606,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s1024_nb96_r1,92.9302,39,49,10,110.902,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s4096_nb128_r1,362.682,38,55,17,185.126,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s4096_nb192_r1,167.417,39,55,16,179.304,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s4096_nb256_r1,163.761,39,56,17,188.247,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s4096_nb64_r1,4813.14,39,56,17,189.673,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
+perf_p192_s4096_nb96_r1,1308.3,39,56,17,187.481,[unknown] (libgomp.so.1.0.0),[unknown] (libgomp.so.1.0.0)
