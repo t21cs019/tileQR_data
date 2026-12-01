@@ -148,6 +148,14 @@ nm -D -S "${LIB}" | awk '$4 ~ /^blas_memory_(alloc|free)$/ {print $1, $2, $4}' |
     echo "### ${name} 0x${addr} size 0x${size}"
     objdump -d --no-show-raw-insn --start-address=${s} --stop-address=${e} "${LIB}" | awk 'NR > 6'
 done > "${OUTDIR}/objdump_blas_memory.txt" 2>&1 || true
+# libgomp の記号と機械語（12-01 に追加。perf の [unknown] を GOMP_task からの位置で区分けするため。d_flow_libgomp.py と同じ方法）
+GOMP=$(ldd "${PLASMA_TEST}" | awk '/libgomp/ {print $3; exit}')
+if [ -n "${GOMP}" ]; then
+    GOMP=$(readlink -f "${GOMP}")
+    { echo "libgomp: ${GOMP}"; md5sum "${GOMP}"; } > "${OUTDIR}/libgomp_info.txt"
+    nm -D -S "${GOMP}" > "${OUTDIR}/libgomp_nm.txt" 2>&1 || true
+    objdump -d --no-show-raw-insn "${GOMP}" 2>/dev/null | gzip > "${OUTDIR}/libgomp_objdump.txt.gz" || true
+fi
 for P in "${THREAD_LIST[@]}"; do
     select_nodes "${P}"
     hpc_set_cond close bind

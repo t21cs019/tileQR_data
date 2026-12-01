@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -q lx
 #PBS -b 1
-#PBS -l elapstim_req=6:00:00
+#PBS -l elapstim_req=1:00:00
 #PBS -l cpunum_job=128
 #PBS -N tau_cause
 #PBS -jo
@@ -16,6 +16,10 @@
 #   qsub -v S=$S,STEP=bestib $S/job_aoba.sh                    # past best ib per (size, nb), all kinds incl. perf, p = 64 (added 11-24)
 #   qsub -v S=$S,STEP=ibsweep $S/job_aoba.sh                   # ib = 8..nb/2 step 4, stamp/tls, p = 64 (best-of-ib, added 11-24)
 # -----------------------------------------------------------------------------
+# perf: the compute nodes have no perf; use the login node's /usr/bin/perf copied to ~/bin, plus
+# libtraceevent.so.1 copied to ~/lib (checked 2026-11-30 with job_aoba_perfcheck.sh). Harmless if absent.
+export PATH="$HOME/bin:$PATH"
+export LD_LIBRARY_PATH="$HOME/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 REPO="${REPO:-$HOME/Workspace/plasma-bench}"
 S="${S:?pass -v S=<scripts dir>}"
 STEP="${STEP:-main}"

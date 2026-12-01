@@ -34,8 +34,14 @@ def result_dirs(pattern="*_tau-cause_*", sweep=False):
         # 過去の最適な ib で流したもの（IB_TABLE）は、ib = nb/4 の本体と混ぜないよう別の名前にする
         if any(re.search(r"IB_TABLE=\S", l) for l in open(d / "meta.txt")):
             cfg += "@bestib"
+        # 12-01 の AOBA の perf のジョブ（p = 64、ib = nb/4。11-25 の本体と同じ条件だが別の日・別のノード）は、本体と混ぜない
+        cfg += SEPARATE.get(d.name, "")
         out.append((cfg, d))
     return out
+
+
+# 同じ config・同じ条件でも、別に扱うディレクトリ（名前 → config に足す接尾辞）
+SEPARATE = {"aoba-b_s1_smt-off_tau-cause_20261201_113816": "@perf1201"}
 
 
 def read_runs(d, sweep=False):
