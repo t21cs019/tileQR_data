@@ -84,15 +84,18 @@ def load_qr_curves(exclude_config=EXCLUDE_CONFIG, exclude_points=EXCLUDE_POINTS)
     手続きは scripts/ingest.py と同じ順序:
       1. 同一 (条件, nb, ib) の反復を平均する（最大ではなく平均）
       2. 各 nb で ib を最適化する
-    そのうえで、AOBA のようにノードが複数ある構成はノード間で平均する。
-    ノードで割ると同じ条件が5本に散り、構成ごとの beta が推定できないため。
+    AOBA・不老・弐のように回ごとにノードが違う構成も、ノードを区別せずに
+    全回を平均してから ib を選ぶ（2026-12-02 決定。以前の「ノードごとに ib
+    最大 → ノード間で平均」は 1 回の計測から ib を選ぶので上振れを拾う）。
     """
     machines = io.load_machines()
     df = io.load_sweeps()
-    keys = ["config", "node", "threads", "size", "nb", "ib"]
-    a = df.groupby(keys, as_index=False)["GFlops"].mean()
+    keys = ["config", "threads", "size", "nb", "ib"]
+    a = df.groupby(keys, as_index=False, observed=True)["GFlops"].mean()
     per_nb = a.loc[a.groupby(keys[:-1], observed=True)["GFlops"].idxmax()]
-    c = per_nb.groupby(["config", "threads", "size", "nb"], as_index=False)["GFlops"].mean()
+    c = per_nb[["config", "threads", "size", "nb", "GFlops"]].sort_values(
+        ["config", "threads", "size", "nb"]
+    )
 
     if exclude_config:
         c = c[~c["config"].str.startswith(tuple(f"{e}_" for e in exclude_config))]

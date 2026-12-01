@@ -5,7 +5,7 @@ raw/ → derived/ を生成する。
 出力:
   derived/qr_sweep.parquet       全 sweep を結合したもの
   derived/kernel_dtsmqr.parquet  カーネル計測を結合したもの
-  derived/optima.csv             構成×ノード×スレッド×サイズごとの最適 nb
+  derived/optima.csv             構成×スレッド×サイズごとの最適 nb（ノードは区別しない）
   COVERAGE.md                    計画に対する進捗・格子の穴・再現性の状態
 
 **最適 nb の定義はこのファイルだけが持つ。** 図もダッシュボードも
@@ -35,10 +35,18 @@ console.use_utf8()
 # 性能帯の閾値。ピークの何割以上を「実用上ほぼ最適」とみなすか。
 BAND = 0.95
 
-GROUP_KEYS = ["config", "node", "threads", "size"]
+# 集計の単位。node は入れない（2026-12-02 決定）。
+# AOBA・不老・弐は回ごとにノードが違うので、node で割ると 1 回ずつの組になり、
+# 「1 回の計測から ib を選ぶ」ことになって上振れを拾う。同じ構成の全回を
+# ノードを区別せずに平均してから ib を最適化する。
+# 経緯: analysis/2026-12-02_trial-aggregation-check/RESULT.md §c
+GROUP_KEYS = ["config", "threads", "size"]
+
+# COVERAGE の「最適 nb のばらつき」（ノードの個体差）だけが使う粒度。
+NODE_KEYS = ["config", "node", "threads", "size"]
 
 
-def average_trials(df: pd.DataFrame) -> pd.DataFrame:
+def average_trials(df: pd.DataFrame, group_keys=GROUP_KEYS) -> pd.DataFrame:
     """
     同一 (条件, nb, ib) の反復を平均する。
 
@@ -49,15 +57,15 @@ def average_trials(df: pd.DataFrame) -> pd.DataFrame:
     trials 列に反復数、GFlops_sd に反復間の標準偏差を残す。
     帯の狭さがノイズ由来かどうかは、後者を見れば判断できる。
     """
-    keys = GROUP_KEYS + ["nb", "ib"]
+    keys = list(group_keys) + ["nb", "ib"]
     g = df.groupby(keys, observed=True)["GFlops"]
     out = g.agg(GFlops="mean", GFlops_sd="std", trials="count").reset_index()
     return out.fillna({"GFlops_sd": 0.0})
 
 
-def best_over_ib(df: pd.DataFrame) -> pd.DataFrame:
+def best_over_ib(df: pd.DataFrame, group_keys=GROUP_KEYS) -> pd.DataFrame:
     """各 (group, nb) について ib を最適化した性能を取る。"""
-    keys = GROUP_KEYS + ["nb"]
+    keys = list(group_keys) + ["nb"]
     idx = df.groupby(keys, observed=True)["GFlops"].idxmax()
     return df.loc[idx].reset_index(drop=True)
 
@@ -83,11 +91,22 @@ def band_range(sub: pd.DataFrame, peak: float) -> tuple[int, int]:
     return int(s.loc[lo, "nb"]), int(s.loc[hi, "nb"])
 
 
-def build_optima(sweeps: pd.DataFrame) -> pd.DataFrame:
-    per_nb = best_over_ib(average_trials(sweeps))
+def build_optima(sweeps: pd.DataFrame, group_keys=GROUP_KEYS) -> pd.DataFrame:
+    """
+    最適 nb の表。既定は (config, threads, size) ごとに 1 行。
+
+    nodes 列に、その条件の計測に入ったノードの一覧（; 区切り）を残す。
+    group_keys=NODE_KEYS はノードごとの表で、COVERAGE の個体差の節だけが使う。
+    """
+    group_keys = list(group_keys)
+    per_nb = best_over_ib(average_trials(sweeps, group_keys), group_keys)
+    nodes = (
+        sweeps.groupby(group_keys, observed=True)["node"]
+        .agg(lambda v: ";".join(sorted(set(map(str, v)))))
+    )
     rows = []
 
-    for keys, sub in per_nb.groupby(GROUP_KEYS, observed=True):
+    for keys, sub in per_nb.groupby(group_keys, observed=True):
         peak_row = sub.loc[sub["GFlops"].idxmax()]
         peak = float(peak_row["GFlops"])
         lo, hi = band_range(sub, peak)
@@ -95,7 +114,8 @@ def build_optima(sweeps: pd.DataFrame) -> pd.DataFrame:
         sd = float(peak_row["GFlops_sd"])
         rows.append(
             dict(
-                zip(GROUP_KEYS, keys),
+                zip(group_keys, keys),
+                **({} if "node" in group_keys else {"nodes": nodes.loc[keys]}),
                 nb_opt=int(peak_row["nb"]),
                 ib_opt=int(peak_row["ib"]),
                 GFlops_max=peak,
@@ -113,7 +133,7 @@ def build_optima(sweeps: pd.DataFrame) -> pd.DataFrame:
             )
         )
 
-    return pd.DataFrame(rows).sort_values(GROUP_KEYS).reset_index(drop=True)
+    return pd.DataFrame(rows).sort_values(group_keys).reset_index(drop=True)
 
 
 # --- COVERAGE.md -----------------------------------------------------------
@@ -601,6 +621,7 @@ def write_coverage(
     sweeps: pd.DataFrame,
     kernel: pd.DataFrame | None,
     ssrfb: pd.DataFrame | None = None,
+    node_optima: pd.DataFrame | None = None,
 ) -> None:
     sweep_grid = plan.grid_of("qr_sweep") or {}
     kernel_grid = plan.grid_of("kernel_dtsmqr") or {}
@@ -707,10 +728,14 @@ def write_coverage(
         "### 最適 nb のばらつき",
         "",
         "AOBA は同一構成でも物理ノードが複数あるので、その個体差がここに出る。",
+        "この表だけはノードごとに最適 nb を取っている（AOBA・不老・弐はノードごとに 1 回）。",
+        "`derived/optima.csv` はノードを区別せず全回を平均したもの。",
         "1測定しかない条件は「1回の計測で最適 nb を主張している」状態を意味する。",
         "",
     ]
-    lines += reproducibility_section(optima)
+    lines += reproducibility_section(
+        node_optima if node_optima is not None else optima
+    )
 
     lines += [
         "",
@@ -779,11 +804,13 @@ def main() -> int:
     optima.to_csv(paths.OPTIMA_CSV, index=False)
     print(f"書き出し: {paths.OPTIMA_CSV.name}  ({len(optima)} 行)")
 
-    write_coverage(optima, sweeps, kernel, ssrfb)
+    # 個体差の表（COVERAGE）だけはノードごとに作る。optima.csv には入れない。
+    node_optima = build_optima(sweeps, NODE_KEYS)
+    write_coverage(optima, sweeps, kernel, ssrfb, node_optima)
     print(f"書き出し: {paths.COVERAGE_MD.name}")
 
     print(f"\n--- 最適 nb と {int(BAND * 100)}% 性能帯 ---")
-    cols = ["config", "node", "threads", "size", "nb_opt", "GFlops_max",
+    cols = ["config", "threads", "size", "nb_opt", "GFlops_max",
             "nb_lo95", "nb_hi95", "nb_in_band"]
     print(optima[cols].to_string(index=False))
 
