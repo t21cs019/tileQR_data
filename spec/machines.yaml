@@ -577,6 +577,36 @@ configs:
       再計測して差し替えた。旧データは
       archive/quarantine/epyc_size1024-2048_slow_2026-07/ に退避した。
 
+  epyc_s1_smt-off_gomp:
+    arch: epyc-7543
+    sockets_used: 1
+    smt: off                    # 計測時の lscpu でコアあたりのスレッド数 1、SMT active: 0（_meta.txt）
+    memory_channels: unknown
+    turbo: on                   # 計測時の lscpu で Frequency boost: enabled（_meta.txt）
+    numactl: "--cpunodebind=0 --membind=0"   # NUMA ノードは 1 つ（0-31）なので実質なし
+    cores_effective: 32
+    runtime:
+      - openmp_runtime: libgomp
+        openmp_version: "GCC（版は記録なし。/lib/x86_64-linux-gnu/libgomp.so.1）"
+        blas: openblas
+        blas_version: "0.3.28 (~/Library/openblas、USE_OPENMP、ZEN、NO_AFFINITY)"
+        status: verified
+        basis: >-
+          計測したときの meta 5 個（raw_data/epyc_s1_smt-off_gomp/*_meta.txt）の plasmatest の ldd がすべて ~/Library/plasma/lib の libplasma・libplasma_core_blas、~/Library/openblas/lib の libopenblas、/lib/x86_64-linux-gnu/libgomp.so.1 で、libiomp5・MKL・/usr/local/lib は無い。~/Library/plasma/README.txt は「PLASMA 548e0bd を GCC（libgomp）で作った（2026-12-01）、RPATH で ~/Library を読む」
+    note: >
+      threads=32（1ソケット全32コア）。SMT 無効。EPYC 7543 だけ 12-01〜 gomp
+      （PLASMA 548e0bd を GCC で作り直した ~/Library/plasma）で取り直した系列。
+      検算あり（--test=y）、スレッドの固定なし（OMP_PLACES・OMP_PROC_BIND なし）、
+      1 回の計測は trials=1、各点 5 回。格子は epyc_s1_smt-off と同じ。
+      手順書は plasma-bench feat/epyc-gomp-1202 の
+      scripts/hpc/epyc7543/campaigns/2026-12-02_bench-gomp/TASK.md（plasma-bench 8fc0182）。
+
+      過去の epyc_s1_smt-off（libiomp5）と混ぜない（2026-11-30 の決定）。
+
+      計測側のファイル名の node は `epyc-gomp` だったが、物理ノードは同じ epyc
+      （_meta.txt の host）なので、nodes に登録済みの `epyc` に改名して raw_data に置いた。
+      中身はバイト単位で同じ。
+
   # --- 自宅デスクトップ群 ---
 
   i3-7100_s1_smt-on:

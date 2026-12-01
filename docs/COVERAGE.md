@@ -16,6 +16,7 @@ nb の刻みは size 4096 までが 4、それ以上が 8。反復は各 5 回�
 | `aoba-b_s2_smt-off` | 128 | 5/5 | 5/5 | 5/5 | 5/5 | · | 4/4 |
 | `flow2-t1_s1_smt-off` | 192 | 5/5 | 5/5 | 5/5 | 5/5 | · | 4/4 |
 | `epyc_s1_smt-off` | 32 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| `epyc_s1_smt-off_gomp` | 32 | 5/5 | — | — | — | — | 1/5 |
 | `calc_s1_smt-off` | 12 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | `calc_s2_smt-off` | 24 | 5/5 | 5/5 | 5/5 | 5/5 | · | 4/4 |
 | `ryzen7-5800x_s1_smt-on` | 16 | 5/5 | 5/5 | 5/5 | — ▶ | · | 3/4 |
@@ -62,7 +63,7 @@ nb の刻みは size 4096 までが 4、それ以上が 8。反復は各 5 回�
 | `corei5-13400F` | 8 | 1/5  x | 0/0 |
 | `corei5-13400F` | 16 | 5/5 | 1/1 |
 
-完了 **145 / 148** 条件。セルは「取れている反復数 / 計画の反復数」。`—` は未計測、`·` は計画に無い、`!` は反復は足りているが nb が計画の範囲に届いていない、`▶` は計測中（`running.yaml`）、`x` はこれ以上データが来ない（`plan.yaml` の `frozen`。分母から除く）。
+完了 **146 / 153** 条件。セルは「取れている反復数 / 計画の反復数」。`—` は未計測、`·` は計画に無い、`!` は反復は足りているが nb が計画の範囲に届いていない、`▶` は計測中（`running.yaml`）、`x` はこれ以上データが来ない（`plan.yaml` の `frozen`。分母から除く）。
 
 ## 計測中
 
@@ -94,13 +95,13 @@ nb の刻みは size 4096 までが 4、それ以上が 8。反復は各 5 回�
 
 | 指標 | 値 |
 |---|---|
-| 計画に対する完了 | 145 / 148 条件 |
+| 計画に対する完了 | 146 / 153 条件 |
 | 計測中の条件 | 1 |
-| 計測ファイル | 586 |
-| 計測済みの条件 (種別×機材×threads×size) | 151 |
-| 計測点 (nb×ib) | 562,751 |
-| **反復が計画に届かない条件** | 0 / 151 |
-| **95%帯が単点に潰れた測定** | 4 |
+| 計測ファイル | 591 |
+| 計測済みの条件 (種別×機材×threads×size) | 152 |
+| 計測点 (nb×ib) | 566,714 |
+| **反復が計画に届かない条件** | 0 / 152 |
+| **95%帯が単点に潰れた測定** | 5 |
 | 格子に穴がある条件 | 0 |
 
 ## qr_sweep — 全体QR分解 (PLASMA dgeqrf) の nb×ib スイープ
@@ -128,6 +129,7 @@ nb の刻みは size 4096 までが 4、それ以上が 8。反復は各 5 回�
 | `epyc_s1_smt-off` | 32 | 4096 | 32-512 | 4 | 121 | 8-256/4 | 3,963 | 100% | 100% | 5/5 | done | 2025-01-01〜2026-06-29 |
 | `epyc_s1_smt-off` | 32 | 8192 | 32-512 | 8 | 61 | 8-256/8 | 1,022 | 100% | 100% | 5/5 | done | 2026-06-17 |
 | `epyc_s1_smt-off` | 32 | 16384 | 32-512 | 8 | 61 | 8-256/8 | 1,022 | 100% | 100% | 5/5 | done | 2026-06-29〜2026-09-01 |
+| `epyc_s1_smt-off_gomp` | 32 | 1024 | 32-512 | 4 | 121 | 8-256/4 | 3,963 | 100% | 100% | 5/5 | done | 2026-12-02 |
 | `calc_s1_smt-off` | 12 | 1024 | 32-512 | 4 | 121 | 8-256/4 | 3,963 | 100% | 100% | 5/5 | done | 2026-08-26 |
 | `calc_s1_smt-off` | 12 | 2048 | 32-512 | 4 | 121 | 8-256/4 | 3,963 | 100% | 100% | 5/5 | done | 2026-08-26 |
 | `calc_s1_smt-off` | 12 | 4096 | 32-512 | 4 | 121 | 8-256/4 | 3,963 | 100% | 100% | 5/5 | done | 2026-08-26 |
@@ -201,6 +203,10 @@ nb の刻みは size 4096 までが 4、それ以上が 8。反復は各 5 回�
 | `xeon-e3-1220v3_s1_smt-off` | 4 | 2048 | 32-512 | 4 | 121 | 8-256/4 | 3,963 | 100% | 100% | 5/5 | done | 2026-09-05 |
 | `xeon-e3-1220v3_s1_smt-off` | 4 | 4096 | 32-512 | 4 | 121 | 8-256/4 | 3,963 | 100% | 100% | 5/5 | done | 2026-09-06 |
 | `xeon-e3-1220v3_s1_smt-off` | 4 | 8192 | 32-512 | 8 | 61 | 8-256/8 | 1,022 | 100% | 100% | 5/5 | done | 2026-09-07 |
+| `epyc_s1_smt-off_gomp` | 32 | 2048 | 32-512 | 4 | — | — | 0 | 0% | 0% | 0/5 | **missing** | — |
+| `epyc_s1_smt-off_gomp` | 32 | 4096 | 32-512 | 4 | — | — | 0 | 0% | 0% | 0/5 | **missing** | — |
+| `epyc_s1_smt-off_gomp` | 32 | 8192 | 32-512 | 8 | — | — | 0 | 0% | 0% | 0/5 | **missing** | — |
+| `epyc_s1_smt-off_gomp` | 32 | 16384 | 32-512 | 8 | — | — | 0 | 0% | 0% | 0/5 | **missing** | — |
 | `ryzen7-5800x_s1_smt-on` | 16 | 8192 | 32-512 | 8 | — | — | 0 | 0% | 0% | 0/5 | **missing** | — |
 | `i3-8100_s1_smt-off` | 4 | 16384 | 32-512 | 8 | — | — | 0 | 0% | 0% | 0/5 | **missing** | — |
 
@@ -226,7 +232,7 @@ AOBA は同一構成でも物理ノードが複数あるので、その個体差
 | `flow2-t1_s1_smt-off` | 192 | 4096 | 5 | 196, 216, 220, 220, 228 | 32 | 5.6% |
 | `flow2-t1_s1_smt-off` | 192 | 8192 | 5 | 296, 392, 400, 400, 400 | 104 | 12.1% |
 
-独立測定が1つしかない条件が 79 件（1台構成の機材はここに入る）。その条件の nb_opt には、ハード個体差の裏付けが無い。
+独立測定が1つしかない条件が 80 件（1台構成の機材はここに入る）。その条件の nb_opt には、ハード個体差の裏付けが無い。
 
 ### 95% 性能帯の健全性
 
@@ -254,6 +260,7 @@ AOBA は同一構成でも物理ノードが複数あるので、その個体差
 | `epyc_s1_smt-off` | 32 | 4096 | 168 | 144-228 | 22 | 5 | 0.06 | ok |
 | `epyc_s1_smt-off` | 32 | 8192 | 328 | 216-440 | 29 | 5 | 0.06 | ok |
 | `epyc_s1_smt-off` | 32 | 16384 | 504 | 328-504 | 23 | 5 | 0.16 | ok |
+| `epyc_s1_smt-off_gomp` | 32 | 1024 | 80 | 80-80 | 1 | 5 | 0.24 | **退化 1/1** |
 | `calc_s1_smt-off` | 12 | 1024 | 88 | 80-108 | 8 | 5 | 0.71 | ok |
 | `calc_s1_smt-off` | 12 | 2048 | 152 | 104-200 | 25 | 5 | 0.25 | ok |
 | `calc_s1_smt-off` | 12 | 4096 | 232 | 160-252 | 24 | 5 | 0.03 | ok |
@@ -408,4 +415,4 @@ qr_sweep とは ib の上限規則が違う（`ib <= nb - step`）。
 
 - 定義済みだが未計測のノード (17): `i3-6100`, `i3-9100`, `i5-7500`, `par003`, `par009`, `par010`, `par013`, `par018`, `par023`, `par029`, `par030`, `par032`, `par034`, `par035`, `par045`, `par057`, `par058`
 - 計測されたが machines.yaml に無いノード (0): なし
-- 交絡要因が未確認の構成 (16): `aoba-b_s2_smt-off` (turbo), `aoba-b_s1_smt-off` (turbo), `calc_s2_smt-off` (turbo, memory_channels), `calc_s1_smt-off` (turbo, memory_channels), `epyc_s1_smt-off` (turbo, memory_channels), `i3-7100_s1_smt-on` (turbo, memory_channels), `i5-8500_s1_smt-off` (turbo, memory_channels), `i5-9600_s1_smt-off` (memory_channels), `i7-7700_s1_smt-on` (turbo, memory_channels), `i7-7700_s1_smt-off` (turbo, memory_channels), `ryzen5-7400f_s1_smt-on` (turbo, memory_channels), `ryzen5-7400f_s1_smt-off` (turbo, memory_channels), `i3-10100_s1_smt-off` (turbo, memory_channels), `i3-10100_s1_smt-on` (turbo, memory_channels), `dogwood_s1_smt-off` (turbo, memory_channels), `ryzen7-5800x_s1_smt-on` (turbo, memory_channels)
+- 交絡要因が未確認の構成 (17): `aoba-b_s2_smt-off` (turbo), `aoba-b_s1_smt-off` (turbo), `calc_s2_smt-off` (turbo, memory_channels), `calc_s1_smt-off` (turbo, memory_channels), `epyc_s1_smt-off` (turbo, memory_channels), `epyc_s1_smt-off_gomp` (memory_channels), `i3-7100_s1_smt-on` (turbo, memory_channels), `i5-8500_s1_smt-off` (turbo, memory_channels), `i5-9600_s1_smt-off` (memory_channels), `i7-7700_s1_smt-on` (turbo, memory_channels), `i7-7700_s1_smt-off` (turbo, memory_channels), `ryzen5-7400f_s1_smt-on` (turbo, memory_channels), `ryzen5-7400f_s1_smt-off` (turbo, memory_channels), `i3-10100_s1_smt-off` (turbo, memory_channels), `i3-10100_s1_smt-on` (turbo, memory_channels), `dogwood_s1_smt-off` (turbo, memory_channels), `ryzen7-5800x_s1_smt-on` (turbo, memory_channels)

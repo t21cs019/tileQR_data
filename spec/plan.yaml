@@ -49,6 +49,7 @@ kinds:
       - {config: calc_s2_smt-off,        threads: 24, sizes: [1024, 2048, 4096, 8192]}
       - {config: calc_s1_smt-off,        threads: 12}
       - {config: epyc_s1_smt-off,        threads: 32}
+      - {config: epyc_s1_smt-off_gomp,   threads: 32}   # 12-01〜 gomp で取り直し（plasma-bench 2026-12-02_bench-gomp）。epyc_s1_smt-off と混ぜない
       - {config: i3-7100_s1_smt-on,      threads: 4, sizes: [1024, 2048, 4096, 8192]}
       - {config: i3-7100_s1_smt-off,     threads: 2, sizes: [1024, 2048, 4096, 8192]}
       - {config: i3-8100_s1_smt-off,     threads: 4}

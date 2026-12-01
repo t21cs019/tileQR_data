@@ -11,6 +11,32 @@
 
 ---
 
+## 0.25.0 — 5 回の集計の順を直す（12-02）、EPYC 7543 gomp（`epyc_s1_smt-off_gomp`）の size 1024 を取り込み
+
+**集計の順（commit 68940b8 で入れた。版はここで上げる）。** 5 回の計測は、ノードを区別せず
+(nb, ib) ごとに全回を平均してから、各 nb で GFlops 最大の ib を取る（`scripts/ingest.py`、
+`src/tileqr_data/kurzak.py` の `load_qr_curves`）。前は、回ごとにノードが違う AOBA s1・s2 と
+不老・弐で「ノードごとに ib 最大 → ノード間で平均」になっていた。これは 1 回だけの計測で ib を
+選ぶので上振れを選ぶ（AOBA s1 +0.2〜3.3%、s2 の 1024 +22.6%）。ほかの機種と定義をそろえた。
+`optima.csv` は条件ごとに 1 行（ノードの一覧は `nodes` 列）。根拠は
+`analysis/2026-12-02_trial-aggregation-check/RESULT.md`。不老・弐の速い水準（各点の最大）は
+`derived/` には入れていない（同じ RESULT の `data/e_flow2_curves.csv`）。
+
+**EPYC 7543 gomp。** 研究室の EPYC 7543 を、PLASMA 548e0bd・GCC（libgomp）・OpenBLAS 0.3.28（ZEN）で
+作り直して取り直している（plasma-bench `feat/epyc-gomp-1202` の `campaigns/2026-12-02_bench-gomp/`）。
+条件は **検算あり（`--test=y`）・スレッドの固定なし**（numactl はノード 0 だけ）。12-02 の確かめで、
+検算なしは size 1024 で −14%、2048 で +6% と GFlops が変わり、固定ありは同じ点の回の変動が大きかった
+（本番の size 1024 の 5 本で CV 8.6% 対 1.5%。bindab の 10 巡の比べでは 7.0% 対 3.2%。どちらも平均と最適 nb は同じ）。
+
+なぜ別の構成にするか：過去の `epyc_s1_smt-off` は libiomp5（`/usr/local/lib` の別のビルド）で、
+ランタイムもスレッドの扱いも違う。11-30 に「libgomp のデータを主、libiomp5 は参考、混ぜない」と決めた。
+構成名の末尾が `_gomp` なので、`_s1_smt-off` で終わる構成を拾う既存の評価（57 条件）には自動では入らない。
+**ただし `load_qr_curves()` は全構成を返す**ので、それを使う 9 月の Kurzak の検証のスクリプト
+（`kurzak_verify.py`・`figures_src/fig_kurzak_*`）では EPYC 7543 の size 1024 を二重に数える。
+新しく使うときは構成名で分けること。ファイル名の node は計測側の `epyc-gomp` から登録済みの `epyc` に
+改名した（中身は同じ）。`spec/plan.yaml` には全 5 size を計画として入れたので、COVERAGE では
+2048〜16384 が missing と出る（取り直し中）。
+
 ## 0.24.0 — configs に `runtime:`（OpenMP のランタイムと BLAS）を追加
 
 `spec/machines.yaml` の全 21 構成に `runtime:` を足した（範囲ごとのリスト。
