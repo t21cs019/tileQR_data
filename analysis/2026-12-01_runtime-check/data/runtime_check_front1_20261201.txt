@@ -1,0 +1,121 @@
+== host
+front1
+2026-12-01T17:57:12+09:00
+4.18.0-553.182.1.el8_10.x86_64
+PRETTY_NAME="Red Hat Enterprise Linux 8.10 (Ootpa)"
+== compilers
+gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28)
+GNU Fortran (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28)
+== LD_LIBRARY_PATH
+/uhome/y01858/Library/openblas/lib64:/uhome/y01858/Library/plasma/lib64:/uhome/y01858/Library/openblas/lib64:/uhome/y01858/Library/plasma/lib64:/opt/AMD/aocl/aocl-linux-gcc-5.3.0/gcc/MT/lib:/opt/openmpi/aocc5.2/4.1.7/lib:/usr/lib64:/usr/lib:/opt/AMD/aocc-compiler-5.2.0/lib:/opt/AMD/aocc-compiler-5.2.0/lib32:/opt/AMD/aocc-compiler-5.2.0/ompd:/opt/nec/ve/nlc/3.1.0/lib:/usr/pgsql-12/lib:/usr/lib/x86_64-redhat-linux6E:/usr/lib/x86_64-linux-gnu:/usr/lib64:/usr/lib
+== search (/uhome/y01858/Library /uhome/y01858/Download )
+/uhome/y01858/Download/build_openblas/OpenBLAS-0.3.28/libopenblas_zenp-r0.3.28.so
+/uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.25.5.27
+/uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.25.5.27
+/uhome/y01858/Download/build_plasma/plasma/build/plasmatest
+/uhome/y01858/Library/openblas/lib/libopenblas_zenp-r0.3.28.so
+/uhome/y01858/Library/plasma/bin/plasmatest
+/uhome/y01858/Library/plasma/lib64/libplasma.so.25.5.27
+/uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.25.5.27
+== plasmatest
+--- /uhome/y01858/Download/build_plasma/plasma/build/plasmatest
+-rwxr-xr-x 1 y01858 ccusers 791248 2026-09-05 01:36:06.019869000 +0900 /uhome/y01858/Download/build_plasma/plasma/build/plasmatest
+	libplasma.so.1.0 => /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0 (0x0000151c1e7ac000)
+	libplasma_core_blas.so.1.0 => /uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.1.0 (0x0000151c1e448000)
+	libopenblas.so.0 => /uhome/y01858/Library/openblas/lib/libopenblas.so.0 (0x0000151c1d4a4000)
+	libgomp.so.1 => /usr/lib64/libgomp.so.1 (0x0000151c1ceea000)
+[bindings]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_barrier' [GOMP_1.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_end' [GOMP_1.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_start' [GOMP_1.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_parallel' [GOMP_4.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_single_start' [GOMP_1.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_task' [GOMP_2.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_taskloop' [GOMP_4.5]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_taskwait' [GOMP_2.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `omp_get_num_threads' [OMP_1.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.1.0  to /uhome/y01858/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_end' [GOMP_1.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_start' [GOMP_1.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_task' [GOMP_2.0]
+   3310701:	binding file /uhome/y01858/Download/build_plasma/plasma/build/plasmatest  to /uhome/y01858/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+   3310701:	binding file /uhome/y01858/Library/openblas/lib/libopenblas.so.0  to /uhome/y01858/Library/openblas/lib/libopenblas.so.0 : normal symbol `dgemm_'
+   3310701:	binding file /uhome/y01858/Library/openblas/lib/libopenblas.so.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_parallel' [GOMP_4.0]
+   3310701:	binding file /uhome/y01858/Library/openblas/lib/libopenblas.so.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_task' [GOMP_2.0]
+   3310701:	binding file /uhome/y01858/Library/openblas/lib/libopenblas.so.0  to /usr/lib64/libgomp.so.1 : normal symbol `omp_get_num_threads' [OMP_1.0]
+   3310701:	binding file /usr/lib64/libgomp.so.1  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_offload_register_ver' [GOMP_4.5]
+   3310701:	binding file /usr/lib64/libgomp.so.1  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver' [GOMP_4.5]
+--- /uhome/y01858/Library/plasma/bin/plasmatest
+-rwxr-xr-x 2 y01858 ccusers 791248 2026-09-05 01:36:10.000000000 +0900 /uhome/y01858/Library/plasma/bin/plasmatest
+	libplasma.so.1.0 => /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0 (0x000014f5e277b000)
+	libplasma_core_blas.so.1.0 => /uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.1.0 (0x000014f5e2417000)
+	libopenblas.so.0 => /usr/lib64/libopenblas.so.0 (0x000014f5e0169000)
+	libgomp.so.1 => /usr/lib64/libgomp.so.1 (0x000014f5dfbaf000)
+[bindings]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_barrier' [GOMP_1.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_end' [GOMP_1.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_start' [GOMP_1.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_parallel' [GOMP_4.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_single_start' [GOMP_1.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_task' [GOMP_2.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_taskloop' [GOMP_4.5]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_taskwait' [GOMP_2.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `omp_get_num_threads' [OMP_1.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_end' [GOMP_1.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_critical_name_start' [GOMP_1.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.1.0  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_task' [GOMP_2.0]
+   3310729:	binding file /uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.1.0  to /usr/lib64/libopenblas.so.0 : normal symbol `cblas_dgemm'
+   3310729:	binding file /usr/lib64/libgomp.so.1  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_offload_register_ver' [GOMP_4.5]
+   3310729:	binding file /usr/lib64/libgomp.so.1  to /usr/lib64/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver' [GOMP_4.5]
+   3310729:	binding file /usr/lib64/libopenblas.so.0  to /usr/lib64/libopenblas.so.0 : normal symbol `dgemm_'
+== libopenblas
+--- /uhome/y01858/Download/build_openblas/OpenBLAS-0.3.28/libopenblas_zenp-r0.3.28.so
+-rwxr-xr-x 1 y01858 ccusers 14847512 2026-06-07 22:12:24.062904000 +0900 /uhome/y01858/Download/build_openblas/OpenBLAS-0.3.28/libopenblas_zenp-r0.3.28.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP ZEN MAX_THREADS=128
+--- /uhome/y01858/Library/openblas/lib/libopenblas_zenp-r0.3.28.so
+-rwxr-xr-x 2 y01858 ccusers 14847512 2026-06-07 22:12:43.546760000 +0900 /uhome/y01858/Library/openblas/lib/libopenblas_zenp-r0.3.28.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP ZEN MAX_THREADS=128
+== libplasma
+--- /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.25.5.27
+-rwxr-xr-x 1 y01858 ccusers 4289312 2026-09-05 01:36:00.099074000 +0900 /uhome/y01858/Download/build_plasma/plasma/build/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+--- /uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.25.5.27
+-rwxr-xr-x 1 y01858 ccusers 1521344 2026-09-05 01:35:47.717549000 +0900 /uhome/y01858/Download/build_plasma/plasma/build/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+--- /uhome/y01858/Library/plasma/lib64/libplasma.so.25.5.27
+-rwxr-xr-x 2 y01858 ccusers 4289312 2026-09-05 01:36:00.000000000 +0900 /uhome/y01858/Library/plasma/lib64/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+--- /uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.25.5.27
+-rwxr-xr-x 2 y01858 ccusers 1521344 2026-09-05 01:36:10.000000000 +0900 /uhome/y01858/Library/plasma/lib64/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+saved: /uhome/y01858/runtime_check_front1_20261201.txt

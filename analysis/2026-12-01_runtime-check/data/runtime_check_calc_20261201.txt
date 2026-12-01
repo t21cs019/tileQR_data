@@ -1,0 +1,138 @@
+== host
+calc
+2026-12-01T01:27:49+09:00
+6.8.0-149-generic
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+== compilers
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+== plasmatest
+--- /home/kubota/Download/build_plasma/plasma/build/plasmatest
+-rwxrwxr-x 1 kubota kubota 1707224 2026-08-03 06:43:14.839694780 +0900 /home/kubota/Download/build_plasma/plasma/build/plasmatest
+	libplasma.so.1.0 => /home/kubota/Library/plasma/lib/libplasma.so.1.0 (0x0000797c16800000)
+	libplasma_core_blas.so.1.0 => /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x0000797c16ca1000)
+	libopenblas.so.0 => /home/kubota/Library/openblas/lib/libopenblas.so.0 (0x0000797c15a00000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x0000797c16c43000)
+[bindings]
+binding file /home/kubota/Download/build_plasma/plasma/build/plasmatest  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `dgemm_'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_barrier'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_single_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskloop'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskwait'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_register_ver'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver'
+--- /home/kubota/Library/plasma/bin/plasmatest
+-rwxr-xr-x 1 kubota kubota 1707224 2026-08-03 06:43:14.000000000 +0900 /home/kubota/Library/plasma/bin/plasmatest
+	libplasma.so.1.0 => /home/kubota/Library/plasma/lib/libplasma.so.1.0 (0x00007c2fd9800000)
+	libplasma_core_blas.so.1.0 => /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x00007c2fd9691000)
+	libopenblas.so.0 => /home/kubota/Library/openblas/lib/libopenblas.so.0 (0x00007c2fd8800000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007c2fd9647000)
+[bindings]
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `dgemm_'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/bin/plasmatest  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_barrier'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_single_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskloop'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskwait'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_register_ver'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver'
+== libopenblas
+--- /home/kubota/Download/build_openblas/OpenBLAS-0.3.28/libopenblas_skylakexp-r0.3.28.so
+-rwxrwxr-x 1 kubota kubota 15170480 2026-08-03 06:27:58.910772897 +0900 /home/kubota/Download/build_openblas/OpenBLAS-0.3.28/libopenblas_skylakexp-r0.3.28.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP SKYLAKEX MAX_THREADS=24
+--- /home/kubota/.cache/uv/archive-v0/WQMgjq7UMibIx1j0/scipy.libs/libopenblasp-r0-41284840.3.18.so
+-rwxrwxr-x 1 kubota kubota 32825265 2026-05-11 04:05:43.436720842 +0900 /home/kubota/.cache/uv/archive-v0/WQMgjq7UMibIx1j0/scipy.libs/libopenblasp-r0-41284840.3.18.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /home/kubota/.cache/uv/archive-v0/uXOS-ZcHsaT9Wm5M/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+-rwxrwxr-x 1 kubota kubota 32955056 2026-05-11 04:05:41.426691143 +0900 /home/kubota/.cache/uv/archive-v0/uXOS-ZcHsaT9Wm5M/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /home/kubota/Library/openblas/lib/libopenblas_skylakexp-r0.3.28.so
+-rwxr-xr-x 1 kubota kubota 15170480 2026-08-03 06:28:08.277931718 +0900 /home/kubota/Library/openblas/lib/libopenblas_skylakexp-r0.3.28.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP SKYLAKEX MAX_THREADS=24
+--- /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.so
+-rw-r--r-- 1 root root 38017672 2022-02-21 19:14:52.000000000 +0900 /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.20 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64
+== libplasma
+--- /home/kubota/Download/build_plasma/plasma/build/libplasma.so.25.5.27
+-rwxrwxr-x 1 kubota kubota 4414224 2026-08-03 06:43:12.568658635 +0900 /home/kubota/Download/build_plasma/plasma/build/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+--- /home/kubota/Download/build_plasma/plasma/build/libplasma_core_blas.so.25.5.27
+-rwxrwxr-x 1 kubota kubota 1560832 2026-08-03 06:43:05.947553245 +0900 /home/kubota/Download/build_plasma/plasma/build/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+--- /home/kubota/Library/plasma/lib/libplasma.so.25.5.27
+-rw-r--r-- 1 kubota kubota 4414224 2026-08-03 06:43:12.000000000 +0900 /home/kubota/Library/plasma/lib/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+--- /home/kubota/Library/plasma/lib/libplasma_core_blas.so.25.5.27
+-rw-r--r-- 1 kubota kubota 1560832 2026-08-03 06:43:05.000000000 +0900 /home/kubota/Library/plasma/lib/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

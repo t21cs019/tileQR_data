@@ -1,0 +1,190 @@
+== host
+ryzen
+2026-12-01T01:26:23+09:00
+5.15.0-190-generic
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+== compilers
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+== plasmatest
+--- /home/kubota/Library/plasma/bin/plasmatest
+-rwxr-xr-x 1 kubota kubota 11917032 2025-10-29 13:51:35.000000000 +0900 /home/kubota/Library/plasma/bin/plasmatest
+	libplasma.so.1.0 => /home/kubota/Library/plasma/lib/libplasma.so.1.0 (0x0000150476d17000)
+	libplasma_core_blas.so.1.0 => /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x00001504768df000)
+	libopenblas.so.0 => /home/kubota/Library/openblas/lib/libopenblas.so.0 (0x0000150475994000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x0000150475844000)
+[bindings]
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `dgemm_'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/bin/plasmatest  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_barrier'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_single_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskloop'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskwait'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_register_ver'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver'
+--- /home/kubota/Download/plasma/build-o3/plasmatest
+-rwxrwxr-x 1 kubota kubota 11917032 2025-10-29 13:51:35.359321570 +0900 /home/kubota/Download/plasma/build-o3/plasmatest
+	libplasma.so.1.0 => /home/kubota/Library/plasma/lib/libplasma.so.1.0 (0x00001495b134b000)
+	libplasma_core_blas.so.1.0 => /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x00001495b0f13000)
+	libopenblas.so.0 => /home/kubota/Library/openblas/lib/libopenblas.so.0 (0x00001495affc8000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00001495afe78000)
+[bindings]
+binding file /home/kubota/Download/plasma/build-o3/plasmatest  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `dgemm_'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_barrier'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_single_start'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskloop'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskwait'
+binding file /home/kubota/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /home/kubota/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_register_ver'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver'
+== libopenblas
+--- /home/kubota/.cache/uv/archive-v0/oQD7XlRHPKdzy017Y8KF2/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+-rwxrwxr-x 4 kubota kubota 32955056 2025-04-13 22:04:03.235469891 +0900 /home/kubota/.cache/uv/archive-v0/oQD7XlRHPKdzy017Y8KF2/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /home/kubota/.cache/uv/archive-v0/v-q7fftIwY8n602c2eeVH/scipy.libs/libopenblasp-r0-41284840.3.18.so
+-rwxrwxr-x 2 kubota kubota 32825265 2025-04-30 02:57:30.913166894 +0900 /home/kubota/.cache/uv/archive-v0/v-q7fftIwY8n602c2eeVH/scipy.libs/libopenblasp-r0-41284840.3.18.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /home/kubota/Library/openblas/lib/libopenblas_zenp-r0.3.30.dev.so
+-rwxr-xr-x 1 kubota kubota 16666984 2025-10-29 13:49:16.861553668 +0900 /home/kubota/Library/openblas/lib/libopenblas_zenp-r0.3.30.dev.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.30.dev NO_AFFINITY USE_OPENMP ZEN MAX_THREADS=16
+--- /home/kubota/Download/OpenBLAS/libopenblas_zenp-r0.3.30.dev.so
+-rwxrwxr-x 1 kubota kubota 16666984 2025-10-29 13:48:59.421331015 +0900 /home/kubota/Download/OpenBLAS/libopenblas_zenp-r0.3.30.dev.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.30.dev NO_AFFINITY USE_OPENMP ZEN MAX_THREADS=16
+--- /home/kubota/アーカイブ/uv-Full-search/.venv/lib/python3.8/site-packages/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+-rwxrwxr-x 4 kubota kubota 32955056 2025-04-13 22:04:03.235469891 +0900 /home/kubota/アーカイブ/uv-Full-search/.venv/lib/python3.8/site-packages/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /home/kubota/アーカイブ/optuna_turing/.venv/lib/python3.8/site-packages/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+-rwxrwxr-x 4 kubota kubota 32955056 2025-04-13 22:04:03.235469891 +0900 /home/kubota/アーカイブ/optuna_turing/.venv/lib/python3.8/site-packages/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /home/kubota/アーカイブ/optuna_turing/.venv/lib/python3.8/site-packages/scipy.libs/libopenblasp-r0-41284840.3.18.so
+-rwxrwxr-x 2 kubota kubota 32825265 2025-04-30 02:57:30.913166894 +0900 /home/kubota/アーカイブ/optuna_turing/.venv/lib/python3.8/site-packages/scipy.libs/libopenblasp-r0-41284840.3.18.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /home/kubota/アーカイブ/cash_hit-ver0/.venv/lib/python3.8/site-packages/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+-rwxrwxr-x 4 kubota kubota 32955056 2025-04-13 22:04:03.235469891 +0900 /home/kubota/アーカイブ/cash_hit-ver0/.venv/lib/python3.8/site-packages/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran-040039e1.so.5.0.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran-040039e1.so.5.0.0: cannot open shared object file: No such file or directory
+--- /usr/local/tests/hpl/OpenBLAS-AVX/lib/libopenblas_sandybridgep-r0.2.2.so
+-rwxr-xr-x 1 root root 13332440 2012-08-20 11:56:49.000000000 +0900 /usr/local/tests/hpl/OpenBLAS-AVX/lib/libopenblas_sandybridgep-r0.2.2.so
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgfortran.so.3]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: libgfortran.so.3: cannot open shared object file: No such file or directory
+== libplasma
+--- /home/kubota/Library/plasma/lib/libplasma.so.25.5.27
+-rw-r--r-- 1 kubota kubota 6419192 2025-10-29 13:51:30.000000000 +0900 /home/kubota/Library/plasma/lib/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+--- /home/kubota/Library/plasma/lib/libplasma_core_blas.so.25.5.27
+-rw-r--r-- 1 kubota kubota 4497568 2025-10-29 13:51:28.000000000 +0900 /home/kubota/Library/plasma/lib/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+--- /home/kubota/Download/plasma/build-o3/libplasma_core_blas.so.25.5.27
+-rwxrwxr-x 1 kubota kubota 4497568 2025-10-29 13:51:28.207230281 +0900 /home/kubota/Download/plasma/build-o3/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+--- /home/kubota/Download/plasma/build-o3/libplasma.so.25.5.27
+-rwxrwxr-x 1 kubota kubota 6419192 2025-10-29 13:51:30.879264387 +0900 /home/kubota/Download/plasma/build-o3/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]

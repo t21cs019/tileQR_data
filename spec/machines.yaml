@@ -388,6 +388,17 @@ configs:
   # archive/quarantine/aoba-b_s1_oversubscribed_2026-06/README.md）。
   # この区別が無かったことが見落としの直接原因なので、実効コア数は
   # 計算式に頼らずここに明示の値として持つ。
+  #
+  # runtime（2026-12-01 追加）: OpenMP のランタイムと BLAS。範囲ごとのリスト。
+  #   files           その範囲に当たる raw/qr_sweep のファイル名の glob（文字列かリスト。省略 = 全部）
+  #   nb              行の範囲 [下限, 上限]（1つの CSV の中で範囲が分かれるときだけ）
+  #   openmp_runtime  libgomp | libiomp5 | unknown
+  #   blas            openblas | mkl | unknown（読み込まれるだけで使われないものは書かない）
+  #   status          verified（計測したときの ldd・LD_DEBUG がある）| inferred（今のバイナリ・
+  #                   インストールスクリプト・日付からの推定）| unknown
+  #   basis           根拠。check は inferred・unknown の確かめ方
+  # 出典：analysis/2026-11-25_omp-runtime-followup/RESULT.md §2・§3、
+  #       analysis/2026-12-01_runtime-check/RESULT.md
 
   aoba-b_s2_smt-off:
     arch: aoba-b
@@ -398,6 +409,24 @@ configs:
     numactl: null
     nps: NPS4                   # 計算ノードの構成。ログインノード(NPS1)と混同しないこと
     cores_effective: 128
+    runtime:
+      - files: ["*_2026090[56]-*"]
+        openmp_runtime: libgomp
+        openmp_version: "GCC 8.5 (RHEL 8.10)"
+        blas: openblas
+        blas_version: "0.3.28 (自前、USE_OPENMP、ZEN)"
+        status: inferred
+        basis: >-
+          今の plasmatest は 2026-09-05 01:36 JST、OpenBLAS は 2026-06-07 22:12 JST のビルドで、どちらも 09-05〜06 の計測より前。ログインノードの ldd・LD_DEBUG で PLASMA と OpenBLAS の GOMP_* はすべて libgomp。ジョブは plasma-workspace/setup/config.sh で LD_LIBRARY_PATH を ~/Library/openblas/lib に向ける。09-05 04:07 の計算ノードのジョブ出力（ssrfb_aoba_s2.o271737）と 11-01 以降の meta の ldd も ~/Library/openblas/lib（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
+      - files: ["*_20260607-*"]
+        openmp_runtime: unknown
+        blas: openblas
+        blas_version: "0.3.28 (推定)"
+        status: unknown
+        basis: >-
+          size 4096 の 5 件（2026-06-07 23:52〜23:56）。OpenBLAS（06-07 22:12 ビルド）は今と同じだが、PLASMA は 09-05 に作り直していて当時のビルドは残っていない。AOBA には AOCC（libomp）もあるので、PLASMA の OpenMP は決めつけない（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 記録からは確かめられない
     scheduler: nqsv
     queue: lx
     note: 両ソケット使用。threads=128 の系列。
@@ -411,6 +440,15 @@ configs:
     numactl: "--cpunodebind=0-3 --membind=0-3"   # 2026-10-28 訂正。ジョブスクリプト（gen_tileQR_jobs.sh の NPS4 分岐）は membind=0-3 で、--membind=0 は記録の誤りだった。2026-09-05 以前の旧: --cpunodebind=0
     nps: NPS4                   # 計算ノードの構成。ログインノード(NPS1)と混同しないこと
     cores_effective: 64
+    runtime:
+      - openmp_runtime: libgomp
+        openmp_version: "GCC 8.5 (RHEL 8.10)"
+        blas: openblas
+        blas_version: "0.3.28 (自前、USE_OPENMP、ZEN)"
+        status: inferred
+        basis: >-
+          今の plasmatest は 2026-09-05 01:36 JST、OpenBLAS は 2026-06-07 22:12 JST のビルドで、計測（09-05 08:57〜）より前。根拠は aoba-b_s2_smt-off の 09 月の分と同じ（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
     scheduler: nqsv
     queue: lx
     note: >
@@ -436,6 +474,14 @@ configs:
     numactl: "--cpunodebind=0-3 --membind=0-3"
     nps: NPS4
     cores_effective: 192
+    runtime:
+      - openmp_runtime: libgomp
+        openmp_version: "GCC 11.5 (libgomp-11.5.0-14.el9)"
+        blas: openblas
+        blas_version: "0.3.28"
+        status: verified
+        basis: >-
+          計測したときの meta 25 個（raw_data/flow2-t1_s1_smt-off/*_meta.txt）の ldd すべてに libgomp、libiomp5・MKL は無い（analysis/2026-11-25_omp-runtime-followup/RESULT.md §2）
     scheduler: pbs
     queue: t1-single
     note: >
@@ -461,6 +507,23 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 24
+    runtime:
+      - files: "calc_size8192_*"
+        openmp_runtime: libgomp
+        openmp_version: "GCC 11.4"
+        blas: openblas
+        blas_version: "0.3.28 (自前、USE_OPENMP、SKYLAKEX)"
+        status: inferred
+        basis: >-
+          今の plasmatest・OpenBLAS は 2026-08-03 06:43 JST のビルドで、09-13 の計測より前。ldd・LD_DEBUG=bindings で PLASMA と OpenBLAS の GOMP_* はすべて libgomp、cblas_dgemm は ~/Library/openblas（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
+      - files: ["calc_size1024_*", "calc_size2048_*", "calc_size4096_*"]
+        openmp_runtime: unknown
+        blas: unknown
+        status: unknown
+        basis: >-
+          2026-05-11〜06-29 の計測で、今のバイナリ（2026-08-03 ビルド）より前。当時のビルドは上書きされていて残っていない（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 記録からは確かめられない
     note: threads=24（2ソケット全24コア）。
 
   calc_s1_smt-off:
@@ -471,6 +534,15 @@ configs:
     turbo: unknown
     numactl: "--cpunodebind=0 --membind=0"
     cores_effective: 12
+    runtime:
+      - openmp_runtime: libgomp
+        openmp_version: "GCC 11.4"
+        blas: openblas
+        blas_version: "0.3.28 (自前、USE_OPENMP、SKYLAKEX)"
+        status: inferred
+        basis: >-
+          今の plasmatest・OpenBLAS は 2026-08-03 06:43 JST のビルドで、計測（08-26〜28）より前。ldd・LD_DEBUG=bindings で PLASMA と OpenBLAS の GOMP_* はすべて libgomp（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
     note: 片ソケットにピン留め。threads=12（1ソケット全12コア）の系列。
 
   epyc_s1_smt-off:
@@ -481,6 +553,23 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 32
+    runtime:
+      - files: "epyc_size*_t32_nb32-512_2026*"
+        openmp_runtime: libiomp5
+        openmp_version: "oneAPI 2025.2"
+        blas: openblas
+        blas_version: "0.3.30.dev (/usr/local/lib)"
+        status: inferred
+        basis: >-
+          今の plasmatest（2025-11-04）と /usr/local/lib の libplasma（2025-07-28）は計測より古い。11-10・11-24 の LD_DEBUG=bindings で OpenMP はすべて libiomp5、BLAS は OpenBLAS（MKL は読み込まれるだけ）（analysis/2026-11-25_omp-runtime-followup/RESULT.md §2）
+        check: /usr/local/lib と ~/Library/plasma の ls -l --time-style=full-iso を残す
+      - files: "epyc_size4096_t32_nb32-512_20250101-*"
+        openmp_runtime: unknown
+        blas: unknown
+        status: unknown
+        basis: >-
+          日付は時計が合っていなかった値（docs/CHANGELOG.md）。いつ・どのビルドで測ったか分からない（analysis/2026-11-25_omp-runtime-followup/RESULT.md §2）
+        check: 記録からは確かめられない
     note: >
       threads=32（1ソケット全32コア）。SMT 無効。
 
@@ -499,6 +588,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 2
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=4（2コア x SMT）。
 
   i3-7100_s1_smt-off:
@@ -509,6 +606,14 @@ configs:
     turbo: off                  # intel_pstate no_turbo=1 を実測（2026-08-31）
     numactl: null
     cores_effective: 2
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: >
       threads=2（2コア、SMT無効）。sysfs（/sys/devices/system/cpu/smt/control）で無効化して計測。
 
@@ -526,6 +631,15 @@ configs:
     turbo: off                  # intel_pstate no_turbo=1 を実測（2026-09-19）。governor=powersave
     numactl: null
     cores_effective: 4
+    runtime:
+      - openmp_runtime: libgomp
+        openmp_version: "GCC 13.3"
+        blas: openblas
+        blas_version: "0.3.28 (自前、USE_OPENMP、HASWELL)"
+        status: inferred
+        basis: >-
+          今の plasmatest・OpenBLAS は 2026-06-23 03:49 UTC のビルドで、計測（09-13〜14）より前。ldd・LD_DEBUG=bindings で PLASMA と OpenBLAS の GOMP_* はすべて libgomp（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
     note: >
       threads=4（4コア、SMT なし）。2026-06 の初回計測は 4GB DIMM 1枚
       （シングルチャネル、DDR4-2400 か 2133、計測者の記憶）で、形状が外れ値
@@ -546,6 +660,14 @@ configs:
     turbo: on                  # intel_pstate no_turbo=0、負荷時 3.30 GHz を実測
     numactl: null
     cores_effective: 4
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: >
       threads=4。2026-06-24（size8192のみ06-30）の計測はシングルチャネルで
       行われており無効だった。2026-09-01 に size1024/2048/4096 を、
@@ -576,6 +698,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 6
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=6。
 
   i5-9600_s1_smt-off:
@@ -586,6 +716,14 @@ configs:
     turbo: on                   # intel_pstate no_turbo=0 を実測（2026-09-15、env より）
     numactl: null
     cores_effective: 6
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: >
       threads=6（6コア、SMT非搭載）。友人のPC（host: plasma-bench-mitsu）が
       2026-09-15〜16 に計測。node 名はホスト名のまま `plasma-bench-mitsu`
@@ -604,6 +742,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 4
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=8（4コア x SMT）。
 
   i7-7700_s1_smt-off:
@@ -614,6 +760,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 4
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=4（4コア、SMT 無効）。BIOS で SMT を切って計測。
 
   ryzen5-7400f_s1_smt-on:
@@ -628,6 +782,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 6
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=12（6コア x SMT）。
 
   ryzen5-7400f_s1_smt-off:
@@ -638,6 +800,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 6
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=6（6コア、SMT 無効）。BIOS で SMT を切って再計測。
 
   i3-10100_s1_smt-off:
@@ -648,6 +818,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 4
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=4（4コア、SMT 無効。lscpu 実機確認済み）。
 
   i3-10100_s1_smt-on:
@@ -658,6 +836,14 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 4
+    runtime:
+      - openmp_runtime: libgomp
+        blas: openblas
+        blas_version: "0.3.28 (setup からの推定)"
+        status: inferred
+        basis: >-
+          plasma-workspace・tileQR_bench の setup（2026-05-31〜）で GCC と OpenBLAS（USE_OPENMP=1）をビルド。計測したときのログは無い。install_openblas.sh は既存の ~/Library/openblas があればビルドを飛ばすので、版は外れることがある（ryzen・dogwood は 0.3.30.dev だった。analysis/2026-12-01_runtime-check/RESULT.md）
+        check: その機械で ldd ~/Library/plasma/bin/plasmatest と openblas_get_config（12-01 の runtime_check と同じ手順）
     note: threads=8（4コア x SMT）。
 
   dogwood_s1_smt-off:
@@ -668,6 +854,15 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 8
+    runtime:
+      - openmp_runtime: libgomp
+        openmp_version: "GCC 9.4"
+        blas: openblas
+        blas_version: "0.3.30.dev (自前、USE_OPENMP、HASWELL)"
+        status: inferred
+        basis: >-
+          今の plasmatest は 2026-08-03 07:58 JST のビルドで、その5分後から計測。ldd・LD_DEBUG=bindings で PLASMA と OpenBLAS の GOMP_* はすべて libgomp。MKL＋libiomp5 の古い PLASMA（/opt/plasma、~/Library/a/plasma）もあるが、計測スクリプトは呼ばない（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
     note: threads=8（8コア、SMT 無効）。
 
   ryzen7-5800x_s1_smt-on:
@@ -678,6 +873,34 @@ configs:
     turbo: unknown
     numactl: null
     cores_effective: 8
+    runtime:
+      - files: "ryzen_size1024_*"
+        openmp_runtime: libgomp
+        openmp_version: "GCC 11.4"
+        blas: openblas
+        blas_version: "0.3.30.dev (自前、USE_OPENMP、ZEN)"
+        status: inferred
+        basis: >-
+          今の plasmatest・OpenBLAS は 2025-10-29 のビルドで、計測（2026-08-30）より前。ldd・LD_DEBUG=bindings で PLASMA と OpenBLAS の GOMP_* はすべて libgomp（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
+      - files: ["ryzen_size2048_*", "ryzen_size4096_*"]
+        nb: [404, 512]
+        openmp_runtime: libgomp
+        openmp_version: "GCC 11.4"
+        blas: openblas
+        blas_version: "0.3.30.dev (自前、USE_OPENMP、ZEN)"
+        status: inferred
+        basis: >-
+          2026-09-01 に計測した nb 404〜512 の分。根拠は size 1024 と同じ（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
+      - files: ["ryzen_size2048_*", "ryzen_size4096_*"]
+        nb: [32, 400]
+        openmp_runtime: unknown
+        blas: unknown
+        status: unknown
+        basis: >-
+          学部時代のデータ（curation.yaml ryzen7-5800x-qr_sweep-nb404-512-merged）。今のビルド（2025-10-29）より前（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 記録からは確かめられない
     note: >
       threads=16（8コア x SMT）。学部生時代に計測した旧データ。nb=4/ib=2刻みの
       フルスキャンから、他機材と同じ nb>=32・ib>=8・4刻みの部分だけを抽出して
@@ -701,10 +924,26 @@ configs:
     turbo: on                   # intel_pstate no_turbo=0 を実測（2026-09-13）
     numactl: null
     cores_effective: 4
+    runtime:
+      - openmp_runtime: libgomp
+        openmp_version: "GCC 11.4"
+        blas: openblas
+        blas_version: "0.3.28 (自前、USE_OPENMP、HASWELL)"
+        status: inferred
+        basis: >-
+          今の plasmatest・OpenBLAS は 2026-09-05 19:45 UTC のビルドで、その3分後から計測。ldd・LD_DEBUG=bindings で PLASMA と OpenBLAS の GOMP_* はすべて libgomp（analysis/2026-12-01_runtime-check/RESULT.md）
+        check: 推定のまま
     note: >
-      threads=4（4コア、SMT非搭載）。学部生時代に計測した旧データ。
+      threads=4（4コア、SMT非搭載）。2026-09-05〜13 の計測
+      （qr_sweep は 09-05〜07、ssrfb は 09-05 と 09-12〜13）。
       size1024/2048/4096/8192 の qr_sweep（各5トライアル）と、
-      size4096 の ssrfb（1トライアル）を収録。size16384 は未計測。
+      ssrfb（size1024/2048/4096/8192、各1トライアル）を収録。size16384 は未計測。
+
+      2026-12-01 訂正: 以前は「学部生時代に計測した旧データ」と書いていたが誤り。
+      学部時代のデータを仮で分析したことがあり、それと取り違えていた。
+      plasmatest・OpenBLAS は 2026-09-05 19:45 UTC にビルドし、3分後から計測している
+      （根拠は 2026-11-30 に xeon-e3 で取った ldd・LD_DEBUG・ファイルの日付。
+      analysis/2026-12-01_runtime-check/）。
 
       実機は 4GB DDR3-1600 (Rank 2) x4 を PROC1 DIMM1-4 全スロットに搭載
       （dmidecode -t 17、2026-09-13）。E3-1220 v3 はデュアルチャネル対応

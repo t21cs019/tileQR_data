@@ -1,0 +1,107 @@
+== host
+xeon-e3
+2026-11-30T16:06:21+00:00
+5.15.0-191-generic
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+== compilers
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+== plasmatest
+--- /home/ryo/Download/build_plasma/plasma/build/plasmatest
+-rwxrwxr-x 1 ryo ryo 1707224 2026-09-05 19:45:15.746232476 +0000 /home/ryo/Download/build_plasma/plasma/build/plasmatest
+	libplasma.so.1.0 => /home/ryo/Library/plasma/lib/libplasma.so.1.0 (0x00007f337dcd4000)
+	libplasma_core_blas.so.1.0 => /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x00007f337db65000)
+	libopenblas.so.0 => /home/ryo/Library/openblas/lib/libopenblas.so.0 (0x00007f337cdb3000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f337cc7c000)
+[bindings]
+binding file /home/ryo/Download/build_plasma/plasma/build/plasmatest  to /home/ryo/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /home/ryo/Library/openblas/lib/libopenblas.so.0 : normal symbol `dgemm_'
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /home/ryo/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_barrier'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_single_start'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskloop'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskwait'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_register_ver'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver'
+--- /home/ryo/Library/plasma/bin/plasmatest
+-rwxr-xr-x 1 ryo ryo 1707224 2026-09-05 19:45:15.000000000 +0000 /home/ryo/Library/plasma/bin/plasmatest
+	libplasma.so.1.0 => /home/ryo/Library/plasma/lib/libplasma.so.1.0 (0x00007fa5048a7000)
+	libplasma_core_blas.so.1.0 => /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x00007fa504738000)
+	libopenblas.so.0 => /home/ryo/Library/openblas/lib/libopenblas.so.0 (0x00007fa503986000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007fa50384f000)
+[bindings]
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /home/ryo/Library/openblas/lib/libopenblas.so.0 : normal symbol `dgemm_'
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/ryo/Library/openblas/lib/libopenblas.so.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /home/ryo/Library/plasma/bin/plasmatest  to /home/ryo/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /home/ryo/Library/openblas/lib/libopenblas.so.0 : normal symbol `cblas_dgemm'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/ryo/Library/plasma/lib/libplasma_core_blas.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_barrier'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_end'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_critical_name_start'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_parallel'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_single_start'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_task'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskloop'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_taskwait'
+binding file /home/ryo/Library/plasma/lib/libplasma.so.1.0  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `omp_get_num_threads'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_register_ver'
+binding file /lib/x86_64-linux-gnu/libgomp.so.1  to /lib/x86_64-linux-gnu/libgomp.so.1 : normal symbol `GOMP_offload_unregister_ver'
+== libopenblas
+--- /home/ryo/Download/build_openblas/OpenBLAS-0.3.28/libopenblas_haswellp-r0.3.28.so
+-rwxrwxr-x 1 ryo ryo 14912792 2026-09-05 19:43:38.089975105 +0000 /home/ryo/Download/build_openblas/OpenBLAS-0.3.28/libopenblas_haswellp-r0.3.28.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP HASWELL MAX_THREADS=4
+--- /home/ryo/Library/openblas/lib/libopenblas_haswellp-r0.3.28.so
+-rwxr-xr-x 1 ryo ryo 14912792 2026-09-05 19:44:10.458043534 +0000 /home/ryo/Library/openblas/lib/libopenblas_haswellp-r0.3.28.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgfortran.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP HASWELL MAX_THREADS=4
+== libplasma
+--- /home/ryo/Download/build_plasma/plasma/build/libplasma.so.25.5.27
+-rwxrwxr-x 1 ryo ryo 4414224 2026-09-05 19:45:04.462195962 +0000 /home/ryo/Download/build_plasma/plasma/build/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+--- /home/ryo/Download/build_plasma/plasma/build/libplasma_core_blas.so.25.5.27
+-rwxrwxr-x 1 ryo ryo 1560832 2026-09-05 19:44:27.502087126 +0000 /home/ryo/Download/build_plasma/plasma/build/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+--- /home/ryo/Library/plasma/lib/libplasma.so.25.5.27
+-rw-r--r-- 1 ryo ryo 4414224 2026-09-05 19:45:04.000000000 +0000 /home/ryo/Library/plasma/lib/libplasma.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libplasma_core_blas.so.1.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+--- /home/ryo/Library/plasma/lib/libplasma_core_blas.so.25.5.27
+-rw-r--r-- 1 ryo ryo 1560832 2026-09-05 19:44:27.000000000 +0000 /home/ryo/Library/plasma/lib/libplasma_core_blas.so.25.5.27
+ 0x0000000000000001 (NEEDED)             Shared library: [libopenblas.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

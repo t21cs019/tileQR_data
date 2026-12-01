@@ -11,6 +11,32 @@
 
 ---
 
+## 0.24.0 — configs に `runtime:`（OpenMP のランタイムと BLAS）を追加
+
+`spec/machines.yaml` の全 21 構成に `runtime:` を足した（範囲ごとのリスト。
+項目の意味は configs の冒頭のコメント）。根拠は
+`analysis/2026-11-25_omp-runtime-followup/RESULT.md` と
+`analysis/2026-12-01_runtime-check/RESULT.md`。26 項目のうち、確かめた 1・推定 21・不明 4。
+
+なぜ要るか：ランタイム（libgomp か libiomp5 か）で、計算の時間そのものと取り合いの
+場所が変わる（`analysis/2026-11-24_epyc-libgomp/`）。2026-11-30 に、分析は libgomp の
+データを主にすると決めた。記録が無いと、ランタイムが違うデータを黙って並べてしまう。
+
+`status: verified` にするのは、計測したときの `ldd`・`LD_DEBUG` の記録があるものだけ
+（いまは不老・弐だけ）。今のバイナリの `ldd` は `inferred` とする。今のバイナリが計測した
+ときと同じとは限らないため。実際に calc は 2026-08-03 に作り直していて、calc_s2 の
+05〜06 月の分は今のバイナリでは説明できない。AOBA も 2026-09-05 に PLASMA を作り直していて、aoba-b_s2 の 06-07 の分は不明にした。そのため、`files` と `nb` で範囲を分けている。
+
+OpenBLAS の版も、setup スクリプトからの推定は外れることがある。`tileQR_bench/setup/install_openblas.sh`
+は、既に `~/Library/openblas` があるとビルドを飛ばす。ryzen と dogwood は 0.3.28 ではなく
+0.3.30.dev だった。まだ確かめていない自宅機など 11 構成の `blas_version` は「setup からの推定」と書いてある。
+
+あわせて、`xeon-e3-1220v3_s1_smt-off` の note の「学部生時代に計測した旧データ」を訂正した。
+このデータは 2026-09-05〜13 の計測で、学部時代のデータの仮の分析と取り違えていた。
+0.17.0 の項の「学部時代」も同じ誤り。ssrfb の件数も、raw に合わせて4サイズに直した。
+
+---
+
 ## 0.23.0 — 不老・弐 Type I の ssrfb（DTSMQR 1コア）を取り込み
 
 不老・弐 Type I の DTSMQR 単体を1コアに固定した計測（size 4096、5回、2026-11-11、
