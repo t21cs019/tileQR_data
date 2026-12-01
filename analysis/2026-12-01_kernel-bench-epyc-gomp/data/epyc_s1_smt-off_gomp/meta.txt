@@ -1,0 +1,61 @@
+date: 2026-12-01 00:54:06  host: epyc
+plasma-bench: 93804ee  branch: feat/kernel-bench
+kernel_bench: /home/kubota/Library/Tune_SSRFB/kernel_bench  md5 26cce29411ed0a1549a7c50971ee091b
+	libplasma_core_blas.so.1.0 => /home/kubota/Library/plasma/lib/libplasma_core_blas.so.1.0 (0x000014d72cfda000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000014d72cf79000)
+	libopenblas.so.0 => /home/kubota/Library/openblas/lib/libopenblas.so.0 (0x000014d72bf99000)
+openblas_get_config: OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP ZEN MAX_THREADS=32
+PLASMA 548e0bd（2026-05-11）を GCC（libgomp）で作った。2026-12-01 00:35:21
+OpenBLAS: /home/kubota/Library/openblas（OpenBLAS 0.3.28 NO_AFFINITY USE_OPENMP ZEN MAX_THREADS=32）
+RPATH: /home/kubota/Library/plasma/lib;/home/kubota/Library/openblas/lib（--disable-new-dtags）
+作業ディレクトリ: /home/kubota/Download/build_plasma_gomp。作り方: plasma-bench scripts/hpc/epyc7543/campaigns/2026-12-01_kernel-bench/2_build_gomp.sh
+過去の iomp のものは /home/kubota/Library/legacy-iomp/
+KERNELS=dgeqrt dtsqrt dormqr dtsmqr REPS=1:2:3:4:5 SIZE=4096 NB=32-512 STEP=4 IB_MIN=4 N_IT=50 CORE=1 NODE=0 CHECK=1
+numactl --physcpubind=1 --membind=0
+other_users_cpu_pct=2  uptime:  00:54:06 up  9:11,  1 user,  load average: 0.10, 0.09, 0.11
+
+# lscpu
+アーキテクチャ:                          x86_64
+CPU 操作モード:                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+バイト順序:                              Little Endian
+CPU:                                     32
+オンラインになっている CPU のリスト:     0-31
+ベンダー ID:                             AuthenticAMD
+モデル名:                                AMD EPYC 7543 32-Core Processor
+CPU ファミリー:                          25
+モデル:                                  1
+コアあたりのスレッド数:                  1
+ソケットあたりのコア数:                  32
+ソケット数:                              1
+ステッピング:                            1
+Frequency boost:                         enabled
+CPU 最大 MHz:                            3739.2251
+CPU 最小 MHz:                            1500.0000
+BogoMIPS:                                5600.52
+フラグ:                                  fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 invpcid_single hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm ibpb_exit_to_user
+仮想化:                                  AMD-V
+L1d キャッシュ:                          1 MiB (32 instances)
+L1i キャッシュ:                          1 MiB (32 instances)
+L2 キャッシュ:                           16 MiB (32 instances)
+L3 キャッシュ:                           256 MiB (8 instances)
+NUMA ノード数:                           1
+NUMA ノード 0 CPU:                       0-31
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+other_users_cpu_pct_end=1  uptime:  06:23:33 up 14:41,  1 user,  load average: 1.01, 1.02, 1.00
