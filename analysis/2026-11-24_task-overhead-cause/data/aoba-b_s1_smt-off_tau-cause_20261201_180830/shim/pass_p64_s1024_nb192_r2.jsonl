@@ -1,0 +1,11 @@
+{"type":"meta","mode":"pass","pid":37779,"tsc_hz":2001554623,"threads_seen":18,"stamps":2,"distinct_buffers":75,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":12611.095410955,"mono_ns":12611095414355,"real_ns":1796116217072861833,"tsc":25396378994740,"minflt":976,"majflt":0,"nvcsw":8,"nivcsw":2}
+{"type":"stamp","i":1,"wtime":12611.126478256,"mono_ns":12611126494746,"real_ns":1796116217103942214,"tsc":25396441154900,"minflt":3559,"majflt":0,"nvcsw":322,"nivcsw":2}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":64,"n_free":0,"cyc_alloc":148800,"cyc_free":0,"max_alloc":15120,"max_free":0,"n_alloc_thr_min":64,"n_alloc_thr_max":64,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,58,3,2,1],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":18,"n_alloc":5586,"n_free":5586,"cyc_alloc":7916640,"cyc_free":950200,"max_alloc":3929720,"max_free":1140,"n_alloc_thr_min":60,"n_alloc_thr_max":921,"hist_alloc_log2cyc":[0,0,0,0,0,0,1652,2908,935,75,4,0,1,0,2,1,1,0,5,1,0,1],"hist_free_log2cyc":[0,0,0,0,0,0,2730,2083,695,76,2],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1725,928,858,657,484,309,264,216,75,2,68]}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":1005}
+{"type":"caller","sym":"cblas_dtrmm","off":413,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":335}
+{"type":"caller","sym":"dtrmv_","off":252,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":991}
+{"type":"caller","sym":"dtrmm_","off":463,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":288}
+{"type":"caller","sym":"dgemm_","off":783,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":162}
+{"type":"caller","sym":"cblas_dtrmv","off":259,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":2805}

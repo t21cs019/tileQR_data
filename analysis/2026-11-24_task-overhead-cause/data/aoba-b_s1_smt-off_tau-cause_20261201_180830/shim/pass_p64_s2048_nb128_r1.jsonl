@@ -1,0 +1,11 @@
+{"type":"meta","mode":"pass","pid":31434,"tsc_hz":2000594096,"threads_seen":64,"stamps":2,"distinct_buffers":125,"bufsz_mb":256,"real_alloc_found":1}
+{"type":"stamp","i":0,"wtime":12541.542431993,"mono_ns":12541542440424,"real_ns":1796116147519887902,"tsc":25257274481540,"minflt":986,"majflt":0,"nvcsw":8,"nivcsw":2}
+{"type":"stamp","i":1,"wtime":12541.601454181,"mono_ns":12541601480441,"real_ns":1796116147578927919,"tsc":25257392560360,"minflt":4648,"majflt":0,"nvcsw":684,"nivcsw":3}
+{"type":"phase","phase":0,"threads_active":1,"n_alloc":64,"n_free":0,"cyc_alloc":153740,"cyc_free":0,"max_alloc":16000,"max_free":0,"n_alloc_thr_min":64,"n_alloc_thr_max":64,"hist_alloc_log2cyc":[0,0,0,0,0,0,0,0,0,0,27,34,2,1],"hist_free_log2cyc":[],"hist_depth":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}
+{"type":"phase","phase":1,"threads_active":64,"n_alloc":40528,"n_free":40528,"cyc_alloc":125535500,"cyc_free":19231100,"max_alloc":8225660,"max_free":21620,"n_alloc_thr_min":82,"n_alloc_thr_max":1896,"hist_alloc_log2cyc":[0,0,0,0,0,0,1442,10036,12098,9272,4739,2050,663,155,13,4,4,4,5,14,19,2,8],"hist_free_log2cyc":[0,0,0,0,0,0,2975,17104,9651,7171,2698,765,135,28,1],"hist_depth":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2159,1900,1685,1714,1800,1571,1468,1324,1338,1250,1241,1230,1192,1450,1164,1213,960,891,797,913,779,959,855,708,822,721,610,648,612,525,578,458,383,393,421,438,414,377,294,246,257,265,199,204,157,153,102,112,163,105,64,58,84,38,27,18,2,7,4,6,2]}
+{"type":"caller","sym":"cblas_dgemm","off":1127,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":15960}
+{"type":"caller","sym":"cblas_dtrmm","off":413,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":5320}
+{"type":"caller","sym":"dtrmm_","off":463,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":1584}
+{"type":"caller","sym":"dgemm_","off":783,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":816}
+{"type":"caller","sym":"cblas_dtrmv","off":259,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":14880}
+{"type":"caller","sym":"dtrmv_","off":252,"obj":"/uhome/y01858/Library/openblas/lib/libopenblas.so.0","n":1968}
