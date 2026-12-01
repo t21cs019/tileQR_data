@@ -62,6 +62,11 @@ EXCLUDE_POINTS = (
 
 # SSRFB 実測から得た beta。fig_kurzak_* と notes/kurzak_verification.md と同じ値。
 # i5-7400 はマルチスレッド条件混入のため入れない。
+# 【注意（2026-12-02）】9 月の Kurzak の検証（kurzak_verify.py・fig_kurzak_*）を再現するための古い値で、
+# size 4096 の 1 本だけの当てはめ（epyc-7543 の 342.7 は MRE 11.5% で、今の手順では除かれる曲線）。
+# モデルの β には使わない。12-02 にそろえた β（ib = nb/8、MRE 5% 超を除いて size 間で平均）は
+# analysis/2026-12-02_beta-tau-model/data/a_beta_arch.csv の how == "nb8" の beta_mean_used
+# （epyc-7543 184.3、coffeelake-i5-8500 169.8、zen4-ryzen5-7400f 75.88 など）。
 BETA_MEASURED = {
     "epyc-7543": 342.7,
     "coffeelake-i5-8500": 152.6,
