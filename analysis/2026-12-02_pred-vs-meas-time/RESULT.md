@@ -58,9 +58,9 @@
 - AOBA の A・β の当てはめは ib = nb/8 の DTSMQR、QR の実測は ib について最大。AOBA の τ ありで小さい nb の予測が長すぎる（予測 ÷ 実測の最大は size ごとに 1.32〜1.68 倍、nb 32 の差 ÷ 実測は −0.32〜−0.59）のは、τ = a·p = 5.76 µs が AOBA の小さい nb には大きすぎることを示す。12-01 の解析（task-overhead-cause §5.1.8）の τ 4.55 µs（size 4096、nb 32 と 192 の2点）とも差がある。解釈はしていない
 - AOBA スイープの OpenMP が libgomp なのは `machines.yaml` の推定（status: inferred）で、計測時の ldd の記録ではない
 
-## 追加（2026-12-02）：確定したモデルでの図
+## 追加（2026-12-02）：τ の項を加えた案（検証中）での図
 
-モデルは `analysis/2026-12-02_beta-tau-model/RESULT.md` §1 で確定したもの（ゼミで確認する案）。図：`fig_aoba_v2.png`、`fig_flow2_v2.png`（上の 12-02 の図・節は書き換えていない）。
+モデルは `analysis/2026-12-02_beta-tau-model/RESULT.md` §1 で決めた案（検証中。今のモデルは τ なし。ゼミで確認する）。図：`fig_aoba_v2.png`、`fig_flow2_v2.png`。τ なしの予測と実測だけの図：`fig_aoba_v2_notau.png`、`fig_flow2_v2_notau.png`（12-02 に追加。図の題の「確定したモデル」も「τ の項を加えた案は検証中」に直した）（上の 12-02 の図・節は書き換えていない）。
 
 **12-02 の図との違い**
 
