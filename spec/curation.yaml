@@ -78,6 +78,22 @@ exclude:
       不要。連結済みの nb32-512 が正。この rule は raw_data の掃除（削除）を
       するまでの暫定措置。
 
+  - id: epyc-gomp-2048-r2-redo-nb92-108-source
+    match:
+      kind: qr_sweep
+      node: epyc
+      config: epyc_s1_smt-off_gomp
+      src: epyc_size2048_nb92-108_th32_t1_20261202_090949.csv
+    since: 2026-12-02
+    reason: >
+      size 2048 r2（epyc_size2048_nb32-512_th32_t1_20261202_065508.csv）の nb 92〜108 を取り直した 56 点。
+      値は下の replace の epyc-gomp-2048-r2-redo-* で r2 の同じ (nb, ib) に
+      書き戻すので、このファイル自体は単独のトライアルとして raw/ に上げない
+      （上げると assemble は nb 32-512 の部分集合として単独で残し、
+      size 2048 が 6 本になる）。
+    remeasure: >
+      不要。r2 に書き戻した値が正。
+
 # --- 別ファイルの値で置き換えるもの ------------------------------------
 #
 # match には nb / ib が要る。トライアル丸ごとの置換は、連結の出所が
@@ -122,3 +138,87 @@ replace:
     reason: >
       i7-7700 と同じコールドスタート性ノイズ。該当点のみ手動で10回再計測し、
       1回目を除いた9回の算術平均で置き換える。
+
+  # --- EPYC 7543 gomp size 2048 r2 の nb 92〜108（56 点）----------------
+  # replace は from のうち match と同じ (nb, ib) の行を畳んだ 1 値を、当たった
+  # 行すべてに書く。56 点それぞれ値が違うので (nb, ib) ごとに 1 ルール。
+  # 共通部分は最初のルールの anchor（&）を merge key（<<）で使い回す。
+  - &epyc_gomp_2048_r2_redo
+    id: epyc-gomp-2048-r2-redo-nb92-ib8
+    match: &epyc_gomp_2048_r2_redo_match
+      kind: qr_sweep
+      node: epyc
+      config: epyc_s1_smt-off_gomp
+      size: 2048
+      src: epyc_size2048_nb32-512_th32_t1_20261202_065508.csv
+      nb: 92
+      ib: 8
+    from:
+      file: epyc_s1_smt-off_gomp/epyc_size2048_nb92-108_th32_t1_20261202_090949.csv
+      agg: mean
+    since: 2026-12-02
+    reason: >
+      r2 の nb 92〜108 は 06:56 の自動更新（apt-daily-upgrade.timer 06:56:29、
+      unattended-upgrade が libsasl2 などと ca-certificates を 06:57:08 まで更新）と
+      重なり、GFlops がほかの 4 回の中央値の 0.45〜0.54 倍だった。ほかのユーザーの
+      CPU は nb 92 の前で 99%、96〜108 で 23〜26%。09:09 に同じ条件
+      （P=32、TEST=y、BIND=none、scripts 183c479）で nb 92〜108 だけ取り直し、
+      ほかの 4 回の中央値の 0.997〜1.010 倍。そのままだと 5 回の平均の最適 nb が
+      124（329.6 GFlops）、差し替えると 108（331.7 GFlops）。2026-12-02 に
+      ユーザーが差し替えを決めた。EPYC 側の記録は bench-gomp/REPORT.md と
+      redo_2048r2_nb92-108/README.md。
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib12, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 12}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib16, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 16}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib20, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 20}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib24, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 24}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib28, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 28}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib32, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 32}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib36, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 36}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib40, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 40}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb92-ib44, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 92, ib: 44}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib8, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 8}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib12, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 12}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib16, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 16}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib20, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 20}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib24, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 24}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib28, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 28}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib32, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 32}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib36, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 36}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib40, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 40}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib44, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 44}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb96-ib48, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 96, ib: 48}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib8, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 8}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib12, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 12}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib16, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 16}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib20, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 20}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib24, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 24}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib28, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 28}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib32, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 32}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib36, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 36}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib40, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 40}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib44, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 44}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb100-ib48, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 100, ib: 48}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib8, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 8}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib12, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 12}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib16, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 16}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib20, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 20}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib24, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 24}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib28, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 28}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib32, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 32}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib36, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 36}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib40, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 40}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib44, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 44}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib48, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 48}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb104-ib52, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 104, ib: 52}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib8, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 8}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib12, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 12}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib16, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 16}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib20, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 20}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib24, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 24}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib28, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 28}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib32, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 32}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib36, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 36}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib40, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 40}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib44, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 44}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib48, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 48}}
+  - {<<: *epyc_gomp_2048_r2_redo, id: epyc-gomp-2048-r2-redo-nb108-ib52, match: {<<: *epyc_gomp_2048_r2_redo_match, nb: 108, ib: 52}}

@@ -11,6 +11,29 @@
 
 ---
 
+## 0.26.0 — EPYC 7543 gomp（`epyc_s1_smt-off_gomp`）の size 2048 を取り込み、r2 の nb 92〜108 を取り直しの値に差し替え
+
+size 1024（0.25.0）と同じ決まりで、本番の 5 本（12-02 06:23〜08:30、各 3963 点、欠測 0、検算 pass、
+スレッドの固定なし）と付属ファイルを `raw_data/epyc_s1_smt-off_gomp/` に置いた。ファイル名の node は
+`epyc-gomp` から `epyc` に改名（中身は同じ）。
+
+**r2（`epyc_size2048_nb32-512_th32_t1_20261202_065508.csv`）の nb 92〜108 の 56 点は、取り直しの値に
+差し替えた（2026-12-02 にユーザーが決定）。** この区間が 06:56 の自動更新（apt-daily-upgrade.timer、
+unattended-upgrade が libsasl2 などと ca-certificates を 06:57:08 まで更新）と重なり、GFlops が
+ほかの 4 回の中央値の 0.45〜0.54 倍だった（ほかのユーザーの CPU は nb 92 の前で 99%、96〜108 で 23〜26%）。
+09:09 に同じ条件（P=32、TEST=y、BIND=none、scripts 183c479）で nb 92〜108 だけ取り直した 56 点
+（`epyc_size2048_nb92-108_th32_t1_20261202_090949.csv`）は、ほかの 4 回の中央値の 0.997〜1.010 倍。
+差し替えないと 5 回の平均の最適 nb は 124（329.6 GFlops）、差し替えると **108（331.7 GFlops、5% 以内 nb 96〜152）**。
+EPYC 側の記録は `bench-gomp/REPORT.md` と `redo_2048r2_nb92-108/README.md`。
+
+仕組み：元の r2 も取り直しの CSV も `raw_data/` にそのまま残し、`spec/curation.yaml` で
+(1) 取り直しの CSV を `exclude`（`epyc-gomp-2048-r2-redo-nb92-108-source`。上げると assemble が
+nb 32-512 の部分集合として単独で残し、2048 が 6 本になる）、(2) r2 の (nb, ib) ごとに `replace`
+（`epyc-gomp-2048-r2-redo-nb<nb>-ib<ib>` の 56 ルール。replace は置換元を 1 値に畳んで当たった行すべてに
+書くので、点ごとに値が違う差し替えは 1 点 1 ルールになる。共通部分は YAML の anchor と merge key で共有）。
+`raw/` の r2 は nb 92〜108 だけが取り直しの値で、ほかの行は元のまま。適用の記録は `raw/CURATION.md`。
+ryzen7-5800x の nb404-512 のように `raw/` を手で連結すると次の assemble で消えるため、この形にした。
+
 ## 0.25.0 — 5 回の集計の順を直す（12-02）、EPYC 7543 gomp（`epyc_s1_smt-off_gomp`）の size 1024 を取り込み
 
 **集計の順（commit 68940b8 で入れた。版はここで上げる）。** 5 回の計測は、ノードを区別せず

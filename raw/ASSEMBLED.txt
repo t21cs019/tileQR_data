@@ -147,6 +147,11 @@ raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size1024_t32_nb32-512_20261202-050805.csv
 raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size1024_t32_nb32-512_20261202-052208.csv
 raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size1024_t32_nb32-512_20261202-053612.csv
 raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size1024_t32_nb32-512_20261202-055014.csv
+raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size2048_t32_nb32-512_20261202-062333.csv
+raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size2048_t32_nb32-512_20261202-065508.csv
+raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size2048_t32_nb32-512_20261202-072703.csv
+raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size2048_t32_nb32-512_20261202-075853.csv
+raw/qr_sweep/epyc_s1_smt-off_gomp/epyc_size2048_t32_nb32-512_20261202-083044.csv
 raw/qr_sweep/flow2-t1_s1_smt-off/t1033_size1024_t192_nb32-512_20261110-192021.csv
 raw/qr_sweep/flow2-t1_s1_smt-off/t1033_size2048_t192_nb32-512_20261110-192835.csv
 raw/qr_sweep/flow2-t1_s1_smt-off/t1034_size1024_t192_nb32-512_20261110-192024.csv
