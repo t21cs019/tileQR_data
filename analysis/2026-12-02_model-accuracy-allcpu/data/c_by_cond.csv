@@ -30,6 +30,8 @@ epyc_s1_smt-off,16384,32.0000,57,ts,epyc-7543,DTSMQR だけ,504,504,1.0000,4238.
 epyc_s1_smt-off,16384,32.0000,57,ts,epyc-7543-gomp,DTSMQR だけ（gomp のカーネル、参考）,504,504,1.0000,4289.7915,3
 epyc_s1_smt-off_gomp,1024,32.0000,gomp,k4,epyc-7543-gomp,4 カーネル,80,56,0.8198,3.4220,116
 epyc_s1_smt-off_gomp,1024,32.0000,gomp,ts,epyc-7543-gomp,DTSMQR だけ,80,84,0.9460,3.1522,115
+epyc_s1_smt-off_gomp,2048,32.0000,gomp,k4,epyc-7543-gomp,4 カーネル,108,124,0.9936,16.4955,104
+epyc_s1_smt-off_gomp,2048,32.0000,gomp,ts,epyc-7543-gomp,DTSMQR だけ,108,124,0.9936,15.8129,101
 flow2-t1_s1_smt-off,1024,192.0000,flow2,ts,flow2-t1,DTSMQR だけ,176,40,0.0404,0.7854,120
 flow2-t1_s1_smt-off,2048,192.0000,flow2,ts,flow2-t1,DTSMQR だけ,172,56,0.0311,2.4953,117
 flow2-t1_s1_smt-off,4096,192.0000,flow2,ts,flow2-t1,DTSMQR だけ,196,96,0.0758,11.6186,106
