@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>計時区間の地図</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: a reference map for one researcher who has lost track of many threads
+   IDEA a route map of one plasmatest run: stations from process start to verification, each with what was found
+   PICTURE the route itself, stations coloured by how well understood they are; the ③ station opens into five
+   COLOUR white ground, cobalt strip and "分かった", hatched cobalt for "一部", grey dashed for "未計測"; perf categories in fixed colours
+   TYPE Space Grotesk for figures + Noto Sans JP for text
+   LAYOUT laptop: strip, route across full width, key findings in a ruled row beneath; then station cards two columns. phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mute:light-dark(#5a6070,#9aa3bb);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d6dbea,#2a3150);--cobalt:#1240e0;--cob:light-dark(#1240e0,#7d98ff);--cobsoft:light-dark(#dfe6ff,#1d2754);--grey:light-dark(#8a90a0,#6c7488);--k1:light-dark(#3a6fb8,#6f9ad8);--k2:light-dark(#c0504d,#e07a77);--k3:light-dark(#e07a1f,#f79646);--k4:light-dark(#9aa0ad,#7a8194);--k5:light-dark(#d4d8e2,#3a4158)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Space Grotesk","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,52px);padding-inline:max(5vw,16px)}
+.strip{background:var(--cobalt);color:#fff;padding-block:22px}
+.strip h1{font:700 clamp(26px,3.6vw,40px)/1.2 "Noto Sans JP",sans-serif;margin:0;text-wrap:balance}
+.strip p{margin:8px 0 0;max-width:62em;color:#dfe6ff}
+.zone{background:var(--zone)}
+h2{font:700 clamp(21px,2.4vw,27px)/1.35 "Noto Sans JP",sans-serif;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:46em}
+.note{font-size:14px;color:var(--mute)}
+/* route */
+.route{display:grid;grid-template-columns:minmax(0,.9fr) auto minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,3.6fr) minmax(0,.9fr) auto minmax(0,.9fr);gap:8px;align-items:stretch}
+.gate{writing-mode:vertical-rl;font-size:13px;color:var(--mute);display:flex;align-items:center;justify-content:center;border-inline:2px solid var(--ink);padding:0 2px;white-space:nowrap}
+.st{display:flex;flex-direction:column;gap:4px;padding:10px 10px 12px;border-radius:4px;text-decoration:none;color:var(--ink);border:2px solid var(--cob);min-height:96px}
+.st:hover,.st:focus-visible{outline:3px solid color-mix(in srgb,var(--cob) 45%,transparent);outline-offset:2px}
+.st .no{font:600 13px "Space Grotesk",sans-serif;color:var(--mute)}
+.st b{font-size:14px;line-height:1.35}
+.st small{font-size:13px;color:var(--mute);line-height:1.35}
+.ok{background:var(--cobsoft)}
+.part{background:repeating-linear-gradient(135deg,var(--cobsoft) 0 7px,transparent 7px 14px)}
+.none{border:2px dashed var(--grey)}
+.out{border-color:var(--grey);background:transparent}
+.grp{border:2px solid var(--ink);border-radius:6px;padding:8px;display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.grp>.cap{grid-column:1/-1;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.grp .st{min-height:84px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:12px}
+.lg i{display:inline-block;width:22px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px;border:2px solid var(--cob)}
+.lg i.none{border:2px dashed var(--grey)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:2px solid var(--ink);margin-top:26px}
+.key{padding:12px 0;border-bottom:1px solid var(--line)}
+.key .v{font:600 clamp(22px,2.4vw,28px)/1.15 "Space Grotesk","Noto Sans JP",sans-serif}
+.key .t{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:18px;font-size:14px;padding-block:10px;border-bottom:1px solid var(--line);white-space:nowrap;overflow-x:auto}
+nav a,.src a{color:var(--cob);text-decoration:none}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--bg)}
+.card header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:8px}
+.card header .no{font:600 20px "Space Grotesk",sans-serif;color:var(--cob)}
+.tag{display:inline-block;font-size:13px;border-radius:3px;padding:0 7px;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.tag.ok{border-color:var(--cob);color:var(--ink)}
+.tag.part{border-color:var(--cob);color:var(--ink)}
+.tag.none{color:var(--mute)}
+dl{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 12px;font-size:15px}
+dt{font-weight:700;color:var(--mute)}
+dd{margin:0}
+dd ul{margin:0;padding-inline-start:1.1em}
+dd li{margin:0 0 3px}
+.est{font-size:13px;color:var(--mute);white-space:nowrap}
+/* bars */
+.bars{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.brow .bar{display:flex;height:22px;border-radius:2px;overflow:hidden}
+.brow .bar span{display:block;height:100%}
+.brow .t{text-align:right;white-space:nowrap}
+.mh{font-weight:700;font-size:15px;margin-top:10px}
+.mbar{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%)}
+.mbar.cut{-webkit-mask:linear-gradient(90deg,#000 96%,transparent);mask:linear-gradient(90deg,#000 96%,transparent)}
+.axis{position:relative;height:18px;font-size:12px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+th.r,td.r{text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,44px);align-items:start}
+.src{font-size:14px;columns:2 22em;column-gap:32px}
+.src li{break-inside:avoid;margin-bottom:4px}
+@media(max-width:980px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}.gate{writing-mode:horizontal-tb;border-inline:0;border-block:2px solid var(--ink);grid-column:1/-1;padding:2px 0}.grp{grid-column:1/-1}.route>a:nth-of-type(1),.route>a:nth-of-type(5),.route>a:nth-of-type(6){grid-column:1/-1}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cards,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.route>a:nth-of-type(4){grid-column:1/-1}.grp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}table{font-size:13px}th,td{padding:6px 4px}.brow{grid-template-columns:6.5em minmax(0,1fr) 4.5em;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="strip band"><div class="wrap">
+<h1>plasmatest の計時区間：何が起きていて、どこまで分かったか</h1>
+<p>11-18 のスライド p.7 で整理した「計時区間の中の処理」を、その後の解析（12-07 まで）の粒度に分けて並べ直した。各駅を押すと、何を調べて何が分かったかの説明に飛ぶ。</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="route" aria-label="plasmatest の 1 回の実行の流れ">
+<a class="st out ok" href="#s0"><span class="no">前</span><b>初期化・行列 A の生成</b><small>計時の外</small></a>
+<div class="gate">計時の開始</div>
+<a class="st part" href="#s1"><span class="no">確保</span><b>タイル形式の確保</b><small>記述子の malloc</small></a>
+<a class="st ok" href="#s2"><span class="no">①</span><b>スレッドの生成</b><small>最初の並列領域</small></a>
+<a class="st part" href="#s3"><span class="no">②</span><b>最初の malloc</b><small>各スレッドの作業領域</small></a>
+<div class="grp"><div class="cap"><span>③ 分解（3 つ目の並列領域）</span><span class="note">主スレッドがタスクを作り、全員で実行</span></div>
+<a class="st none" href="#s4a"><span class="no">③a</span><b>タイル形式への写し</b><small>最初のページフォルト</small></a>
+<a class="st part" href="#s4b"><span class="no">③b</span><b>タスクとキュー</b><small>libgomp の待ち</small></a>
+<a class="st ok" href="#s4c"><span class="no">③c</span><b>OpenBLAS の共有の表</b><small>作業領域の借り返し</small></a>
+<a class="st part" href="#s4d"><span class="no">③d</span><b>カーネルの計算</b><small>1 コアより遅い</small></a>
+<a class="st part" href="#s4e"><span class="no">③e</span><b>DAG の空き</b><small>初めと終わり</small></a>
+</div>
+<a class="st none" href="#s5"><span class="no">解放</span><b>写し戻し・解放</b><small>free</small></a>
+<div class="gate">計時の終わり</div>
+<a class="st out part" href="#s6"><span class="no">後</span><b>検算</b><small>計時の外</small></a>
+</div>
+<div class="lg"><span><i class="ok"></i>分かった（仕組みと大きさ）</span><span><i class="part"></i>一部分かった</span><span><i class="none"></i>まだ測っていない</span><span class="note">番号の付け方：①②③ は startup-split で計時区間の中の並列領域を数えた番号。11-18 のスライド p.7 の順番では、確保 ＝ 3、① ＝ 4、② ＝ 5、③ ＝ 6、解放 ＝ 7</span><span class="note">1 点ごとに新しいプロセスで QR を 1 回だけ流すので、①②を含むすべてが毎回計時に入る</span></div>
+
+<div class="keys">
+<div class="key"><div class="v">ぶれ ＝ ②</div><div class="t">不老・弐の 2 つの水準は、②最初の malloc が 2.9 ms か 16.8 ms か（12-07）</div></div>
+<div class="key"><div class="v">小さい nb ＝ ③b・③c</div><div class="t">延びた時間の大半は libgomp の待ち。EPYC・AOBA では共有の表も</div></div>
+<div class="key"><div class="v">計算も 1.5〜2.9 倍</div><div class="t">QR の中のカーネルは 1 コアより遅い。クロックの低下と共有の表で 43〜97% を説明</div></div>
+<div class="key"><div class="v">c0 の一部 ＝ ①②</div><div class="t">不老・弐の c0 の一定部分 約 9 ms は、①＋②（速い回）8.5 ms と同じ大きさ（推定）</div></div>
+</div>
+</div></section>
+
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll"><a href="#where">どこで効くか</a><a href="#s0">各駅の説明</a><a href="#inside">③ の内訳</a><a href="#machines">機種の違い</a><a href="#open">分からないこと</a><a href="#sources">出どころ</a></nav></div></div>
+
+<section class="band" id="where"><div class="wrap">
+<h2>どの駅が効くかは、size・nb・機種で変わる</h2>
+<p>「余分な時間」と呼んできたものは、1 つの原因ではなく、場面ごとに主役が違う。下の表は、各駅がどの場面で大きいかの目安。</p>
+<div class="scroll"><table>
+<thead><tr><th>駅</th><th>大きさの目安</th><th>大きくなる場面</th><th>モデルでの扱い</th></tr></thead>
+<tbody>
+<tr><td>① スレッドの生成</td><td class="num">EPYC p32：1.8 ms（libgomp）・6.6 ms（libiomp5）／不老・弐：5.6 ms</td><td>size が小さいとき（size によらない一定の時間）</td><td>c0 に入る（推定）</td></tr>
+<tr><td>② 最初の malloc</td><td class="num">EPYC p32：0.9 ms／不老・弐：2.9 ms か 16.8 ms</td><td>size が小さいとき。不老・弐ではぶれの原因</td><td>c0 に入る（推定）</td></tr>
+<tr><td>③a 写し・ページフォルト</td><td class="num">EPYC p32・size 1024：2 回目より約 6.4 ms 長い（間接）</td><td>未確認（行列の大きさに比例するはず）</td><td>c0 の size に比例する部分の候補</td></tr>
+<tr><td>③b libgomp の待ち</td><td class="num">size 4096 の最適な ib：nb 32 で EPYC 68%・AOBA 87%、不老・弐は nb 64 で 98.5%</td><td>nb が小さい（タスクが多い）とき、p が大きいとき</td><td>τ の案（a·p·タスク数、検証中）</td></tr>
+<tr><td>③c 共有の表</td><td class="num">最適な ib・nb 32：EPYC 15.0%・AOBA 2.5%・不老・弐 0.0%</td><td>nb・ib が小さく、p が大きいとき（EPYC・AOBA）</td><td>入っていない（最適な ib では主ではない）</td></tr>
+<tr><td>③d カーネルの計算</td><td class="num">1 コアの 1.51〜2.93 倍（EPYC、size 4096、nb 96〜192）</td><td>大きい nb で主役（EPYC・AOBA で 58〜79%）</td><td>E_カーネル（1 コアの A・β）</td></tr>
+<tr><td>③e DAG の空き</td><td class="num">予測 nb：余分な時間の 0.3% 以下／不老・弐の最適 nb：18〜38%</td><td>nb が大きく、タスクが少ないとき</td><td>E_並列（D の項）に入っている</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band zone" id="stations"><div class="wrap">
+<h2 id="s0-head">各駅で何を調べ、何が分かったか</h2>
+<div class="cards">
+
+<article class="card" id="s0"><header><span class="no">前</span><h3>初期化・行列 A の生成</h3><span class="tag ok">分かった</span><span class="tag">計時の外</span></header>
+<dl><dt>何が起きるか</dt><dd>OpenBLAS の初期化（スレッドは作らない）、plasma_init（既定値を入れるだけ）、行列 A の確保と初期化（主スレッドだけ）。並列領域は 1 つもない</dd>
+<dt>調べたこと</dt><dd>plasmatest・PLASMA のコードを起動から計時の終わりまでたどった（11-17 plasmatest-threads、11-18 のスライド p.7）</dd>
+<dt>分かったこと</dt><dd><ul><li>計時の前にスレッドは作られない。だから①が毎回計時に入る</li><li>A のページは主スレッドが触るので、固定ありでは NUMA ノード 0 に集まるはず（未確認）</li></ul></dd></dl></article>
+
+<article class="card" id="s1"><header><span class="no">確保</span><h3>タイル形式の A・T の確保</h3><span class="tag part">一部</span></header>
+<dl><dt>何が起きるか</dt><dd>タイル形式の A と T の記述子を malloc する。中身にはまだ触らない（触るのは③a）</dd>
+<dt>調べたこと</dt><dd>コードで場所を確かめただけ（11-17）。11-18 のゼミで「確保の時間を測る」と指摘</dd>
+<dt>分かったこと</dt><dd>場所だけ。時間は測っていない</dd>
+<dt>まだ</dt><dd>計測は 12-02 に後回しと決めた（§8：trshim に確保・解放の関数と plasma_core_dlacpy を足す案）</dd></dl></article>
+
+<article class="card" id="s2"><header><span class="no">①</span><h3>スレッドの生成</h3><span class="tag ok">分かった</span></header>
+<dl><dt>何が起きるか</dt><dd>プロセスで最初の #pragma omp parallel（workspace.c）。libgomp が p − 1 本のスレッドを作る</dd>
+<dt>調べたこと</dt><dd>EPYC の perf（11-18 epyc-perf-breakdown、libiomp5）、EPYC の startup-split（12-02、libgomp、p 8・16・32）、不老・弐の startup-split（12-07、p 192）</dd>
+<dt>分かったこと</dt><dd><ul><li>EPYC（libgomp）：1 本 55 µs で p に比例。p 32 で 1.8 ms、毎回ほぼ同じ</li><li>EPYC（libiomp5）：1 本ずつ逐次に約 0.2 ms、p 32 で約 6.6 ms</li><li>不老・弐：5.6 ms で毎回同じ。192 本が全部そろってから一斉に動き出す</li><li>温める（計時の前に空の並列領域を流す）と計時の外に出せる</li></ul></dd>
+<dt>まだ</dt><dd>固定なしの不老・弐では、温めても①が約 11 ms 残る理由</dd></dl></article>
+
+<article class="card" id="s3"><header><span class="no">②</span><h3>各スレッドの最初の malloc</h3><span class="tag part">一部</span></header>
+<dl><dt>何が起きるか</dt><dd>2 つ目の並列領域で、各スレッドが自分の作業領域（nb + ib·nb 個の double）を malloc する。glibc はスレッドごとに初めての malloc で arena を作る</dd>
+<dt>調べたこと</dt><dd>不老・弐の既存の perf（12-02 flow-variance-cause）、EPYC と不老・弐の startup-split（12-02・12-07）</dd>
+<dt>分かったこと</dt><dd><ul><li>EPYC：p 32 で 0.9 ms、毎回ほぼ同じ</li><li><b>不老・弐：2.9 ms か 16.8 ms の 2 つ。これが 2 つの水準の原因</b>（遅い回 30/50）</li><li>遅い回では 2〜83 本のスレッドが止まり、ほぼ同時（1.1 ms 以内）に動き出す</li><li>perf では、この時間にほぼ全スレッドがカーネルの中にいて、直前の関数は glibc の arena_get2（10 回中 6 回）</li><li>CPU を取られた回数・ページフォルトの数は増えていない</li></ul></dd>
+<dt>まだ</dt><dd>何に止められているか（カーネルの中のロックか、ほかの仕事か）<span class="est">推定のまま</span></dd></dl></article>
+
+<article class="card" id="s4a"><header><span class="no">③a</span><h3>タイル形式への写しと最初のページフォルト</h3><span class="tag none">未計測</span></header>
+<dl><dt>何が起きるか</dt><dd>③の最初のタスク（pdge2desc の dlacpy）で A をタイル形式に写す。タイル形式の行列のページに初めて触るので、ページフォルトが起きる</dd>
+<dt>調べたこと</dt><dd>直接は測っていない。EPYC の startup-split（12-02）で、同じプロセスの 2 回目（--repeat）と比べた</dd>
+<dt>分かったこと</dt><dd><ul><li>EPYC p 32・size 1024：2 回目は③が約 6.4 ms 短く、ページフォルトが約 3000 回少ない（温めた 1 回目と比べても）</li><li>①②を温めても、この分は残る</li></ul></dd>
+<dt>まだ</dt><dd>写しの時間そのもの。c0 のうち行列の大きさに比例する部分（不老・弐で 0.31 ms/MB）との関係</dd></dl></article>
+
+<article class="card" id="s4b"><header><span class="no">③b</span><h3>タスクの生成とキュー（libgomp の待ち）</h3><span class="tag part">一部</span></header>
+<dl><dt>何が起きるか</dt><dd>主スレッドだけがタスクを作り、チームで 1 つのキュー（1 つのロックで守られる）に入れる。手の空いたスレッドはバリアで待ちながらタスクを取りに行く</dd>
+<dt>調べたこと</dt><dd>EPYC の perf（11-18）、ランタイムだけを libgomp に替えた比較（11-24 epyc-libgomp）、AOBA の libgomp の中の分け方（12-02）、3 機種の内訳（12-02）</dd>
+<dt>分かったこと</dt><dd><ul><li>libgomp の中は 3 つの待ち：ロックの待ち（gomp_mutex_lock_slow）、タスクを待つバリア、タスクを見ないバリア</li><li>nb が小さいとロックの待ち、大きいとタスクを待つバリアが主</li><li>不老・弐は nb 128 まで 8 割以上がロックの待ち。1 タスクあたり 8.7〜44 µs で、EPYC p 32 の 70〜300 倍。p が大きいほど取り合いが重い</li></ul></dd>
+<dt>まだ</dt><dd>モデルへの入れ方。τ ＝ a·p（a ＝ 0.055 µs）の案は検証中で、時間はまだ合わない。待ち方（OMP_WAIT_POLICY）の 2×2（omp-wait-ab）は未実行</dd></dl></article>
+
+<article class="card" id="s4c"><header><span class="no">③c</span><h3>OpenBLAS の共有の表</h3><span class="tag ok">分かった</span></header>
+<dl><dt>何が起きるか</dt><dd>OpenBLAS は BLAS を 1 回呼ぶたびに、プロセスで共有の表から作業領域を借りて返す。そのたびにロックを取り、表を先頭から読む。PLASMA のカーネルは ib ずつ BLAS を呼ぶ</dd>
+<dt>調べたこと</dt><dd>EPYC の perf（11-18）、ソースと機械語、確保と解放の差し替え（11-24 task-overhead-cause、AOBA も）</dd>
+<dt>分かったこと</dt><dd><ul><li>1 回あたりの時間は p とともに急に増える（size 4096・nb 32 で p 8・16・32 が 0.22・1.05・3.55 µs）</li><li>EPYC・AOBA では効く。不老・弐（p 192、表 768 枠）では 0〜1.3% で効いていない</li><li>最適な ib では主ではない（nb 32 で EPYC 15.0%、AOBA 2.5%）</li><li>差し替えると計算も速くなる（作業領域がキャッシュに残るため、推定）。nb 32 では代わりに libgomp の待ちが増える</li></ul></dd></dl></article>
+
+<article class="card" id="s4d"><header><span class="no">③d</span><h3>カーネルの計算</h3><span class="tag part">一部</span></header>
+<dl><dt>何が起きるか</dt><dd>4 つのカーネル（DGEQRT・DTSQRT・DORMQR・DTSMQR）の本体。モデルの E_カーネル（1 コアの A・β）が表す部分</dd>
+<dt>調べたこと</dt><dd>4 カーネルの 1 コア計測（12-01）、同じビルドの QR の trace（12-02 qr-gomp）、32 本同時の計測（12-02 kernel-par）、ランタイムの比較（11-24）</dd>
+<dt>分かったこと</dt><dd><ul><li>QR の中の 1 回は 1 コアより遅い：size 4096・nb 96〜192 で 1.51〜2.93 倍（nb が小さいほど遅い）</li><li>32 本同時ではクロックが 3.71 → 2.74〜3.46 GHz に下がる。共有の表のある・なしの差も加えて、QR の中の遅さの 43〜97% を説明。残りは ×1.02〜1.28</li><li>パネルのカーネルは DTSMQR より 1.23〜1.58 倍遅い。ただし 4 カーネルを DAG に入れても DTSMQR だけとほぼ同じ</li><li>EPYC で libgomp に替えると、nb 64〜128 で計算そのものが 16〜19% 遅くなった</li></ul></dd>
+<dt>まだ</dt><dd>残り ×1.02〜1.28 の正体（QR 計測中のクロックは測っていない）。libgomp で遅くなる理由</dd></dl></article>
+
+<article class="card" id="s4e"><header><span class="no">③e</span><h3>DAG の並列度の不足（初めと終わり）</h3><span class="tag part">一部</span></header>
+<dl><dt>何が起きるか</dt><dd>QR の初めと終わりは同時に動けるタスクが少なく、スレッドが空く</dd>
+<dt>調べたこと</dt><dd>PLASMA の DAG の模擬（11-17 dag-parallelism）、1 コアの時間を入れた模擬（12-01）</dd>
+<dt>分かったこと</dt><dd><ul><li>クリティカルパスはちょうど D ＝ 30N − 28。並列度の不足はモデルの D の項に入っていて、それを超えない</li><li>予測 nb（32〜128）では余分な時間の 0.3% 以下</li><li>不老・弐の実測の最適 nb（176〜408）では 192 本が一度も埋まらず、余分な時間の 18〜38%</li></ul></dd>
+<dt>まだ</dt><dd>模擬の検証（3 機種で、§8）</dd></dl></article>
+
+<article class="card" id="s5"><header><span class="no">解放</span><h3>元の形式への写し戻しと解放</h3><span class="tag none">未計測</span></header>
+<dl><dt>何が起きるか</dt><dd>③の最後のタスクで元の形式に写し戻し、作業領域とタイル形式の A を free する</dd>
+<dt>調べたこと</dt><dd>startup-split で「③の出〜計時の終わり（post）」だけ記録した</dd>
+<dt>分かったこと</dt><dd><ul><li>post は不老・弐で約 0.2 ms、EPYC の温めた 1 回目で 0.66 ms（2 回目は 0.018 ms）</li><li>写し戻しは③の中なので、③と分けて測ってはいない</li></ul></dd></dl></article>
+
+<article class="card" id="s6"><header><span class="no">後</span><h3>検算</h3><span class="tag part">一部</span><span class="tag">計時の外</span></header>
+<dl><dt>何が起きるか</dt><dd>plasma_dorgqr・plasma_dormqr で検算する（--test の既定は y）。スレッドは使い回す</dd>
+<dt>調べたこと</dt><dd>EPYC gomp の取り直しで、検算のある・なしを比べた（12-02）</dd>
+<dt>分かったこと</dt><dd><ul><li>計時の外なのに Time が変わる：size 1024 の nb 96〜160 で検算なしが約 14% 遅く、size 2048 で約 6% 速い</li><li>そのため取り直しは検算ありに戻した（過去・ほかの機種と同じ）</li><li>計測の時間の大半は、分解ではなく行列の生成と検算</li></ul></dd>
+<dt>まだ</dt><dd>計時の外の処理で Time が変わる理由<span class="est">調べていない</span></dd></dl></article>
+
+</div>
+</div></section>
+
+<section class="band" id="inside"><div class="wrap two">
+<div>
+<h2>③の中身は、機種と nb でこれだけ違う</h2>
+<p>size 4096、最適な ib、perf で数えた p × Time に対する割合（3 回の中央値）。EPYC と AOBA は大きい nb で計算が主役になるが、不老・弐は nb 192 でも計算が 1 割に届かない。</p>
+<p>不老・弐の「CPU 外」（12〜25%）は、スレッドが寝ている時間で、②の止まりと同じものかは分かっていない。</p>
+<div class="lg" id="blg"></div>
+</div>
+<div><div class="bars" id="bars"></div>
+<p class="note" style="margin-top:8px">出どころ：analysis/2026-12-02_perf-breakdown-3cpu の a_breakdown.csv。不老・弐の ib は過去のベンチマークの最適な ib。</p></div>
+</div>
+<div class="wrap" style="margin-top:28px">
+<h3>実行時間で見ると（ms）</h3>
+<p>帯グラフと同じ回を ms に直した表。各項目の時間 ＝ Time × 割合で、スレッド 1 本あたりの平均の時間（足すと Time になる）。行ごとにいちばん長い項目を太字にした。同じ割合でも、nb が小さいと Time そのものが長いことに注意。</p>
+<div class="lg" id="blg2" style="margin-bottom:6px"></div>
+<div class="bars" id="mbars"></div>
+<p class="note" style="margin:6px 0 18px">横軸はすべての機種で共通（0〜500 ms）。500 ms を超える棒は右端で切り、≫ を付けた（右の数字が Time）。切った棒の内訳は下の表を見てほしい。</p>
+<div class="scroll"><table id="btab">
+<thead><tr><th>機種</th><th>nb</th><th>ib</th><th class="r">Time</th><th class="r">計算</th><th class="r">確保と解放</th><th class="r">OpenMP</th><th class="r">その他</th><th class="r">CPU 外</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="note" style="margin-top:8px">出どころ：同じフォルダの b_breakdown_ms.csv と同じ計算。表は小数 1 桁に丸めた割合から計算したので、CSV と 0.1% ほど違うことがある。不老・弐の ib は空欄（過去のベンチマークの最適な ib）。</p>
+</div></section>
+
+<section class="band zone" id="machines"><div class="wrap">
+<h2>機種で違うこと：同じ駅でも重さが違う</h2>
+<div class="scroll"><table>
+<thead><tr><th></th><th>EPYC 7543（研究室）</th><th>AOBA（EPYC 7702）</th><th>不老・弐（EPYC 9965）</th></tr></thead>
+<tbody>
+<tr><td>p・ランタイム</td><td>32、過去は libiomp5、取り直しは libgomp</td><td>64、libgomp</td><td>192、libgomp</td></tr>
+<tr><td>スレッド固定</td><td>固定なしのほうが CV が小さい（1.5% 対 8.6%）→ 固定なしで取り直し</td><td>あり・なしでほぼ同じ</td><td>固定なしは③が 2 倍遅く、ぶれる → 固定あり</td></tr>
+<tr><td>ぶれの場所</td><td>③の中（時刻にランダムに起きる）</td><td>—</td><td>②（1 プロセスに 1 回の出来事）</td></tr>
+<tr><td>③c 共有の表</td><td>効く</td><td>効く</td><td>効かない</td></tr>
+<tr><td>③b libgomp のロック</td><td>nb 32 だけ主</td><td>nb 32・64 で主</td><td>nb 128 まで 8 割以上</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="open"><div class="wrap two">
+<div>
+<h2>まだ分からないことは、7 つ</h2>
+<p>多くは「なぜそうなるか」で、大きさはおおよそ分かっている。モデル（c0・τ）と、不老・弐の取り直しの方針に関わるものから並べた。</p>
+</div>
+<ol>
+<li><b>c0 の中身の切り分け</b>：①②が一定の部分、③a（写し・ページ）が大きさに比例する部分、という見立ては推定（§8 の c0 の行）</li>
+<li><b>②で何に止められているか</b>（不老・弐）。取り直しで温めるかの判断材料</li>
+<li><b>τ のモデル</b>：③b を a·p·タスク数で表す案は検証中。待ち方の 2×2 は未実行</li>
+<li><b>③d の残り ×1.02〜1.28</b> と、libgomp で計算が遅くなる理由</li>
+<li><b>タイル形式の確保と写しの時間</b>（確保・③a・解放）。後回しと決めた計測</li>
+<li><b>検算のある・なしで Time が変わる理由</b></li>
+<li><b>固定なしの不老・弐で①が残る理由</b>（固定ありで使うなら追わなくてよい）</li>
+</ol>
+</div></section>
+
+<section class="band zone" id="sources"><div class="wrap">
+<h2>出どころ</h2>
+<p class="note">tileQR_data の analysis/ の下（RESULT.md）。日付の新しい結果を正とした。数値の確かさは各 RESULT.md に従う。</p>
+<ul class="src">
+<li>11-17 plasmatest-threads：計時区間の中の処理（コード）</li>
+<li>11-17 dag-parallelism：DAG の空き、c0 の当てはめ</li>
+<li>11-18 epyc-perf-breakdown：EPYC の perf の内訳、①の逐次の生成</li>
+<li>11-24 task-overhead-cause：共有の表、差し替え、AOBA</li>
+<li>11-24 epyc-libgomp：ランタイムだけを替えた比較</li>
+<li>12-01 kernel-bench-epyc-gomp・kernel-bench-dag：4 カーネルの 1 コア計測と DAG</li>
+<li>12-02 qr-gomp-epyc・qr-gomp-bestib-epyc：同じビルドの QR</li>
+<li>12-02 kernel-par-epyc：32 本同時、クロック</li>
+<li>12-02 aoba-bestib-gomp-split：libgomp の中の 3 つの待ち</li>
+<li>12-02 perf-breakdown-3cpu：3 機種の内訳</li>
+<li>12-02 flow-variance-cause：不老・弐の perf、arena_get2</li>
+<li>12-02 startup-split-epyc・12-07 startup-split-flow：①②③の分割</li>
+<li>スライド：weekly 2026-11-18 p.7、2026-12-02 p.8〜20</li>
+</ul>
+</div></section>
+
+<script>
+{
+const C=[["計算","--k1"],["確保と解放（共有の表）","--k2"],["OpenMP（libgomp）","--k3"],["その他","--k4"],["CPU 外","--k5"]];
+const R=[["EPYC 7543・p 32",[[32,16,2161,15.8,15.0,68.0,0.7,0.6],[64,32,340,67.2,12.3,13.9,3.2,3.2],[96,48,221,79.2,3.3,7.0,6.1,4.0],[128,64,194,78.9,1.2,8.8,6.9,4.2],[192,64,182,72.4,0.7,16.4,6.9,3.7]]],
+["AOBA・p 64",[[32,16,2738,9.3,2.5,87.3,0.3,0.6],[64,32,404,52.2,9.8,32.8,1.2,3.8],[96,48,243,72.0,3.6,16.6,2.4,5.8],[128,40,221,70.5,2.5,17.4,2.9,6.5],[192,48,187,57.8,0.9,31.3,2.8,7.2]]],
+["不老・弐・p 192",[[64,0,4862,0.2,0.0,98.5,0.3,0.9],[96,0,1308,0.8,0.0,95.0,1.4,2.8],[128,0,369,3.3,0.1,80.9,4.6,12.0],[192,0,154,9.6,0.7,53.5,10.8,25.2],[256,0,160,7.4,0.3,59.7,11.1,21.7]]]];
+{const MAX=500;
+document.getElementById('blg2').innerHTML=C.map(([n,v])=>`<span><i style="background:var(${v});border:0"></i>${n}</span>`).join('');
+const ax=`<div class="brow"><span></span><div class="axis">${[0,100,200,300,400,500].map(t=>`<span style="left:${t/MAX*100}%">${t}</span>`).join('')}</div><span></span></div>`;
+document.getElementById('mbars').innerHTML=R.map(([m,rows])=>`<div class="mh">${m}</div>`+rows.map(r=>{const ms=r.slice(3).map(v=>r[2]*v/100);let acc=0;const cut=r[2]>MAX;const seg=ms.map((x,i)=>{const w=Math.max(0,Math.min(x,MAX-acc));acc+=x;return w>0?`<span style="width:${w/MAX*100}%;background:var(${C[i][1]})" title="${C[i][0]} ${x.toFixed(1)} ms"></span>`:''}).join('');return `<div class="brow"><span class="num">nb ${r[0]}${r[1]?`（ib ${r[1]}）`:''}</span><div class="bar mbar${cut?' cut':''}" role="img" aria-label="${ms.map((x,i)=>C[i][0]+' '+x.toFixed(1)+' ms').join('、')}">${seg}</div><span class="t num">${cut?'≫ ':''}${r[2]} ms</span></div>`}).join('')).join('')+ax;}
+document.querySelector('#btab tbody').innerHTML=R.map(([m,rows])=>rows.map((r,j)=>{const s=r.slice(3);const ms=s.map(v=>r[2]*v/100);const mx=Math.max(...ms);const f=x=>x>=100?x.toFixed(0):x.toFixed(1);return `<tr>${j==0?`<td rowspan="${rows.length}" style="font-weight:700">${m}</td>`:''}<td class="num">${r[0]}</td><td class="num">${r[1]||'—'}</td><td class="num r">${r[2]}</td>${ms.map(x=>`<td class="num r"${x==mx?' style="font-weight:700"':''}>${f(x)}</td>`).join('')}</tr>`}).join('')).join('');
+document.getElementById('blg').innerHTML=C.map(([n,v])=>`<span><i style="background:var(${v});border:0"></i>${n}</span>`).join('');
+document.getElementById('bars').innerHTML=R.map(([m,rows])=>`<div class="mh">${m}</div>`+rows.map(r=>{const s=r.slice(3);const tot=s.reduce((a,b)=>a+b,0);return `<div class="brow"><span class="num">nb ${r[0]}${r[1]?`（ib ${r[1]}）`:''}</span><div class="bar" role="img" aria-label="計算 ${s[0]}%、確保と解放 ${s[1]}%、OpenMP ${s[2]}%">${s.map((v,i)=>`<span style="width:${v/tot*100}%;background:var(${C[i][1]})" title="${C[i][0]} ${v}%"></span>`).join('')}</div><span class="t num">${r[2]} ms</span></div>`}).join('')).join('');
+}
+</script>
+</body>
+</html>
