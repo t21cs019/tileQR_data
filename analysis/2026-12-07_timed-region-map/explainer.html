@@ -106,7 +106,7 @@ th.r,td.r{text-align:right}
 <a class="st out ok" href="#s0"><span class="no">前</span><b>初期化・行列 A の生成</b><small>計時の外</small></a>
 <div class="gate">計時の開始</div>
 <a class="st part" href="#s1"><span class="no">確保</span><b>タイル形式の確保</b><small>記述子の malloc</small></a>
-<a class="st ok" href="#s2"><span class="no">①</span><b>スレッドの生成</b><small>最初の並列領域</small></a>
+<a class="st part" href="#s2"><span class="no">①</span><b>スレッドの生成</b><small>最初の並列領域</small></a>
 <a class="st part" href="#s3"><span class="no">②</span><b>最初の malloc</b><small>各スレッドの作業領域</small></a>
 <div class="grp"><div class="cap"><span>③ 分解（3 つ目の並列領域）</span><span class="note">主スレッドがタスクを作り、全員で実行</span></div>
 <a class="st none" href="#s4a"><span class="no">③a</span><b>タイル形式への写し</b><small>最初のページフォルト</small></a>
@@ -162,11 +162,11 @@ th.r,td.r{text-align:right}
 <dt>分かったこと</dt><dd>場所だけ。時間は測っていない</dd>
 <dt>まだ</dt><dd>計測は 12-02 に後回しと決めた（§8：trshim に確保・解放の関数と plasma_core_dlacpy を足す案）</dd></dl></article>
 
-<article class="card" id="s2"><header><span class="no">①</span><h3>スレッドの生成</h3><span class="tag ok">分かった</span></header>
+<article class="card" id="s2"><header><span class="no">①</span><h3>スレッドの生成</h3><span class="tag part">一部</span></header>
 <dl><dt>何が起きるか</dt><dd>プロセスで最初の #pragma omp parallel（workspace.c）。libgomp が p − 1 本のスレッドを作る</dd>
 <dt>調べたこと</dt><dd>EPYC の perf（11-18 epyc-perf-breakdown、libiomp5）、EPYC の startup-split（12-02、libgomp、p 8・16・32）、不老・弐の startup-split（12-07、p 192）</dd>
-<dt>分かったこと</dt><dd><ul><li>EPYC（libgomp）：1 本 55 µs で p に比例。p 32 で 1.8 ms、毎回ほぼ同じ</li><li>EPYC（libiomp5）：1 本ずつ逐次に約 0.2 ms、p 32 で約 6.6 ms</li><li>不老・弐：5.6 ms で毎回同じ。192 本が全部そろってから一斉に動き出す</li><li>温める（計時の前に空の並列領域を流す）と計時の外に出せる</li></ul></dd>
-<dt>まだ</dt><dd>固定なしの不老・弐では、温めても①が約 11 ms 残る理由</dd></dl></article>
+<dt>分かったこと</dt><dd><ul><li>EPYC（libgomp）：1 本 55 µs で p に比例。p 32 で 1.8 ms、毎回ほぼ同じ</li><li>EPYC（libiomp5）：1 本ずつ逐次に約 0.2 ms、p 32 で約 6.6 ms</li><li>不老・弐：5.6 ms で毎回同じ。192 本が全部そろってから一斉に動き出す</li><li>温める（計時の前に空の並列領域を流す）と計時の外に出せる</li><li>行列サイズにはほぼよらない（EPYC p 32 で size 4096 は 1024 の 0.94 倍）</li></ul></dd>
+<dt>まだ</dt><dd>仕組みと大きさは分かったが、予測に使う機種ごとの係数がそろっていない（p を振ったのは EPYC だけ。不老・弐は p 192 の 1 点、AOBA は未計測）。まれに 10〜25 ms に伸びる回の扱い。固定なしの不老・弐では、温めても①が約 11 ms 残る理由</dd></dl></article>
 
 <article class="card" id="s3"><header><span class="no">②</span><h3>各スレッドの最初の malloc</h3><span class="tag part">一部</span></header>
 <dl><dt>何が起きるか</dt><dd>2 つ目の並列領域で、各スレッドが自分の作業領域（nb + ib·nb 個の double）を malloc する。glibc はスレッドごとに初めての malloc で arena を作る</dd>
