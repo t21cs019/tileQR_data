@@ -1,0 +1,39 @@
+AFFINITY level=1 thread=0 cpus=0-31
+AFFINITY level=1 thread=1 cpus=0-31
+AFFINITY level=1 thread=2 cpus=0-31
+AFFINITY level=1 thread=3 cpus=0-31
+AFFINITY level=1 thread=4 cpus=0-31
+AFFINITY level=1 thread=5 cpus=0-31
+AFFINITY level=1 thread=6 cpus=0-31
+AFFINITY level=1 thread=7 cpus=0-31
+AFFINITY level=1 thread=8 cpus=0-31
+AFFINITY level=1 thread=9 cpus=0-31
+AFFINITY level=1 thread=10 cpus=0-31
+AFFINITY level=1 thread=11 cpus=0-31
+AFFINITY level=1 thread=12 cpus=0-31
+AFFINITY level=1 thread=13 cpus=0-31
+AFFINITY level=1 thread=14 cpus=0-31
+AFFINITY level=1 thread=15 cpus=0-31
+AFFINITY level=1 thread=16 cpus=0-31
+AFFINITY level=1 thread=17 cpus=0-31
+AFFINITY level=1 thread=18 cpus=0-31
+AFFINITY level=1 thread=19 cpus=0-31
+AFFINITY level=1 thread=20 cpus=0-31
+AFFINITY level=1 thread=21 cpus=0-31
+AFFINITY level=1 thread=22 cpus=0-31
+AFFINITY level=1 thread=23 cpus=0-31
+AFFINITY level=1 thread=24 cpus=0-31
+AFFINITY level=1 thread=25 cpus=0-31
+AFFINITY level=1 thread=26 cpus=0-31
+AFFINITY level=1 thread=27 cpus=0-31
+AFFINITY level=1 thread=28 cpus=0-31
+AFFINITY level=1 thread=29 cpus=0-31
+AFFINITY level=1 thread=30 cpus=0-31
+AFFINITY level=1 thread=31 cpus=0-31
+% PLASMA 25.5.27, OpenMP num threads 32,  OpenBLAS 0.3.30.dev , 2026-12-07 12:31:55
+% input: /home/kubota/Library/plasma/bin/plasmatest dgeqrf --dim=2048x2048 --nb=128 --ib=32
+
+  Status      Error       Time    Gflop/s  House. mode       m       n    nb    ib  padA
+    pass   1.93e-18     0.0351   326.8137            f    2048    2048   128    32     0
+
+% All tests passed

@@ -58,10 +58,16 @@ epyc_s1_smt-off,32.0000,57,T3,8192,328,280,0.9875
 epyc_s1_smt-off,32.0000,57,T3,16384,504,448,0.9876
 epyc_s1_smt-off_gomp,32.0000,gomp,T0,1024,80,52,0.6845
 epyc_s1_smt-off_gomp,32.0000,gomp,T0,2048,108,88,0.8881
+epyc_s1_smt-off_gomp,32.0000,gomp,T0,4096,208,152,0.9660
+epyc_s1_smt-off_gomp,32.0000,gomp,T0,8192,360,256,0.9416
 epyc_s1_smt-off_gomp,32.0000,gomp,T0loao,1024,80,64,0.9611
 epyc_s1_smt-off_gomp,32.0000,gomp,T0loao,2048,108,104,0.9973
+epyc_s1_smt-off_gomp,32.0000,gomp,T0loao,4096,208,168,0.9767
+epyc_s1_smt-off_gomp,32.0000,gomp,T0loao,8192,360,256,0.9416
 epyc_s1_smt-off_gomp,32.0000,gomp,T3,1024,80,84,0.9460
 epyc_s1_smt-off_gomp,32.0000,gomp,T3,2048,108,120,0.9600
+epyc_s1_smt-off_gomp,32.0000,gomp,T3,4096,208,180,0.9910
+epyc_s1_smt-off_gomp,32.0000,gomp,T3,8192,360,272,0.9626
 flow2-t1_s1_smt-off,192.0000,flow2,T0,1024,176,32,0.0202
 flow2-t1_s1_smt-off,192.0000,flow2,T0,2048,172,40,0.0142
 flow2-t1_s1_smt-off,192.0000,flow2,T0,4096,196,72,0.0302
