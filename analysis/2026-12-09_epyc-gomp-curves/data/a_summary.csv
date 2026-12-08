@@ -1,0 +1,9 @@
+size,config,nb_opt,gflops_opt,nb_5pct_lo,nb_5pct_hi,n_nb,ratio_median,ratio_min,ratio_max,nb_ratio_min,nb_ratio_max
+1024,epyc_s1_smt-off,96,94.8,64,104,121,,,,,
+1024,epyc_s1_smt-off_gomp,80,126.4,64,96,121,1.249,0.948,1.371,32.0,220.0
+2048,epyc_s1_smt-off,108,290.7,96,140,121,,,,,
+2048,epyc_s1_smt-off_gomp,108,331.7,96,152,121,1.131,0.953,1.198,32.0,280.0
+4096,epyc_s1_smt-off,168,566.6,144,228,121,,,,,
+4096,epyc_s1_smt-off_gomp,208,573.3,144,264,121,1.042,0.788,1.086,32.0,324.0
+8192,epyc_s1_smt-off,328,799.0,216,440,61,,,,,
+8192,epyc_s1_smt-off_gomp,360,808.3,264,488,61,0.999,0.776,1.058,32.0,512.0
