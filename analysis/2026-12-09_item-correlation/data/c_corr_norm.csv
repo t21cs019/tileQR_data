@@ -1,0 +1,1063 @@
+variant,group,item,feature,rho
+per_task,3 機種まとめて,T_ms,p,0.573
+per_task,3 機種まとめて,T_ms,size,-0.307
+per_task,3 機種まとめて,T_ms,nb,0.766
+per_task,3 機種まとめて,T_ms,ib,0.57
+per_task,3 機種まとめて,T_ms,ib_over_nb,-0.337
+per_task,3 機種まとめて,T_ms,N,-0.767
+per_task,3 機種まとめて,T_ms,tasks,-0.767
+per_task,3 機種まとめて,T_ms,tasks_per_p,-0.857
+per_task,3 機種まとめて,T_ms,D,-0.767
+per_task,3 機種まとめて,T_ms,par_per_p,-0.9
+per_task,3 機種まとめて,T_ms,W_per_p,-0.466
+per_task,3 機種まとめて,T_ms,mem_per_p,-0.526
+per_task,3 機種まとめて,T_ms,L3_per_core,-0.573
+per_task,3 機種まとめて,compute,p,0.063
+per_task,3 機種まとめて,compute,size,0.028
+per_task,3 機種まとめて,compute,nb,0.926
+per_task,3 機種まとめて,compute,ib,0.652
+per_task,3 機種まとめて,compute,ib_over_nb,-0.498
+per_task,3 機種まとめて,compute,N,-0.626
+per_task,3 機種まとめて,compute,tasks,-0.626
+per_task,3 機種まとめて,compute,tasks_per_p,-0.601
+per_task,3 機種まとめて,compute,D,-0.626
+per_task,3 機種まとめて,compute,par_per_p,-0.594
+per_task,3 機種まとめて,compute,W_per_p,0.004
+per_task,3 機種まとめて,compute,mem_per_p,0.006
+per_task,3 機種まとめて,compute,L3_per_core,-0.063
+per_task,3 機種まとめて,alloc,p,0.01
+per_task,3 機種まとめて,alloc,size,0.097
+per_task,3 機種まとめて,alloc,nb,-0.368
+per_task,3 機種まとめて,alloc,ib,-0.558
+per_task,3 機種まとめて,alloc,ib_over_nb,-0.303
+per_task,3 機種まとめて,alloc,N,0.355
+per_task,3 機種まとめて,alloc,tasks,0.355
+per_task,3 機種まとめて,alloc,tasks_per_p,0.366
+per_task,3 機種まとめて,alloc,D,0.355
+per_task,3 機種まとめて,alloc,par_per_p,0.363
+per_task,3 機種まとめて,alloc,W_per_p,0.08
+per_task,3 機種まとめて,alloc,mem_per_p,0.1
+per_task,3 機種まとめて,alloc,L3_per_core,-0.01
+per_task,3 機種まとめて,omp,p,0.582
+per_task,3 機種まとめて,omp,size,-0.42
+per_task,3 機種まとめて,omp,nb,0.66
+per_task,3 機種まとめて,omp,ib,0.478
+per_task,3 機種まとめて,omp,ib_over_nb,-0.268
+per_task,3 機種まとめて,omp,N,-0.777
+per_task,3 機種まとめて,omp,tasks,-0.777
+per_task,3 機種まとめて,omp,tasks_per_p,-0.869
+per_task,3 機種まとめて,omp,D,-0.777
+per_task,3 機種まとめて,omp,par_per_p,-0.906
+per_task,3 機種まとめて,omp,W_per_p,-0.577
+per_task,3 機種まとめて,omp,mem_per_p,-0.639
+per_task,3 機種まとめて,omp,L3_per_core,-0.582
+per_task,3 機種まとめて,lock,p,0.73
+per_task,3 機種まとめて,lock,size,-0.413
+per_task,3 機種まとめて,lock,nb,0.261
+per_task,3 機種まとめて,lock,ib,0.261
+per_task,3 機種まとめて,lock,ib_over_nb,0.02
+per_task,3 機種まとめて,lock,N,-0.522
+per_task,3 機種まとめて,lock,tasks,-0.522
+per_task,3 機種まとめて,lock,tasks_per_p,-0.643
+per_task,3 機種まとめて,lock,D,-0.522
+per_task,3 機種まとめて,lock,par_per_p,-0.678
+per_task,3 機種まとめて,lock,W_per_p,-0.591
+per_task,3 機種まとめて,lock,mem_per_p,-0.591
+per_task,3 機種まとめて,lock,L3_per_core,-0.73
+per_task,3 機種まとめて,tb,p,0.416
+per_task,3 機種まとめて,tb,size,-0.453
+per_task,3 機種まとめて,tb,nb,0.746
+per_task,3 機種まとめて,tb,ib,0.514
+per_task,3 機種まとめて,tb,ib_over_nb,-0.365
+per_task,3 機種まとめて,tb,N,-0.878
+per_task,3 機種まとめて,tb,tasks,-0.878
+per_task,3 機種まとめて,tb,tasks_per_p,-0.919
+per_task,3 機種まとめて,tb,D,-0.878
+per_task,3 機種まとめて,tb,par_per_p,-0.925
+per_task,3 機種まとめて,tb,W_per_p,-0.551
+per_task,3 機種まとめて,tb,mem_per_p,-0.551
+per_task,3 機種まとめて,tb,L3_per_core,-0.416
+per_task,3 機種まとめて,b,p,0.357
+per_task,3 機種まとめて,b,size,-0.615
+per_task,3 機種まとめて,b,nb,0.69
+per_task,3 機種まとめて,b,ib,0.438
+per_task,3 機種まとめて,b,ib_over_nb,-0.385
+per_task,3 機種まとめて,b,N,-0.963
+per_task,3 機種まとめて,b,tasks,-0.963
+per_task,3 機種まとめて,b,tasks_per_p,-0.994
+per_task,3 機種まとめて,b,D,-0.963
+per_task,3 機種まとめて,b,par_per_p,-0.995
+per_task,3 機種まとめて,b,W_per_p,-0.692
+per_task,3 機種まとめて,b,mem_per_p,-0.692
+per_task,3 機種まとめて,b,L3_per_core,-0.357
+per_task,3 機種まとめて,other,p,0.392
+per_task,3 機種まとめて,other,size,-0.401
+per_task,3 機種まとめて,other,nb,0.825
+per_task,3 機種まとめて,other,ib,0.607
+per_task,3 機種まとめて,other,ib_over_nb,-0.361
+per_task,3 機種まとめて,other,N,-0.874
+per_task,3 機種まとめて,other,tasks,-0.874
+per_task,3 機種まとめて,other,tasks_per_p,-0.935
+per_task,3 機種まとめて,other,D,-0.874
+per_task,3 機種まとめて,other,par_per_p,-0.949
+per_task,3 機種まとめて,other,W_per_p,-0.501
+per_task,3 機種まとめて,other,mem_per_p,-0.542
+per_task,3 機種まとめて,other,L3_per_core,-0.392
+per_task,3 機種まとめて,offcpu,p,0.591
+per_task,3 機種まとめて,offcpu,size,-0.457
+per_task,3 機種まとめて,offcpu,nb,0.694
+per_task,3 機種まとめて,offcpu,ib,0.48
+per_task,3 機種まとめて,offcpu,ib_over_nb,-0.336
+per_task,3 機種まとめて,offcpu,N,-0.826
+per_task,3 機種まとめて,offcpu,tasks,-0.826
+per_task,3 機種まとめて,offcpu,tasks_per_p,-0.916
+per_task,3 機種まとめて,offcpu,D,-0.826
+per_task,3 機種まとめて,offcpu,par_per_p,-0.961
+per_task,3 機種まとめて,offcpu,W_per_p,-0.615
+per_task,3 機種まとめて,offcpu,mem_per_p,-0.67
+per_task,3 機種まとめて,offcpu,L3_per_core,-0.591
+per_task,EPYC 7543,T_ms,size,-0.292
+per_task,EPYC 7543,T_ms,nb,0.942
+per_task,EPYC 7543,T_ms,ib,0.655
+per_task,EPYC 7543,T_ms,ib_over_nb,-0.531
+per_task,EPYC 7543,T_ms,N,-0.883
+per_task,EPYC 7543,T_ms,tasks,-0.883
+per_task,EPYC 7543,T_ms,tasks_per_p,-0.883
+per_task,EPYC 7543,T_ms,D,-0.883
+per_task,EPYC 7543,T_ms,par_per_p,-0.883
+per_task,EPYC 7543,T_ms,W_per_p,-0.292
+per_task,EPYC 7543,T_ms,mem_per_p,-0.292
+per_task,EPYC 7543,compute,size,-0.061
+per_task,EPYC 7543,compute,nb,0.98
+per_task,EPYC 7543,compute,ib,0.758
+per_task,EPYC 7543,compute,ib_over_nb,-0.442
+per_task,EPYC 7543,compute,N,-0.744
+per_task,EPYC 7543,compute,tasks,-0.744
+per_task,EPYC 7543,compute,tasks_per_p,-0.744
+per_task,EPYC 7543,compute,D,-0.744
+per_task,EPYC 7543,compute,par_per_p,-0.744
+per_task,EPYC 7543,compute,W_per_p,-0.061
+per_task,EPYC 7543,compute,mem_per_p,-0.061
+per_task,EPYC 7543,alloc,size,-0.151
+per_task,EPYC 7543,alloc,nb,-0.762
+per_task,EPYC 7543,alloc,ib,-0.875
+per_task,EPYC 7543,alloc,ib_over_nb,-0.146
+per_task,EPYC 7543,alloc,N,0.44
+per_task,EPYC 7543,alloc,tasks,0.44
+per_task,EPYC 7543,alloc,tasks_per_p,0.44
+per_task,EPYC 7543,alloc,D,0.44
+per_task,EPYC 7543,alloc,par_per_p,0.44
+per_task,EPYC 7543,alloc,W_per_p,-0.151
+per_task,EPYC 7543,alloc,mem_per_p,-0.151
+per_task,EPYC 7543,omp,size,-0.538
+per_task,EPYC 7543,omp,nb,0.752
+per_task,EPYC 7543,omp,ib,0.493
+per_task,EPYC 7543,omp,ib_over_nb,-0.374
+per_task,EPYC 7543,omp,N,-0.932
+per_task,EPYC 7543,omp,tasks,-0.932
+per_task,EPYC 7543,omp,tasks_per_p,-0.932
+per_task,EPYC 7543,omp,D,-0.932
+per_task,EPYC 7543,omp,par_per_p,-0.932
+per_task,EPYC 7543,omp,W_per_p,-0.538
+per_task,EPYC 7543,omp,mem_per_p,-0.538
+per_task,EPYC 7543,other,size,-0.354
+per_task,EPYC 7543,other,nb,0.929
+per_task,EPYC 7543,other,ib,0.692
+per_task,EPYC 7543,other,ib_over_nb,-0.437
+per_task,EPYC 7543,other,N,-0.909
+per_task,EPYC 7543,other,tasks,-0.909
+per_task,EPYC 7543,other,tasks_per_p,-0.909
+per_task,EPYC 7543,other,D,-0.909
+per_task,EPYC 7543,other,par_per_p,-0.909
+per_task,EPYC 7543,other,W_per_p,-0.354
+per_task,EPYC 7543,other,mem_per_p,-0.354
+per_task,EPYC 7543,offcpu,size,-0.491
+per_task,EPYC 7543,offcpu,nb,0.844
+per_task,EPYC 7543,offcpu,ib,0.581
+per_task,EPYC 7543,offcpu,ib_over_nb,-0.455
+per_task,EPYC 7543,offcpu,N,-0.961
+per_task,EPYC 7543,offcpu,tasks,-0.961
+per_task,EPYC 7543,offcpu,tasks_per_p,-0.961
+per_task,EPYC 7543,offcpu,D,-0.961
+per_task,EPYC 7543,offcpu,par_per_p,-0.961
+per_task,EPYC 7543,offcpu,W_per_p,-0.491
+per_task,EPYC 7543,offcpu,mem_per_p,-0.491
+per_task,AOBA,T_ms,size,-0.462
+per_task,AOBA,T_ms,nb,0.858
+per_task,AOBA,T_ms,ib,0.613
+per_task,AOBA,T_ms,ib_over_nb,-0.547
+per_task,AOBA,T_ms,N,-0.948
+per_task,AOBA,T_ms,tasks,-0.948
+per_task,AOBA,T_ms,tasks_per_p,-0.948
+per_task,AOBA,T_ms,D,-0.948
+per_task,AOBA,T_ms,par_per_p,-0.948
+per_task,AOBA,T_ms,W_per_p,-0.462
+per_task,AOBA,T_ms,mem_per_p,-0.462
+per_task,AOBA,compute,size,0.09
+per_task,AOBA,compute,nb,0.98
+per_task,AOBA,compute,ib,0.792
+per_task,AOBA,compute,ib_over_nb,-0.459
+per_task,AOBA,compute,N,-0.629
+per_task,AOBA,compute,tasks,-0.629
+per_task,AOBA,compute,tasks_per_p,-0.629
+per_task,AOBA,compute,D,-0.629
+per_task,AOBA,compute,par_per_p,-0.629
+per_task,AOBA,compute,W_per_p,0.09
+per_task,AOBA,compute,mem_per_p,0.09
+per_task,AOBA,alloc,size,0.387
+per_task,AOBA,alloc,nb,-0.449
+per_task,AOBA,alloc,ib,-0.488
+per_task,AOBA,alloc,ib_over_nb,-0.103
+per_task,AOBA,alloc,N,0.614
+per_task,AOBA,alloc,tasks,0.614
+per_task,AOBA,alloc,tasks_per_p,0.614
+per_task,AOBA,alloc,D,0.614
+per_task,AOBA,alloc,par_per_p,0.614
+per_task,AOBA,alloc,W_per_p,0.387
+per_task,AOBA,alloc,mem_per_p,0.387
+per_task,AOBA,omp,size,-0.59
+per_task,AOBA,omp,nb,0.716
+per_task,AOBA,omp,ib,0.505
+per_task,AOBA,omp,ib_over_nb,-0.389
+per_task,AOBA,omp,N,-0.943
+per_task,AOBA,omp,tasks,-0.943
+per_task,AOBA,omp,tasks_per_p,-0.943
+per_task,AOBA,omp,D,-0.943
+per_task,AOBA,omp,par_per_p,-0.943
+per_task,AOBA,omp,W_per_p,-0.59
+per_task,AOBA,omp,mem_per_p,-0.59
+per_task,AOBA,lock,size,-0.783
+per_task,AOBA,lock,nb,0.215
+per_task,AOBA,lock,ib,0.106
+per_task,AOBA,lock,ib_over_nb,-0.172
+per_task,AOBA,lock,N,-0.729
+per_task,AOBA,lock,tasks,-0.729
+per_task,AOBA,lock,tasks_per_p,-0.729
+per_task,AOBA,lock,D,-0.729
+per_task,AOBA,lock,par_per_p,-0.729
+per_task,AOBA,lock,W_per_p,-0.783
+per_task,AOBA,lock,mem_per_p,-0.783
+per_task,AOBA,tb,size,-0.561
+per_task,AOBA,tb,nb,0.79
+per_task,AOBA,tb,ib,0.584
+per_task,AOBA,tb,ib_over_nb,-0.416
+per_task,AOBA,tb,N,-0.967
+per_task,AOBA,tb,tasks,-0.967
+per_task,AOBA,tb,tasks_per_p,-0.967
+per_task,AOBA,tb,D,-0.967
+per_task,AOBA,tb,par_per_p,-0.967
+per_task,AOBA,tb,W_per_p,-0.561
+per_task,AOBA,tb,mem_per_p,-0.561
+per_task,AOBA,b,size,-0.651
+per_task,AOBA,b,nb,0.73
+per_task,AOBA,b,ib,0.509
+per_task,AOBA,b,ib_over_nb,-0.464
+per_task,AOBA,b,N,-0.991
+per_task,AOBA,b,tasks,-0.991
+per_task,AOBA,b,tasks_per_p,-0.991
+per_task,AOBA,b,D,-0.991
+per_task,AOBA,b,par_per_p,-0.991
+per_task,AOBA,b,W_per_p,-0.651
+per_task,AOBA,b,mem_per_p,-0.651
+per_task,AOBA,other,size,-0.524
+per_task,AOBA,other,nb,0.828
+per_task,AOBA,other,ib,0.613
+per_task,AOBA,other,ib_over_nb,-0.486
+per_task,AOBA,other,N,-0.971
+per_task,AOBA,other,tasks,-0.971
+per_task,AOBA,other,tasks_per_p,-0.971
+per_task,AOBA,other,D,-0.971
+per_task,AOBA,other,par_per_p,-0.971
+per_task,AOBA,other,W_per_p,-0.524
+per_task,AOBA,other,mem_per_p,-0.524
+per_task,AOBA,offcpu,size,-0.608
+per_task,AOBA,offcpu,nb,0.768
+per_task,AOBA,offcpu,ib,0.532
+per_task,AOBA,offcpu,ib_over_nb,-0.5
+per_task,AOBA,offcpu,N,-0.991
+per_task,AOBA,offcpu,tasks,-0.991
+per_task,AOBA,offcpu,tasks_per_p,-0.991
+per_task,AOBA,offcpu,D,-0.991
+per_task,AOBA,offcpu,par_per_p,-0.991
+per_task,AOBA,offcpu,W_per_p,-0.608
+per_task,AOBA,offcpu,mem_per_p,-0.608
+per_task,不老・弐,T_ms,size,-0.801
+per_task,不老・弐,T_ms,nb,0.369
+per_task,不老・弐,T_ms,ib,0.092
+per_task,不老・弐,T_ms,ib_over_nb,-0.382
+per_task,不老・弐,T_ms,N,-0.888
+per_task,不老・弐,T_ms,tasks,-0.888
+per_task,不老・弐,T_ms,tasks_per_p,-0.888
+per_task,不老・弐,T_ms,D,-0.888
+per_task,不老・弐,T_ms,par_per_p,-0.888
+per_task,不老・弐,T_ms,W_per_p,-0.801
+per_task,不老・弐,T_ms,mem_per_p,-0.801
+per_task,不老・弐,compute,size,0.035
+per_task,不老・弐,compute,nb,0.985
+per_task,不老・弐,compute,ib,0.245
+per_task,不老・弐,compute,ib_over_nb,-0.702
+per_task,不老・弐,compute,N,-0.505
+per_task,不老・弐,compute,tasks,-0.505
+per_task,不老・弐,compute,tasks_per_p,-0.505
+per_task,不老・弐,compute,D,-0.505
+per_task,不老・弐,compute,par_per_p,-0.505
+per_task,不老・弐,compute,W_per_p,0.035
+per_task,不老・弐,compute,mem_per_p,0.035
+per_task,不老・弐,alloc,size,-0.104
+per_task,不老・弐,alloc,nb,0.911
+per_task,不老・弐,alloc,ib,0.031
+per_task,不老・弐,alloc,ib_over_nb,-0.819
+per_task,不老・弐,alloc,N,-0.584
+per_task,不老・弐,alloc,tasks,-0.584
+per_task,不老・弐,alloc,tasks_per_p,-0.584
+per_task,不老・弐,alloc,D,-0.584
+per_task,不老・弐,alloc,par_per_p,-0.584
+per_task,不老・弐,alloc,W_per_p,-0.104
+per_task,不老・弐,alloc,mem_per_p,-0.104
+per_task,不老・弐,omp,size,-0.592
+per_task,不老・弐,omp,nb,0.443
+per_task,不老・弐,omp,ib,0.257
+per_task,不老・弐,omp,ib_over_nb,-0.326
+per_task,不老・弐,omp,N,-0.76
+per_task,不老・弐,omp,tasks,-0.76
+per_task,不老・弐,omp,tasks_per_p,-0.76
+per_task,不老・弐,omp,D,-0.76
+per_task,不老・弐,omp,par_per_p,-0.76
+per_task,不老・弐,omp,W_per_p,-0.592
+per_task,不老・弐,omp,mem_per_p,-0.592
+per_task,不老・弐,lock,size,-0.26
+per_task,不老・弐,lock,nb,-0.517
+per_task,不老・弐,lock,ib,-0.228
+per_task,不老・弐,lock,ib_over_nb,0.23
+per_task,不老・弐,lock,N,0.033
+per_task,不老・弐,lock,tasks,0.033
+per_task,不老・弐,lock,tasks_per_p,0.033
+per_task,不老・弐,lock,D,0.033
+per_task,不老・弐,lock,par_per_p,0.033
+per_task,不老・弐,lock,W_per_p,-0.26
+per_task,不老・弐,lock,mem_per_p,-0.26
+per_task,不老・弐,tb,size,-0.52
+per_task,不老・弐,tb,nb,0.585
+per_task,不老・弐,tb,ib,-0.354
+per_task,不老・弐,tb,ib_over_nb,-0.766
+per_task,不老・弐,tb,N,-0.837
+per_task,不老・弐,tb,tasks,-0.837
+per_task,不老・弐,tb,tasks_per_p,-0.837
+per_task,不老・弐,tb,D,-0.837
+per_task,不老・弐,tb,par_per_p,-0.837
+per_task,不老・弐,tb,W_per_p,-0.52
+per_task,不老・弐,tb,mem_per_p,-0.52
+per_task,不老・弐,b,size,-0.779
+per_task,不老・弐,b,nb,0.466
+per_task,不老・弐,b,ib,-0.228
+per_task,不老・弐,b,ib_over_nb,-0.604
+per_task,不老・弐,b,N,-0.996
+per_task,不老・弐,b,tasks,-0.996
+per_task,不老・弐,b,tasks_per_p,-0.996
+per_task,不老・弐,b,D,-0.996
+per_task,不老・弐,b,par_per_p,-0.996
+per_task,不老・弐,b,W_per_p,-0.779
+per_task,不老・弐,b,mem_per_p,-0.779
+per_task,不老・弐,other,size,-0.801
+per_task,不老・弐,other,nb,0.591
+per_task,不老・弐,other,ib,0.11
+per_task,不老・弐,other,ib_over_nb,-0.542
+per_task,不老・弐,other,N,-0.997
+per_task,不老・弐,other,tasks,-0.997
+per_task,不老・弐,other,tasks_per_p,-0.997
+per_task,不老・弐,other,D,-0.997
+per_task,不老・弐,other,par_per_p,-0.997
+per_task,不老・弐,other,W_per_p,-0.801
+per_task,不老・弐,other,mem_per_p,-0.801
+per_task,不老・弐,offcpu,size,-0.87
+per_task,不老・弐,offcpu,nb,0.492
+per_task,不老・弐,offcpu,ib,0.073
+per_task,不老・弐,offcpu,ib_over_nb,-0.468
+per_task,不老・弐,offcpu,N,-0.997
+per_task,不老・弐,offcpu,tasks,-0.997
+per_task,不老・弐,offcpu,tasks_per_p,-0.997
+per_task,不老・弐,offcpu,D,-0.997
+per_task,不老・弐,offcpu,par_per_p,-0.997
+per_task,不老・弐,offcpu,W_per_p,-0.87
+per_task,不老・弐,offcpu,mem_per_p,-0.87
+per_flop,3 機種まとめて,T_ms,p,0.536
+per_flop,3 機種まとめて,T_ms,size,-0.558
+per_flop,3 機種まとめて,T_ms,nb,-0.313
+per_flop,3 機種まとめて,T_ms,ib,-0.347
+per_flop,3 機種まとめて,T_ms,ib_over_nb,0.041
+per_flop,3 機種まとめて,T_ms,N,-0.159
+per_flop,3 機種まとめて,T_ms,tasks,-0.159
+per_flop,3 機種まとめて,T_ms,tasks_per_p,-0.249
+per_flop,3 機種まとめて,T_ms,D,-0.159
+per_flop,3 機種まとめて,T_ms,par_per_p,-0.286
+per_flop,3 機種まとめて,T_ms,W_per_p,-0.692
+per_flop,3 機種まとめて,T_ms,mem_per_p,-0.732
+per_flop,3 機種まとめて,T_ms,L3_per_core,-0.536
+per_flop,3 機種まとめて,compute,p,-0.123
+per_flop,3 機種まとめて,compute,size,-0.064
+per_flop,3 機種まとめて,compute,nb,-0.733
+per_flop,3 機種まとめて,compute,ib,-0.705
+per_flop,3 機種まとめて,compute,ib_over_nb,0.077
+per_flop,3 機種まとめて,compute,N,0.475
+per_flop,3 機種まとめて,compute,tasks,0.475
+per_flop,3 機種まとめて,compute,tasks_per_p,0.527
+per_flop,3 機種まとめて,compute,D,0.475
+per_flop,3 機種まとめて,compute,par_per_p,0.528
+per_flop,3 機種まとめて,compute,W_per_p,-0.026
+per_flop,3 機種まとめて,compute,mem_per_p,0.027
+per_flop,3 機種まとめて,compute,L3_per_core,0.123
+per_flop,3 機種まとめて,alloc,p,-0.138
+per_flop,3 機種まとめて,alloc,size,-0.01
+per_flop,3 機種まとめて,alloc,nb,-0.914
+per_flop,3 機種まとめて,alloc,ib,-0.838
+per_flop,3 機種まとめて,alloc,ib_over_nb,0.18
+per_flop,3 機種まとめて,alloc,N,0.632
+per_flop,3 機種まとめて,alloc,tasks,0.632
+per_flop,3 機種まとめて,alloc,tasks_per_p,0.651
+per_flop,3 機種まとめて,alloc,D,0.632
+per_flop,3 機種まとめて,alloc,par_per_p,0.654
+per_flop,3 機種まとめて,alloc,W_per_p,0.031
+per_flop,3 機種まとめて,alloc,mem_per_p,0.066
+per_flop,3 機種まとめて,alloc,L3_per_core,0.138
+per_flop,3 機種まとめて,omp,p,0.56
+per_flop,3 機種まとめて,omp,size,-0.605
+per_flop,3 機種まとめて,omp,nb,-0.094
+per_flop,3 機種まとめて,omp,ib,-0.152
+per_flop,3 機種まとめて,omp,ib_over_nb,0.021
+per_flop,3 機種まとめて,omp,N,-0.356
+per_flop,3 機種まとめて,omp,tasks,-0.356
+per_flop,3 機種まとめて,omp,tasks_per_p,-0.449
+per_flop,3 機種まとめて,omp,D,-0.356
+per_flop,3 機種まとめて,omp,par_per_p,-0.485
+per_flop,3 機種まとめて,omp,W_per_p,-0.743
+per_flop,3 機種まとめて,omp,mem_per_p,-0.794
+per_flop,3 機種まとめて,omp,L3_per_core,-0.56
+per_flop,3 機種まとめて,lock,p,0.579
+per_flop,3 機種まとめて,lock,size,-0.294
+per_flop,3 機種まとめて,lock,nb,-0.544
+per_flop,3 機種まとめて,lock,ib,-0.355
+per_flop,3 機種まとめて,lock,ib_over_nb,0.371
+per_flop,3 機種まとめて,lock,N,0.148
+per_flop,3 機種まとめて,lock,tasks,0.148
+per_flop,3 機種まとめて,lock,tasks_per_p,0.03
+per_flop,3 機種まとめて,lock,D,0.148
+per_flop,3 機種まとめて,lock,par_per_p,-0.011
+per_flop,3 機種まとめて,lock,W_per_p,-0.429
+per_flop,3 機種まとめて,lock,mem_per_p,-0.429
+per_flop,3 機種まとめて,lock,L3_per_core,-0.579
+per_flop,3 機種まとめて,tb,p,0.368
+per_flop,3 機種まとめて,tb,size,-0.757
+per_flop,3 機種まとめて,tb,nb,0.032
+per_flop,3 機種まとめて,tb,ib,0.001
+per_flop,3 機種まとめて,tb,ib_over_nb,0.017
+per_flop,3 機種まとめて,tb,N,-0.601
+per_flop,3 機種まとめて,tb,tasks,-0.601
+per_flop,3 機種まとめて,tb,tasks_per_p,-0.632
+per_flop,3 機種まとめて,tb,D,-0.601
+per_flop,3 機種まとめて,tb,par_per_p,-0.65
+per_flop,3 機種まとめて,tb,W_per_p,-0.828
+per_flop,3 機種まとめて,tb,mem_per_p,-0.828
+per_flop,3 機種まとめて,tb,L3_per_core,-0.368
+per_flop,3 機種まとめて,b,p,0.189
+per_flop,3 機種まとめて,b,size,-0.938
+per_flop,3 機種まとめて,b,nb,0.018
+per_flop,3 機種まとめて,b,ib,-0.077
+per_flop,3 機種まとめて,b,ib_over_nb,-0.086
+per_flop,3 機種まとめて,b,N,-0.715
+per_flop,3 機種まとめて,b,tasks,-0.715
+per_flop,3 機種まとめて,b,tasks_per_p,-0.708
+per_flop,3 機種まとめて,b,D,-0.715
+per_flop,3 機種まとめて,b,par_per_p,-0.713
+per_flop,3 機種まとめて,b,W_per_p,-0.973
+per_flop,3 機種まとめて,b,mem_per_p,-0.973
+per_flop,3 機種まとめて,b,L3_per_core,-0.189
+per_flop,3 機種まとめて,other,p,0.456
+per_flop,3 機種まとめて,other,size,-0.77
+per_flop,3 機種まとめて,other,nb,0.069
+per_flop,3 機種まとめて,other,ib,-0.056
+per_flop,3 機種まとめて,other,ib_over_nb,-0.147
+per_flop,3 機種まとめて,other,N,-0.584
+per_flop,3 機種まとめて,other,tasks,-0.584
+per_flop,3 機種まとめて,other,tasks_per_p,-0.661
+per_flop,3 機種まとめて,other,D,-0.584
+per_flop,3 機種まとめて,other,par_per_p,-0.678
+per_flop,3 機種まとめて,other,W_per_p,-0.871
+per_flop,3 機種まとめて,other,mem_per_p,-0.918
+per_flop,3 機種まとめて,other,L3_per_core,-0.456
+per_flop,3 機種まとめて,offcpu,p,0.713
+per_flop,3 機種まとめて,offcpu,size,-0.628
+per_flop,3 機種まとめて,offcpu,nb,-0.055
+per_flop,3 機種まとめて,offcpu,ib,-0.156
+per_flop,3 機種まとめて,offcpu,ib_over_nb,-0.092
+per_flop,3 機種まとめて,offcpu,N,-0.397
+per_flop,3 機種まとめて,offcpu,tasks,-0.397
+per_flop,3 機種まとめて,offcpu,tasks_per_p,-0.512
+per_flop,3 機種まとめて,offcpu,D,-0.397
+per_flop,3 機種まとめて,offcpu,par_per_p,-0.576
+per_flop,3 機種まとめて,offcpu,W_per_p,-0.815
+per_flop,3 機種まとめて,offcpu,mem_per_p,-0.878
+per_flop,3 機種まとめて,offcpu,L3_per_core,-0.713
+per_flop,EPYC 7543,T_ms,size,-0.599
+per_flop,EPYC 7543,T_ms,nb,-0.52
+per_flop,EPYC 7543,T_ms,ib,-0.69
+per_flop,EPYC 7543,T_ms,ib_over_nb,-0.174
+per_flop,EPYC 7543,T_ms,N,-0.017
+per_flop,EPYC 7543,T_ms,tasks,-0.017
+per_flop,EPYC 7543,T_ms,tasks_per_p,-0.017
+per_flop,EPYC 7543,T_ms,D,-0.017
+per_flop,EPYC 7543,T_ms,par_per_p,-0.017
+per_flop,EPYC 7543,T_ms,W_per_p,-0.599
+per_flop,EPYC 7543,T_ms,mem_per_p,-0.599
+per_flop,EPYC 7543,compute,size,-0.241
+per_flop,EPYC 7543,compute,nb,-0.923
+per_flop,EPYC 7543,compute,ib,-0.822
+per_flop,EPYC 7543,compute,ib_over_nb,0.195
+per_flop,EPYC 7543,compute,N,0.475
+per_flop,EPYC 7543,compute,tasks,0.475
+per_flop,EPYC 7543,compute,tasks_per_p,0.475
+per_flop,EPYC 7543,compute,D,0.475
+per_flop,EPYC 7543,compute,par_per_p,0.475
+per_flop,EPYC 7543,compute,W_per_p,-0.241
+per_flop,EPYC 7543,compute,mem_per_p,-0.241
+per_flop,EPYC 7543,alloc,size,-0.085
+per_flop,EPYC 7543,alloc,nb,-0.978
+per_flop,EPYC 7543,alloc,ib,-0.877
+per_flop,EPYC 7543,alloc,ib_over_nb,0.216
+per_flop,EPYC 7543,alloc,N,0.638
+per_flop,EPYC 7543,alloc,tasks,0.638
+per_flop,EPYC 7543,alloc,tasks_per_p,0.638
+per_flop,EPYC 7543,alloc,D,0.638
+per_flop,EPYC 7543,alloc,par_per_p,0.638
+per_flop,EPYC 7543,alloc,W_per_p,-0.085
+per_flop,EPYC 7543,alloc,mem_per_p,-0.085
+per_flop,EPYC 7543,omp,size,-0.75
+per_flop,EPYC 7543,omp,nb,-0.172
+per_flop,EPYC 7543,omp,ib,-0.38
+per_flop,EPYC 7543,omp,ib_over_nb,-0.174
+per_flop,EPYC 7543,omp,N,-0.386
+per_flop,EPYC 7543,omp,tasks,-0.386
+per_flop,EPYC 7543,omp,tasks_per_p,-0.386
+per_flop,EPYC 7543,omp,D,-0.386
+per_flop,EPYC 7543,omp,par_per_p,-0.386
+per_flop,EPYC 7543,omp,W_per_p,-0.75
+per_flop,EPYC 7543,omp,mem_per_p,-0.75
+per_flop,EPYC 7543,other,size,-0.934
+per_flop,EPYC 7543,other,nb,0.0
+per_flop,EPYC 7543,other,ib,-0.176
+per_flop,EPYC 7543,other,ib_over_nb,-0.258
+per_flop,EPYC 7543,other,N,-0.627
+per_flop,EPYC 7543,other,tasks,-0.627
+per_flop,EPYC 7543,other,tasks_per_p,-0.627
+per_flop,EPYC 7543,other,D,-0.627
+per_flop,EPYC 7543,other,par_per_p,-0.627
+per_flop,EPYC 7543,other,W_per_p,-0.934
+per_flop,EPYC 7543,other,mem_per_p,-0.934
+per_flop,EPYC 7543,offcpu,size,-0.901
+per_flop,EPYC 7543,offcpu,nb,-0.34
+per_flop,EPYC 7543,offcpu,ib,-0.451
+per_flop,EPYC 7543,offcpu,ib_over_nb,-0.13
+per_flop,EPYC 7543,offcpu,N,-0.381
+per_flop,EPYC 7543,offcpu,tasks,-0.381
+per_flop,EPYC 7543,offcpu,tasks_per_p,-0.381
+per_flop,EPYC 7543,offcpu,D,-0.381
+per_flop,EPYC 7543,offcpu,par_per_p,-0.381
+per_flop,EPYC 7543,offcpu,W_per_p,-0.901
+per_flop,EPYC 7543,offcpu,mem_per_p,-0.901
+per_flop,AOBA,T_ms,size,-0.627
+per_flop,AOBA,T_ms,nb,-0.547
+per_flop,AOBA,T_ms,ib,-0.601
+per_flop,AOBA,T_ms,ib_over_nb,-0.011
+per_flop,AOBA,T_ms,N,-0.017
+per_flop,AOBA,T_ms,tasks,-0.017
+per_flop,AOBA,T_ms,tasks_per_p,-0.017
+per_flop,AOBA,T_ms,D,-0.017
+per_flop,AOBA,T_ms,par_per_p,-0.017
+per_flop,AOBA,T_ms,W_per_p,-0.627
+per_flop,AOBA,T_ms,mem_per_p,-0.627
+per_flop,AOBA,compute,size,0.014
+per_flop,AOBA,compute,nb,-0.961
+per_flop,AOBA,compute,ib,-0.831
+per_flop,AOBA,compute,ib_over_nb,0.316
+per_flop,AOBA,compute,N,0.703
+per_flop,AOBA,compute,tasks,0.703
+per_flop,AOBA,compute,tasks_per_p,0.703
+per_flop,AOBA,compute,D,0.703
+per_flop,AOBA,compute,par_per_p,0.703
+per_flop,AOBA,compute,W_per_p,0.014
+per_flop,AOBA,compute,mem_per_p,0.014
+per_flop,AOBA,alloc,size,0.118
+per_flop,AOBA,alloc,nb,-0.967
+per_flop,AOBA,alloc,ib,-0.84
+per_flop,AOBA,alloc,ib_over_nb,0.316
+per_flop,AOBA,alloc,N,0.774
+per_flop,AOBA,alloc,tasks,0.774
+per_flop,AOBA,alloc,tasks_per_p,0.774
+per_flop,AOBA,alloc,D,0.774
+per_flop,AOBA,alloc,par_per_p,0.774
+per_flop,AOBA,alloc,W_per_p,0.118
+per_flop,AOBA,alloc,mem_per_p,0.118
+per_flop,AOBA,omp,size,-0.745
+per_flop,AOBA,omp,nb,-0.234
+per_flop,AOBA,omp,ib,-0.326
+per_flop,AOBA,omp,ib_over_nb,-0.054
+per_flop,AOBA,omp,N,-0.334
+per_flop,AOBA,omp,tasks,-0.334
+per_flop,AOBA,omp,tasks_per_p,-0.334
+per_flop,AOBA,omp,D,-0.334
+per_flop,AOBA,omp,par_per_p,-0.334
+per_flop,AOBA,omp,W_per_p,-0.745
+per_flop,AOBA,omp,mem_per_p,-0.745
+per_flop,AOBA,lock,size,-0.439
+per_flop,AOBA,lock,nb,-0.833
+per_flop,AOBA,lock,ib,-0.762
+per_flop,AOBA,lock,ib_over_nb,0.263
+per_flop,AOBA,lock,N,0.276
+per_flop,AOBA,lock,tasks,0.276
+per_flop,AOBA,lock,tasks_per_p,0.276
+per_flop,AOBA,lock,D,0.276
+per_flop,AOBA,lock,par_per_p,0.276
+per_flop,AOBA,lock,W_per_p,-0.439
+per_flop,AOBA,lock,mem_per_p,-0.439
+per_flop,AOBA,tb,size,-0.896
+per_flop,AOBA,tb,nb,0.093
+per_flop,AOBA,tb,ib,-0.074
+per_flop,AOBA,tb,ib_over_nb,-0.224
+per_flop,AOBA,tb,N,-0.688
+per_flop,AOBA,tb,tasks,-0.688
+per_flop,AOBA,tb,tasks_per_p,-0.688
+per_flop,AOBA,tb,D,-0.688
+per_flop,AOBA,tb,par_per_p,-0.688
+per_flop,AOBA,tb,W_per_p,-0.896
+per_flop,AOBA,tb,mem_per_p,-0.896
+per_flop,AOBA,b,size,-0.943
+per_flop,AOBA,b,nb,0.025
+per_flop,AOBA,b,ib,-0.105
+per_flop,AOBA,b,ib_over_nb,-0.215
+per_flop,AOBA,b,N,-0.674
+per_flop,AOBA,b,tasks,-0.674
+per_flop,AOBA,b,tasks_per_p,-0.674
+per_flop,AOBA,b,D,-0.674
+per_flop,AOBA,b,par_per_p,-0.674
+per_flop,AOBA,b,W_per_p,-0.943
+per_flop,AOBA,b,mem_per_p,-0.943
+per_flop,AOBA,other,size,-0.943
+per_flop,AOBA,other,nb,-0.112
+per_flop,AOBA,other,ib,-0.272
+per_flop,AOBA,other,ib_over_nb,-0.253
+per_flop,AOBA,other,N,-0.561
+per_flop,AOBA,other,tasks,-0.561
+per_flop,AOBA,other,tasks_per_p,-0.561
+per_flop,AOBA,other,D,-0.561
+per_flop,AOBA,other,par_per_p,-0.561
+per_flop,AOBA,other,W_per_p,-0.943
+per_flop,AOBA,other,mem_per_p,-0.943
+per_flop,AOBA,offcpu,size,-0.943
+per_flop,AOBA,offcpu,nb,-0.289
+per_flop,AOBA,offcpu,ib,-0.416
+per_flop,AOBA,offcpu,ib_over_nb,-0.166
+per_flop,AOBA,offcpu,N,-0.435
+per_flop,AOBA,offcpu,tasks,-0.435
+per_flop,AOBA,offcpu,tasks_per_p,-0.435
+per_flop,AOBA,offcpu,D,-0.435
+per_flop,AOBA,offcpu,par_per_p,-0.435
+per_flop,AOBA,offcpu,W_per_p,-0.943
+per_flop,AOBA,offcpu,mem_per_p,-0.943
+per_flop,不老・弐,T_ms,size,-0.801
+per_flop,不老・弐,T_ms,nb,-0.419
+per_flop,不老・弐,T_ms,ib,-0.098
+per_flop,不老・弐,T_ms,ib_over_nb,0.252
+per_flop,不老・弐,T_ms,N,-0.444
+per_flop,不老・弐,T_ms,tasks,-0.444
+per_flop,不老・弐,T_ms,tasks_per_p,-0.444
+per_flop,不老・弐,T_ms,D,-0.444
+per_flop,不老・弐,T_ms,par_per_p,-0.444
+per_flop,不老・弐,T_ms,W_per_p,-0.801
+per_flop,不老・弐,T_ms,mem_per_p,-0.801
+per_flop,不老・弐,compute,size,-0.104
+per_flop,不老・弐,compute,nb,-0.098
+per_flop,不老・弐,compute,ib,-0.128
+per_flop,不老・弐,compute,ib_over_nb,-0.037
+per_flop,不老・弐,compute,N,-0.018
+per_flop,不老・弐,compute,tasks,-0.018
+per_flop,不老・弐,compute,tasks_per_p,-0.018
+per_flop,不老・弐,compute,D,-0.018
+per_flop,不老・弐,compute,par_per_p,-0.018
+per_flop,不老・弐,compute,W_per_p,-0.104
+per_flop,不老・弐,compute,mem_per_p,-0.104
+per_flop,不老・弐,alloc,size,-0.313
+per_flop,不老・弐,alloc,nb,-0.492
+per_flop,不老・弐,alloc,ib,-0.642
+per_flop,不老・弐,alloc,ib_over_nb,-0.037
+per_flop,不老・弐,alloc,N,0.006
+per_flop,不老・弐,alloc,tasks,0.006
+per_flop,不老・弐,alloc,tasks_per_p,0.006
+per_flop,不老・弐,alloc,D,0.006
+per_flop,不老・弐,alloc,par_per_p,0.006
+per_flop,不老・弐,alloc,W_per_p,-0.313
+per_flop,不老・弐,alloc,mem_per_p,-0.313
+per_flop,不老・弐,omp,size,-0.453
+per_flop,不老・弐,omp,nb,-0.64
+per_flop,不老・弐,omp,ib,-0.128
+per_flop,不老・弐,omp,ib_over_nb,0.468
+per_flop,不老・弐,omp,N,-0.036
+per_flop,不老・弐,omp,tasks,-0.036
+per_flop,不老・弐,omp,tasks_per_p,-0.036
+per_flop,不老・弐,omp,D,-0.036
+per_flop,不老・弐,omp,par_per_p,-0.036
+per_flop,不老・弐,omp,W_per_p,-0.453
+per_flop,不老・弐,omp,mem_per_p,-0.453
+per_flop,不老・弐,lock,size,-0.346
+per_flop,不老・弐,lock,nb,-0.949
+per_flop,不老・弐,lock,ib,-0.177
+per_flop,不老・弐,lock,ib_over_nb,0.613
+per_flop,不老・弐,lock,N,0.209
+per_flop,不老・弐,lock,tasks,0.209
+per_flop,不老・弐,lock,tasks_per_p,0.209
+per_flop,不老・弐,lock,D,0.209
+per_flop,不老・弐,lock,par_per_p,0.209
+per_flop,不老・弐,lock,W_per_p,-0.346
+per_flop,不老・弐,lock,mem_per_p,-0.346
+per_flop,不老・弐,tb,size,-0.606
+per_flop,不老・弐,tb,nb,-0.661
+per_flop,不老・弐,tb,ib,-0.279
+per_flop,不老・弐,tb,ib_over_nb,0.358
+per_flop,不老・弐,tb,N,-0.201
+per_flop,不老・弐,tb,tasks,-0.201
+per_flop,不老・弐,tb,tasks_per_p,-0.201
+per_flop,不老・弐,tb,D,-0.201
+per_flop,不老・弐,tb,par_per_p,-0.201
+per_flop,不老・弐,tb,W_per_p,-0.606
+per_flop,不老・弐,tb,mem_per_p,-0.606
+per_flop,不老・弐,b,size,-0.866
+per_flop,不老・弐,b,nb,-0.127
+per_flop,不老・弐,b,ib,0.101
+per_flop,不老・弐,b,ib_over_nb,0.085
+per_flop,不老・弐,b,N,-0.728
+per_flop,不老・弐,b,tasks,-0.728
+per_flop,不老・弐,b,tasks_per_p,-0.728
+per_flop,不老・弐,b,D,-0.728
+per_flop,不老・弐,b,par_per_p,-0.728
+per_flop,不老・弐,b,W_per_p,-0.866
+per_flop,不老・弐,b,mem_per_p,-0.866
+per_flop,不老・弐,other,size,-0.87
+per_flop,不老・弐,other,nb,0.148
+per_flop,不老・弐,other,ib,0.263
+per_flop,不老・弐,other,ib_over_nb,-0.062
+per_flop,不老・弐,other,N,-0.809
+per_flop,不老・弐,other,tasks,-0.809
+per_flop,不老・弐,other,tasks_per_p,-0.809
+per_flop,不老・弐,other,D,-0.809
+per_flop,不老・弐,other,par_per_p,-0.809
+per_flop,不老・弐,other,W_per_p,-0.87
+per_flop,不老・弐,other,mem_per_p,-0.87
+per_flop,不老・弐,offcpu,size,-0.87
+per_flop,不老・弐,offcpu,nb,-0.148
+per_flop,不老・弐,offcpu,ib,-0.245
+per_flop,不老・弐,offcpu,ib_over_nb,-0.092
+per_flop,不老・弐,offcpu,N,-0.65
+per_flop,不老・弐,offcpu,tasks,-0.65
+per_flop,不老・弐,offcpu,tasks_per_p,-0.65
+per_flop,不老・弐,offcpu,D,-0.65
+per_flop,不老・弐,offcpu,par_per_p,-0.65
+per_flop,不老・弐,offcpu,W_per_p,-0.87
+per_flop,不老・弐,offcpu,mem_per_p,-0.87
+partial_size,3 機種まとめて,T_ms,p,0.423
+partial_size,3 機種まとめて,T_ms,nb,-0.492
+partial_size,3 機種まとめて,T_ms,ib,-0.392
+partial_size,3 機種まとめて,T_ms,ib_over_nb,0.254
+partial_size,3 機種まとめて,T_ms,N,0.56
+partial_size,3 機種まとめて,T_ms,tasks,0.56
+partial_size,3 機種まとめて,T_ms,tasks_per_p,0.412
+partial_size,3 機種まとめて,T_ms,D,0.56
+partial_size,3 機種まとめて,T_ms,par_per_p,0.327
+partial_size,3 機種まとめて,T_ms,W_per_p,-0.42
+partial_size,3 機種まとめて,T_ms,mem_per_p,-0.355
+partial_size,3 機種まとめて,T_ms,L3_per_core,-0.423
+partial_size,3 機種まとめて,compute,p,-0.583
+partial_size,3 機種まとめて,compute,nb,-0.611
+partial_size,3 機種まとめて,compute,ib,-0.572
+partial_size,3 機種まとめて,compute,ib_over_nb,0.11
+partial_size,3 機種まとめて,compute,N,0.608
+partial_size,3 機種まとめて,compute,tasks,0.608
+partial_size,3 機種まとめて,compute,tasks_per_p,0.757
+partial_size,3 機種まとめて,compute,D,0.608
+partial_size,3 機種まとめて,compute,par_per_p,0.804
+partial_size,3 機種まとめて,compute,W_per_p,0.558
+partial_size,3 機種まとめて,compute,mem_per_p,0.695
+partial_size,3 機種まとめて,compute,L3_per_core,0.583
+partial_size,3 機種まとめて,alloc,p,-0.371
+partial_size,3 機種まとめて,alloc,nb,-0.852
+partial_size,3 機種まとめて,alloc,ib,-0.794
+partial_size,3 機種まとめて,alloc,ib_over_nb,0.162
+partial_size,3 機種まとめて,alloc,N,0.882
+partial_size,3 機種まとめて,alloc,tasks,0.882
+partial_size,3 機種まとめて,alloc,tasks_per_p,0.929
+partial_size,3 機種まとめて,alloc,D,0.882
+partial_size,3 機種まとめて,alloc,par_per_p,0.923
+partial_size,3 機種まとめて,alloc,W_per_p,0.356
+partial_size,3 機種まとめて,alloc,mem_per_p,0.408
+partial_size,3 機種まとめて,alloc,L3_per_core,0.371
+partial_size,3 機種まとめて,omp,p,0.6
+partial_size,3 機種まとめて,omp,nb,-0.123
+partial_size,3 機種まとめて,omp,ib,-0.125
+partial_size,3 機種まとめて,omp,ib_over_nb,0.075
+partial_size,3 機種まとめて,omp,N,0.151
+partial_size,3 機種まとめて,omp,tasks,0.151
+partial_size,3 機種まとめて,omp,tasks_per_p,-0.022
+partial_size,3 機種まとめて,omp,D,0.151
+partial_size,3 機種まとめて,omp,par_per_p,-0.12
+partial_size,3 機種まとめて,omp,W_per_p,-0.606
+partial_size,3 機種まとめて,omp,mem_per_p,-0.574
+partial_size,3 機種まとめて,omp,L3_per_core,-0.6
+partial_size,3 機種まとめて,lock,p,0.465
+partial_size,3 機種まとめて,lock,nb,-0.716
+partial_size,3 機種まとめて,lock,ib,-0.446
+partial_size,3 機種まとめて,lock,ib_over_nb,0.481
+partial_size,3 機種まとめて,lock,N,0.704
+partial_size,3 機種まとめて,lock,tasks,0.704
+partial_size,3 機種まとめて,lock,tasks_per_p,0.497
+partial_size,3 機種まとめて,lock,D,0.704
+partial_size,3 機種まとめて,lock,par_per_p,0.447
+partial_size,3 機種まとめて,lock,W_per_p,-0.469
+partial_size,3 機種まとめて,lock,mem_per_p,-0.469
+partial_size,3 機種まとめて,lock,L3_per_core,-0.465
+partial_size,3 機種まとめて,tb,p,-0.033
+partial_size,3 機種まとめて,tb,nb,0.247
+partial_size,3 機種まとめて,tb,ib,0.262
+partial_size,3 機種まとめて,tb,ib_over_nb,0.019
+partial_size,3 機種まとめて,tb,N,-0.242
+partial_size,3 機種まとめて,tb,tasks,-0.242
+partial_size,3 機種まとめて,tb,tasks_per_p,-0.214
+partial_size,3 機種まとめて,tb,D,-0.242
+partial_size,3 機種まとめて,tb,par_per_p,-0.212
+partial_size,3 機種まとめて,tb,W_per_p,-0.007
+partial_size,3 機種まとめて,tb,mem_per_p,-0.007
+partial_size,3 機種まとめて,tb,L3_per_core,0.033
+partial_size,3 機種まとめて,b,p,0.639
+partial_size,3 機種まとめて,b,nb,0.23
+partial_size,3 機種まとめて,b,ib,0.399
+partial_size,3 機種まとめて,b,ib_over_nb,0.192
+partial_size,3 機種まとめて,b,N,-0.242
+partial_size,3 機種まとめて,b,tasks,-0.242
+partial_size,3 機種まとめて,b,tasks_per_p,-0.387
+partial_size,3 機種まとめて,b,D,-0.242
+partial_size,3 機種まとめて,b,par_per_p,-0.417
+partial_size,3 機種まとめて,b,W_per_p,-0.696
+partial_size,3 機種まとめて,b,mem_per_p,-0.696
+partial_size,3 機種まとめて,b,L3_per_core,-0.639
+partial_size,3 機種まとめて,other,p,0.396
+partial_size,3 機種まとめて,other,nb,0.086
+partial_size,3 機種まとめて,other,ib,0.169
+partial_size,3 機種まとめて,other,ib_over_nb,0.146
+partial_size,3 機種まとめて,other,N,-0.07
+partial_size,3 機種まとめて,other,tasks,-0.07
+partial_size,3 機種まとめて,other,tasks_per_p,-0.21
+partial_size,3 機種まとめて,other,D,-0.07
+partial_size,3 機種まとめて,other,par_per_p,-0.239
+partial_size,3 機種まとめて,other,W_per_p,-0.386
+partial_size,3 機種まとめて,other,mem_per_p,-0.382
+partial_size,3 機種まとめて,other,L3_per_core,-0.396
+partial_size,3 機種まとめて,offcpu,p,0.848
+partial_size,3 機種まとめて,offcpu,nb,-0.123
+partial_size,3 機種まとめて,offcpu,ib,-0.083
+partial_size,3 機種まとめて,offcpu,ib_over_nb,0.136
+partial_size,3 機種まとめて,offcpu,N,0.121
+partial_size,3 機種まとめて,offcpu,tasks,0.121
+partial_size,3 機種まとめて,offcpu,tasks_per_p,-0.103
+partial_size,3 機種まとめて,offcpu,D,0.121
+partial_size,3 機種まとめて,offcpu,par_per_p,-0.226
+partial_size,3 機種まとめて,offcpu,W_per_p,-0.82
+partial_size,3 機種まとめて,offcpu,mem_per_p,-0.78
+partial_size,3 機種まとめて,offcpu,L3_per_core,-0.848
+partial_size,EPYC 7543,T_ms,nb,-0.604
+partial_size,EPYC 7543,T_ms,ib,-0.675
+partial_size,EPYC 7543,T_ms,ib_over_nb,-0.032
+partial_size,EPYC 7543,T_ms,N,0.7
+partial_size,EPYC 7543,T_ms,tasks,0.7
+partial_size,EPYC 7543,T_ms,tasks_per_p,0.7
+partial_size,EPYC 7543,T_ms,D,0.7
+partial_size,EPYC 7543,T_ms,par_per_p,0.7
+partial_size,EPYC 7543,compute,nb,-0.968
+partial_size,EPYC 7543,compute,ib,-0.817
+partial_size,EPYC 7543,compute,ib_over_nb,0.309
+partial_size,EPYC 7543,compute,N,0.944
+partial_size,EPYC 7543,compute,tasks,0.944
+partial_size,EPYC 7543,compute,tasks_per_p,0.944
+partial_size,EPYC 7543,compute,D,0.944
+partial_size,EPYC 7543,compute,par_per_p,0.944
+partial_size,EPYC 7543,alloc,nb,-0.966
+partial_size,EPYC 7543,alloc,ib,-0.863
+partial_size,EPYC 7543,alloc,ib_over_nb,0.265
+partial_size,EPYC 7543,alloc,N,0.976
+partial_size,EPYC 7543,alloc,tasks,0.976
+partial_size,EPYC 7543,alloc,tasks_per_p,0.976
+partial_size,EPYC 7543,alloc,D,0.976
+partial_size,EPYC 7543,alloc,par_per_p,0.976
+partial_size,EPYC 7543,omp,nb,0.004
+partial_size,EPYC 7543,omp,ib,-0.185
+partial_size,EPYC 7543,omp,ib_over_nb,-0.189
+partial_size,EPYC 7543,omp,N,0.067
+partial_size,EPYC 7543,omp,tasks,0.067
+partial_size,EPYC 7543,omp,tasks_per_p,0.067
+partial_size,EPYC 7543,omp,D,0.067
+partial_size,EPYC 7543,omp,par_per_p,0.067
+partial_size,EPYC 7543,other,nb,0.025
+partial_size,EPYC 7543,other,ib,0.045
+partial_size,EPYC 7543,other,ib_over_nb,0.012
+partial_size,EPYC 7543,other,N,0.035
+partial_size,EPYC 7543,other,tasks,0.035
+partial_size,EPYC 7543,other,tasks_per_p,0.035
+partial_size,EPYC 7543,other,D,0.035
+partial_size,EPYC 7543,other,par_per_p,0.035
+partial_size,EPYC 7543,offcpu,nb,-0.842
+partial_size,EPYC 7543,offcpu,ib,-0.617
+partial_size,EPYC 7543,offcpu,ib_over_nb,0.481
+partial_size,EPYC 7543,offcpu,N,0.837
+partial_size,EPYC 7543,offcpu,tasks,0.837
+partial_size,EPYC 7543,offcpu,tasks_per_p,0.837
+partial_size,EPYC 7543,offcpu,D,0.837
+partial_size,EPYC 7543,offcpu,par_per_p,0.837
+partial_size,AOBA,T_ms,nb,-0.696
+partial_size,AOBA,T_ms,ib,-0.617
+partial_size,AOBA,T_ms,ib_over_nb,0.196
+partial_size,AOBA,T_ms,N,0.785
+partial_size,AOBA,T_ms,tasks,0.785
+partial_size,AOBA,T_ms,tasks_per_p,0.785
+partial_size,AOBA,T_ms,D,0.785
+partial_size,AOBA,T_ms,par_per_p,0.785
+partial_size,AOBA,compute,nb,-0.977
+partial_size,AOBA,compute,ib,-0.883
+partial_size,AOBA,compute,ib_over_nb,0.301
+partial_size,AOBA,compute,N,0.953
+partial_size,AOBA,compute,tasks,0.953
+partial_size,AOBA,compute,tasks_per_p,0.953
+partial_size,AOBA,compute,D,0.953
+partial_size,AOBA,compute,par_per_p,0.953
+partial_size,AOBA,alloc,nb,-0.934
+partial_size,AOBA,alloc,ib,-0.863
+partial_size,AOBA,alloc,ib_over_nb,0.255
+partial_size,AOBA,alloc,N,0.962
+partial_size,AOBA,alloc,tasks,0.962
+partial_size,AOBA,alloc,tasks_per_p,0.962
+partial_size,AOBA,alloc,D,0.962
+partial_size,AOBA,alloc,par_per_p,0.962
+partial_size,AOBA,omp,nb,-0.216
+partial_size,AOBA,omp,ib,-0.144
+partial_size,AOBA,omp,ib_over_nb,0.238
+partial_size,AOBA,omp,N,0.304
+partial_size,AOBA,omp,tasks,0.304
+partial_size,AOBA,omp,tasks_per_p,0.304
+partial_size,AOBA,omp,D,0.304
+partial_size,AOBA,omp,par_per_p,0.304
+partial_size,AOBA,lock,nb,-0.966
+partial_size,AOBA,lock,ib,-0.76
+partial_size,AOBA,lock,ib_over_nb,0.512
+partial_size,AOBA,lock,N,0.957
+partial_size,AOBA,lock,tasks,0.957
+partial_size,AOBA,lock,tasks_per_p,0.957
+partial_size,AOBA,lock,D,0.957
+partial_size,AOBA,lock,par_per_p,0.957
+partial_size,AOBA,tb,nb,0.403
+partial_size,AOBA,tb,ib,0.372
+partial_size,AOBA,tb,ib_over_nb,0.023
+partial_size,AOBA,tb,N,-0.39
+partial_size,AOBA,tb,tasks,-0.39
+partial_size,AOBA,tb,tasks_per_p,-0.39
+partial_size,AOBA,tb,D,-0.39
+partial_size,AOBA,tb,par_per_p,-0.39
+partial_size,AOBA,b,nb,0.153
+partial_size,AOBA,b,ib,0.254
+partial_size,AOBA,b,ib_over_nb,0.16
+partial_size,AOBA,b,N,-0.168
+partial_size,AOBA,b,tasks,-0.168
+partial_size,AOBA,b,tasks_per_p,-0.168
+partial_size,AOBA,b,D,-0.168
+partial_size,AOBA,b,par_per_p,-0.168
+partial_size,AOBA,other,nb,-0.307
+partial_size,AOBA,other,ib,-0.357
+partial_size,AOBA,other,ib_over_nb,-0.027
+partial_size,AOBA,other,N,0.339
+partial_size,AOBA,other,tasks,0.339
+partial_size,AOBA,other,tasks_per_p,0.339
+partial_size,AOBA,other,D,0.339
+partial_size,AOBA,other,par_per_p,0.339
+partial_size,AOBA,offcpu,nb,-0.857
+partial_size,AOBA,offcpu,ib,-0.794
+partial_size,AOBA,offcpu,ib_over_nb,0.235
+partial_size,AOBA,offcpu,N,0.877
+partial_size,AOBA,offcpu,tasks,0.877
+partial_size,AOBA,offcpu,tasks_per_p,0.877
+partial_size,AOBA,offcpu,D,0.877
+partial_size,AOBA,offcpu,par_per_p,0.877
+partial_size,不老・弐,T_ms,nb,-0.75
+partial_size,不老・弐,T_ms,ib,0.0
+partial_size,不老・弐,T_ms,ib_over_nb,0.694
+partial_size,不老・弐,T_ms,N,0.747
+partial_size,不老・弐,T_ms,tasks,0.747
+partial_size,不老・弐,T_ms,tasks_per_p,0.747
+partial_size,不老・弐,T_ms,D,0.747
+partial_size,不老・弐,T_ms,par_per_p,0.747
+partial_size,不老・弐,compute,nb,-0.1
+partial_size,不老・弐,compute,ib,-0.1
+partial_size,不老・弐,compute,ib_over_nb,0.025
+partial_size,不老・弐,compute,N,0.136
+partial_size,不老・弐,compute,tasks,0.136
+partial_size,不老・弐,compute,tasks_per_p,0.136
+partial_size,不老・弐,compute,D,0.136
+partial_size,不老・弐,compute,par_per_p,0.136
+partial_size,不老・弐,alloc,nb,-0.4
+partial_size,不老・弐,alloc,ib,-0.573
+partial_size,不老・弐,alloc,ib_over_nb,-0.013
+partial_size,不老・弐,alloc,N,0.407
+partial_size,不老・弐,alloc,tasks,0.407
+partial_size,不老・弐,alloc,tasks_per_p,0.407
+partial_size,不老・弐,alloc,D,0.407
+partial_size,不老・弐,alloc,par_per_p,0.407
+partial_size,不老・弐,omp,nb,-0.75
+partial_size,不老・弐,omp,ib,0.0
+partial_size,不老・弐,omp,ib_over_nb,0.694
+partial_size,不老・弐,omp,N,0.747
+partial_size,不老・弐,omp,tasks,0.747
+partial_size,不老・弐,omp,tasks_per_p,0.747
+partial_size,不老・弐,omp,D,0.747
+partial_size,不老・弐,omp,par_per_p,0.747
+partial_size,不老・弐,lock,nb,-0.979
+partial_size,不老・弐,lock,ib,-0.019
+partial_size,不老・弐,lock,ib_over_nb,0.807
+partial_size,不老・弐,lock,N,0.997
+partial_size,不老・弐,lock,tasks,0.997
+partial_size,不老・弐,lock,tasks_per_p,0.997
+partial_size,不老・弐,lock,D,0.997
+partial_size,不老・弐,lock,par_per_p,0.997
+partial_size,不老・弐,tb,nb,-0.62
+partial_size,不老・弐,tb,ib,-0.08
+partial_size,不老・弐,tb,ib_over_nb,0.49
+partial_size,不老・弐,tb,N,0.579
+partial_size,不老・弐,tb,tasks,0.579
+partial_size,不老・弐,tb,tasks_per_p,0.579
+partial_size,不老・弐,tb,D,0.579
+partial_size,不老・弐,tb,par_per_p,0.579
+partial_size,不老・弐,b,nb,0.285
+partial_size,不老・弐,b,ib,0.759
+partial_size,不老・弐,b,ib_over_nb,0.233
+partial_size,不老・弐,b,N,-0.3
+partial_size,不老・弐,b,tasks,-0.3
+partial_size,不老・弐,b,tasks_per_p,-0.3
+partial_size,不老・弐,b,D,-0.3
+partial_size,不老・弐,b,par_per_p,-0.3
+partial_size,不老・弐,other,nb,0.329
+partial_size,不老・弐,other,ib,0.612
+partial_size,不老・弐,other,ib_over_nb,0.058
+partial_size,不老・弐,other,N,-0.324
+partial_size,不老・弐,other,tasks,-0.324
+partial_size,不老・弐,other,tasks_per_p,-0.324
+partial_size,不老・弐,other,D,-0.324
+partial_size,不老・弐,other,par_per_p,-0.324
+partial_size,不老・弐,offcpu,nb,-0.214
+partial_size,不老・弐,offcpu,ib,-0.367
+partial_size,不老・弐,offcpu,ib_over_nb,0.012
+partial_size,不老・弐,offcpu,N,0.216
+partial_size,不老・弐,offcpu,tasks,0.216
+partial_size,不老・弐,offcpu,tasks_per_p,0.216
+partial_size,不老・弐,offcpu,D,0.216
+partial_size,不老・弐,offcpu,par_per_p,0.216
