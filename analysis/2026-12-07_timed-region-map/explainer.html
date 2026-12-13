@@ -98,24 +98,24 @@ th.r,td.r{text-align:right}
 <body>
 <header class="strip band"><div class="wrap">
 <h1>plasmatest の計時区間：何が起きていて、どこまで分かったか</h1>
-<p>11-18 のスライド p.7 で整理した「計時区間の中の処理」を、その後の解析（12-07 まで）の粒度に分けて並べ直した。各駅を押すと、何を調べて何が分かったかの説明に飛ぶ。</p>
+<p>11-18 のスライド p.7 で整理した「計時区間の中の処理」を、その後の解析（12-09 まで）の粒度に分けて並べ直した。各駅を押すと、何を調べて何が分かったかの説明に飛ぶ。</p>
 </div></header>
 
 <section class="band"><div class="wrap">
 <div class="route" aria-label="plasmatest の 1 回の実行の流れ">
 <a class="st out ok" href="#s0"><span class="no">前</span><b>初期化・行列 A の生成</b><small>計時の外</small></a>
 <div class="gate">計時の開始</div>
-<a class="st part" href="#s1"><span class="no">確保</span><b>タイル形式の確保</b><small>記述子の malloc</small></a>
+<a class="st ok" href="#s1"><span class="no">確保</span><b>タイル形式の確保</b><small>記述子の malloc・0.03〜0.05 ms</small></a>
 <a class="st part" href="#s2"><span class="no">①</span><b>スレッドの生成</b><small>最初の並列領域</small></a>
 <a class="st part" href="#s3"><span class="no">②</span><b>最初の malloc</b><small>各スレッドの作業領域</small></a>
 <div class="grp"><div class="cap"><span>③ 分解（3 つ目の並列領域）</span><span class="note">主スレッドがタスクを作り、全員で実行</span></div>
-<a class="st none" href="#s4a"><span class="no">③a</span><b>タイル形式への写し</b><small>最初のページフォルト</small></a>
+<a class="st none" href="#s4a"><span class="no">③a</span><b>写しと写し戻し</b><small>③の始めと終わり・ページフォルト</small></a>
 <a class="st part" href="#s4b"><span class="no">③b</span><b>タスクとキュー</b><small>libgomp の待ち</small></a>
 <a class="st ok" href="#s4c"><span class="no">③c</span><b>OpenBLAS の共有の表</b><small>作業領域の借り返し</small></a>
 <a class="st part" href="#s4d"><span class="no">③d</span><b>カーネルの計算</b><small>1 コアより遅い</small></a>
 <a class="st part" href="#s4e"><span class="no">③e</span><b>DAG の空き</b><small>初めと終わり</small></a>
 </div>
-<a class="st none" href="#s5"><span class="no">解放</span><b>写し戻し・解放</b><small>free</small></a>
+<a class="st ok" href="#s5"><span class="no">解放</span><b>作業領域と A の解放</b><small>free・size とともに増える</small></a>
 <div class="gate">計時の終わり</div>
 <a class="st out part" href="#s6"><span class="no">後</span><b>検算</b><small>計時の外</small></a>
 </div>
@@ -137,13 +137,15 @@ th.r,td.r{text-align:right}
 <div class="scroll"><table>
 <thead><tr><th>駅</th><th>大きさの目安</th><th>大きくなる場面</th><th>モデルでの扱い</th></tr></thead>
 <tbody>
+<tr><td>確保 タイル形式の確保</td><td class="num">EPYC 7543・不老・弐：0.03〜0.05 ms（どの条件でも）</td><td>どの場面でも小さい（malloc だけで、ページに触らない）</td><td>無視できる大きさ</td></tr>
 <tr><td>① スレッドの生成</td><td class="num">EPYC p32：1.8 ms（libgomp）・6.6 ms（libiomp5）／不老・弐：5.6 ms</td><td>size が小さいとき（size によらない一定の時間）</td><td>c0 に入る（推定）</td></tr>
 <tr><td>② 最初の malloc</td><td class="num">EPYC p32：0.9 ms／不老・弐：2.9 ms か 16.8 ms</td><td>size が小さいとき。不老・弐ではぶれの原因</td><td>c0 に入る（推定）</td></tr>
-<tr><td>③a 写し・ページフォルト</td><td class="num">EPYC p32・size 1024：2 回目より約 6.4 ms 長い（間接）</td><td>未確認（行列の大きさに比例するはず）</td><td>c0 の size に比例する部分の候補</td></tr>
+<tr><td>③a 写し・写し戻し・ページフォルト</td><td class="num">EPYC p32・size 1024：2 回目より約 6.4 ms 長い（間接）。写しと写し戻しの時間は未計測</td><td>未確認（行列の大きさに比例するはず）</td><td>c0 の size に比例する部分の候補</td></tr>
 <tr><td>③b libgomp の待ち</td><td class="num">size 4096 の最適な ib：nb 32 で EPYC 68%・AOBA 87%、不老・弐は nb 64 で 98.5%</td><td>nb が小さい（タスクが多い）とき、p が大きいとき</td><td>τ の案（a·p·タスク数、検証中）</td></tr>
 <tr><td>③c 共有の表</td><td class="num">最適な ib・nb 32：EPYC 15.0%・AOBA 2.5%・不老・弐 0.0%</td><td>nb・ib が小さく、p が大きいとき（EPYC・AOBA）</td><td>入っていない（最適な ib では主ではない）</td></tr>
 <tr><td>③d カーネルの計算</td><td class="num">1 コアの 1.51〜2.93 倍（EPYC、size 4096、nb 96〜192）</td><td>大きい nb で主役（EPYC・AOBA で 58〜79%）</td><td>E_カーネル（1 コアの A・β）</td></tr>
 <tr><td>③e DAG の空き</td><td class="num">予測 nb：余分な時間の 0.3% 以下／不老・弐の最適 nb：18〜38%</td><td>nb が大きく、タスクが少ないとき</td><td>E_並列（D の項）に入っている</td></tr>
+<tr><td>解放 作業領域と A の解放</td><td class="num">EPYC 7543 size 1024：0.61〜0.66 ms・size 4096 p32：9.05 ms／不老・弐 size 1024：0.19〜0.21 ms</td><td>size が大きいとき（size の 2 乗に近い増え方）</td><td>決めていない</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -156,11 +158,11 @@ th.r,td.r{text-align:right}
 <dt>調べたこと</dt><dd>plasmatest・PLASMA のコードを起動から計時の終わりまでたどった（11-17 plasmatest-threads、11-18 のスライド p.7）</dd>
 <dt>分かったこと</dt><dd><ul><li>計時の前にスレッドは作られない。だから①が毎回計時に入る</li><li>A のページは主スレッドが触るので、固定ありでは NUMA ノード 0 に集まるはず（未確認）</li></ul></dd></dl></article>
 
-<article class="card" id="s1"><header><span class="no">確保</span><h3>タイル形式の A・T の確保</h3><span class="tag part">一部</span></header>
+<article class="card" id="s1"><header><span class="no">確保</span><h3>タイル形式の A・T の確保</h3><span class="tag ok">分かった</span></header>
 <dl><dt>何が起きるか</dt><dd>タイル形式の A と T の記述子を malloc する。中身にはまだ触らない（触るのは③a）</dd>
-<dt>調べたこと</dt><dd>コードで場所を確かめただけ（11-17）。11-18 のゼミで「確保の時間を測る」と指摘</dd>
-<dt>分かったこと</dt><dd>場所だけ。時間は測っていない</dd>
-<dt>まだ</dt><dd>計測は 12-02 に後回しと決めた（§8：trshim に確保・解放の関数と plasma_core_dlacpy を足す案）</dd></dl></article>
+<dt>調べたこと</dt><dd>コードで場所を確かめた（11-17）。11-18 のゼミで「確保の時間を測る」と指摘。startup-split の時刻から、確保 ＝ 計時の始め〜③の入り − ① − ② として出した（12-09 station-times）</dd>
+<dt>分かったこと</dt><dd><ul><li>EPYC 7543・不老・弐のどの条件でも 0.03〜0.05 ms（中央値）。どの場面でも無視できる</li><li>malloc だけで、ページには触らない</li></ul></dd>
+<dt>まだ</dt><dd>AOBA は測っていない</dd></dl></article>
 
 <article class="card" id="s2"><header><span class="no">①</span><h3>スレッドの生成</h3><span class="tag part">一部</span></header>
 <dl><dt>何が起きるか</dt><dd>プロセスで最初の #pragma omp parallel（workspace.c）。libgomp が p − 1 本のスレッドを作る</dd>
@@ -174,11 +176,11 @@ th.r,td.r{text-align:right}
 <dt>分かったこと</dt><dd><ul><li>EPYC：p 32 で 0.9 ms、毎回ほぼ同じ</li><li><b>不老・弐：2.9 ms か 16.8 ms の 2 つ。これが 2 つの水準の原因</b>（遅い回 30/50）</li><li>遅い回では 2〜83 本のスレッドが止まり、ほぼ同時（1.1 ms 以内）に動き出す</li><li>perf では、この時間にほぼ全スレッドがカーネルの中にいて、直前の関数は glibc の arena_get2（10 回中 6 回）</li><li>CPU を取られた回数・ページフォルトの数は増えていない</li></ul></dd>
 <dt>まだ</dt><dd>何に止められているか（カーネルの中のロックか、ほかの仕事か）<span class="est">推定のまま</span></dd></dl></article>
 
-<article class="card" id="s4a"><header><span class="no">③a</span><h3>タイル形式への写しと最初のページフォルト</h3><span class="tag none">未計測</span></header>
-<dl><dt>何が起きるか</dt><dd>③の最初のタスク（pdge2desc の dlacpy）で A をタイル形式に写す。タイル形式の行列のページに初めて触るので、ページフォルトが起きる</dd>
+<article class="card" id="s4a"><header><span class="no">③a</span><h3>タイル形式への写し・元の形式への写し戻しと最初のページフォルト</h3><span class="tag none">未計測</span></header>
+<dl><dt>何が起きるか</dt><dd>③の始めと終わりの両方にある。始めは最初のタスク（pdge2desc の dlacpy）で A をタイル形式に写す。タイル形式の行列のページに初めて触るので、ページフォルトが起きる。終わりは最後のタスク（plasma_omp_ddesc2ge）で元の形式に写し戻す。どちらも③の並列領域の中（PLASMA compute/dgeqrf.c 146〜163 行）</dd>
 <dt>調べたこと</dt><dd>直接は測っていない。EPYC の startup-split（12-02）で、同じプロセスの 2 回目（--repeat）と比べた</dd>
 <dt>分かったこと</dt><dd><ul><li>EPYC p 32・size 1024：2 回目は③が約 6.4 ms 短く、ページフォルトが約 3000 回少ない（温めた 1 回目と比べても）</li><li>①②を温めても、この分は残る</li></ul></dd>
-<dt>まだ</dt><dd>写しの時間そのもの。c0 のうち行列の大きさに比例する部分（不老・弐で 0.31 ms/MB）との関係</dd></dl></article>
+<dt>まだ</dt><dd>写しと写し戻しの時間そのもの。c0 のうち行列の大きさに比例する部分（不老・弐で 0.31 ms/MB）との関係</dd></dl></article>
 
 <article class="card" id="s4b"><header><span class="no">③b</span><h3>タスクの生成とキュー（libgomp の待ち）</h3><span class="tag part">一部</span></header>
 <dl><dt>何が起きるか</dt><dd>主スレッドだけがタスクを作り、チームで 1 つのキュー（1 つのロックで守られる）に入れる。手の空いたスレッドはバリアで待ちながらタスクを取りに行く</dd>
@@ -203,10 +205,11 @@ th.r,td.r{text-align:right}
 <dt>分かったこと</dt><dd><ul><li>クリティカルパスはちょうど D ＝ 30N − 28。並列度の不足はモデルの D の項に入っていて、それを超えない</li><li>予測 nb（32〜128）では余分な時間の 0.3% 以下</li><li>不老・弐の実測の最適 nb（176〜408）では 192 本が一度も埋まらず、余分な時間の 18〜38%</li></ul></dd>
 <dt>まだ</dt><dd>模擬の検証（3 機種で、§8）</dd></dl></article>
 
-<article class="card" id="s5"><header><span class="no">解放</span><h3>元の形式への写し戻しと解放</h3><span class="tag none">未計測</span></header>
-<dl><dt>何が起きるか</dt><dd>③の最後のタスクで元の形式に写し戻し、作業領域とタイル形式の A を free する</dd>
-<dt>調べたこと</dt><dd>startup-split で「③の出〜計時の終わり（post）」だけ記録した</dd>
-<dt>分かったこと</dt><dd><ul><li>post は不老・弐で約 0.2 ms、EPYC の温めた 1 回目で 0.66 ms（2 回目は 0.018 ms）</li><li>写し戻しは③の中なので、③と分けて測ってはいない</li></ul></dd></dl></article>
+<article class="card" id="s5"><header><span class="no">解放</span><h3>作業領域とタイル形式の A の解放</h3><span class="tag ok">分かった</span></header>
+<dl><dt>何が起きるか</dt><dd>③の並列領域を出たあと、plasma_workspace_destroy で作業領域を、plasma_desc_destroy でタイル形式の A を free する（PLASMA compute/dgeqrf.c 146〜163 行）。写し戻しは③の中で、この駅には入らない（③a）</dd>
+<dt>調べたこと</dt><dd>startup-split の「③の出〜計時の終わり」を駅として並べた（12-02・12-07 の記録、12-09 station-times）</dd>
+<dt>分かったこと</dt><dd><ul><li>EPYC 7543：size 1024 で 0.61〜0.66 ms（p 8〜32）、size 4096・p 32 で 9.05 ms。size とともに増える（size の 2 乗に近い）</li><li>不老・弐：size 1024 で 0.19〜0.21 ms（中央値）</li><li>EPYC の同じプロセスの 2 回目は 0.018 ms</li><li>qr-gomp-dag の「最後のタスクの後 約 9 ms」（size 4096）と同じ大きさ。ただしその 9 ms には③の終わりの写し戻しも入るはずなので、同じものかは確かめていない<span class="est">推定</span></li></ul></dd>
+<dt>まだ</dt><dd>AOBA は測っていない。qr-gomp-dag の約 9 ms との関係</dd></dl></article>
 
 <article class="card" id="s6"><header><span class="no">後</span><h3>検算</h3><span class="tag part">一部</span><span class="tag">計時の外</span></header>
 <dl><dt>何が起きるか</dt><dd>plasma_dorgqr・plasma_dormqr で検算する（--test の既定は y）。スレッドは使い回す</dd>
@@ -262,7 +265,7 @@ th.r,td.r{text-align:right}
 <li><b>②で何に止められているか</b>（不老・弐）。取り直しで温めるかの判断材料</li>
 <li><b>τ のモデル</b>：③b を a·p·タスク数で表す案は検証中。待ち方の 2×2 は未実行</li>
 <li><b>③d の残り ×1.02〜1.28</b> と、libgomp で計算が遅くなる理由</li>
-<li><b>タイル形式の確保と写しの時間</b>（確保・③a・解放）。後回しと決めた計測</li>
+<li><b>写しと写し戻しの時間</b>（③a）。後回しと決めた計測。確保と解放は 12-09 に大きさまで分かった</li>
 <li><b>検算のある・なしで Time が変わる理由</b></li>
 <li><b>固定なしの不老・弐で①が残る理由</b>（固定ありで使うなら追わなくてよい）</li>
 </ol>
@@ -284,6 +287,9 @@ th.r,td.r{text-align:right}
 <li>12-02 perf-breakdown-3cpu：3 機種の内訳</li>
 <li>12-02 flow-variance-cause：不老・弐の perf、arena_get2</li>
 <li>12-02 startup-split-epyc・12-07 startup-split-flow：①②③の分割</li>
+<li>12-02 qr-gomp-dag：最後のタスクの後の約 9 ms</li>
+<li>12-09 station-times：確保・①・②・③・解放の時間</li>
+<li>PLASMA compute/dgeqrf.c 146〜163 行（~/Download/build_plasma）：写し・分解・写し戻しが③の中、その後に解放</li>
 <li>スライド：weekly 2026-11-18 p.7、2026-12-02 p.8〜20</li>
 </ul>
 </div></section>
